@@ -1,0 +1,51 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "page": { "$value": "{neutral.50}", "$description": "Fond de la page." },
+      "surface": { "$value": "{neutral.0}" },
+      "subtle": { "$value": "{neutral.100}" },
+      "glass": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.6, "hex": "#FFFFFF" } }
+    },
+    "text": {
+      "primary": { "$value": "{neutral.900}" },
+      "secondary": { "$value": "{neutral.600}" },
+      "on-accent": { "$value": "{cyan.950}" }
+    },
+    "border": {
+      "default": { "$value": "{neutral.200}" },
+      "strong": { "$value": "{neutral.500}" },
+      "glass": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.8, "hex": "#FFFFFF" } }
+    },
+    "accent": {
+      "default": { "$value": "{cyan.500}" },
+      "hover": { "$value": "{cyan.600}" },
+      "text": { "$value": "{cyan.800}" }
+    },
+    "gauge": {
+      "fill": { "$value": "{cyan.700}", "$description": "Remplissage de la jauge : 3:1 sur la piste, que l'accent clair n'atteint pas." }
+    },
+    "focus": {
+      "ring": { "$value": "{neutral.900}" }
+    },
+    "state": {
+      "accepted": {
+        "text": { "$value": "{green.700}" },
+        "bg": { "$value": "{green.100}" }
+      },
+      "refused": {
+        "text": { "$value": "{red.700}" },
+        "bg": { "$value": "{red.100}" }
+      },
+      "pending": {
+        "text": { "$value": "{amber.700}" },
+        "bg": { "$value": "{amber.100}" }
+      }
+    },
+    "disabled": {
+      "bg": { "$value": "{neutral.200}" },
+      "text": { "$value": "{neutral.500}" }
+    },
+    "halo": { "$value": { "colorSpace": "srgb", "components": [0, 0.7216, 0.902], "alpha": 0.45, "hex": "#00B8E6" }, "$deprecated": "Halo retiré le 20 novembre 2026, sans usage." }
+  }
+}

@@ -1,0 +1,15 @@
+/* Piège : var(--faux-usage) et #ABCDEF et 99px dans un commentaire ne comptent pas. */
+:root {
+  --space-150: calc(var(--space-100) + 4px);
+  --mesure: 640px;
+}
+
+body { color: var(--color-text-primary); background: var(--color-bg-page); margin: 0; }
+
+.une-ligne{padding:var(--space-100) 6px;border-radius:5PX}
+
+@media (max-width: 767px) {
+  .une-ligne {
+    gap: var(--space-150);
+  }
+}

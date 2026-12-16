@@ -1,0 +1,48 @@
+---
+// Piège : #123456 et 77px dans un commentaire de script.
+interface Props { taille?: number }
+const { taille = 16 } = Astro.props;
+const tailles = '(max-width: 500px) 100vw, 320px';
+const lien = 'https://exemple.test/a';
+---
+
+<!-- Piège : style="color: #654321" dans un commentaire HTML. -->
+<a class="carte carte--gros" href="#abc" style={`--colonnes: ${taille}; color: #FF0000`}>
+  <svg stroke-width="1.8" fill="var(--color-accent-default)"></svg>
+</a>
+
+<script>
+  document.body.style.setProperty('--hauteur', `${document.body.offsetHeight}px`);
+</script>
+
+<style>
+  .carte {
+    color: WHITE;
+    background: linear-gradient(
+      var(--color-accent-default),
+      rgb(0 0 0 / 0.5) /* 11px */
+    );
+    border: 1px solid var(--neutral-900);
+    border-radius: 12px;
+    font-weight: 600;
+    width: calc(100% - 2 * var(--space-200));
+    margin-top: -3px;
+    height: var(--hauteur, 44px);
+    grid-template-columns: repeat(var(--colonnes), 1fr);
+    padding: 0 0px;
+    transition: opacity 0.2s ease;
+    font-variant-numeric: tabular-nums;
+    z-index: 5;
+    opacity: 0.4;
+  }
+
+  .carte::after {
+    content: '12px #FFF';
+    top: 50%;
+    left: var(--absent);
+  }
+</style>
+
+<style is:global>
+  .carte--gros :global(.x) { gap: .5rem; background: color-mix(in srgb, var(--neutral-900) 92%, transparent); }
+</style>

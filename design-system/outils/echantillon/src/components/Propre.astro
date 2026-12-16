@@ -1,0 +1,24 @@
+---
+// Échantillon : rien à signaler.
+---
+
+<p class="propre" style="--decalage: var(--space-200)">Texte</p>
+
+<style>
+  .propre {
+    --local: var(--space-300);
+    width: 100%;
+    padding: 0 var(--space-200);
+    margin-top: var(--local);
+    inset: var(--decalage) auto auto;
+    color: var(--color-text-primary);
+    font-size: var(--text-md-size);
+    font-weight: var(--text-md-weight);
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .propre {
+      padding: 0;
+    }
+  }
+</style>

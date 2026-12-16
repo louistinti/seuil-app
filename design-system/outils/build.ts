@@ -1,0 +1,187 @@
+// Génère src/styles/tokens.css et src/styles/tokens.json à partir des sources DTCG (coeur/tokens et themes/seuil).
+// Style Dictionary fusionne les fichiers, résout les alias et transforme les valeurs ; ce script écrit les deux blocs CSS,
+// un par thème, sous la forme que lit l'outil.
+// Usage : npm run ds:tokens
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import StyleDictionary, { type TransformedToken } from 'style-dictionary';
+
+const DS = join(import.meta.dirname, '..');
+const SITE = join(DS, '..', 'src', 'styles');
+const PRODUIT = '[data-theme="produit"]';
+const COMMANDE = 'npm run ds:tokens';
+
+// Ordre et titres des blocs de tokens.css. Un token hors de ces groupes arrête la génération.
+const SECTIONS: [titre: string, groupes: string[]][] = [
+  ['Primitives', ['neutral', 'cyan', 'green', 'red', 'amber']],
+  ['Sémantiques, site clair', ['color']],
+  ['Typographie', ['font', 'display', 'title', 'text', 'figure']],
+  ['Espacements, base 8 avec demi-pas de 4', ['space']],
+  ['Rayons', ['radius']],
+  ['Ombres et verre', ['shadow', 'blur']],
+  ['Grille', ['grid', 'target']],
+];
+// Aucun type DTCG ne décrit font-variant-numeric : ce token est ajouté ici, à la suite des chiffres.
+const HORS_DTCG = { nom: '--figure-numeric', groupe: 'figure', valeur: 'tabular-nums' };
+
+interface Couleur { colorSpace: string; components: number[]; alpha?: number; hex: string }
+interface Dimension { value: number; unit: string }
+interface Ombre { color: Couleur; offsetX: Dimension; offsetY: Dimension; blur: Dimension; spread: Dimension }
+
+const canaux = (hex: string) => [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16));
+
+function couleur(c: Couleur, nom: string): string {
+  // Le format DTCG répète la couleur en composantes et en hex : les deux doivent dire la même chose.
+  const composantes = c.components.map((x) => Math.round(x * 255));
+  if (c.colorSpace !== 'srgb' || composantes.some((x, i) => x !== canaux(c.hex)[i])) {
+    throw new Error(`--${nom} : les composantes (${composantes.join(' ')}) et l'hex (${c.hex}) donnent deux couleurs différentes`);
+  }
+  return c.alpha === undefined ? c.hex : `rgb(${composantes.join(' ')} / ${c.alpha.toFixed(2)})`;
+}
+const dimension = (d: Dimension) => (d.value === 0 ? '0' : `${d.value}${d.unit}`);
+
+const EN_CSS: Record<string, (valeur: never, nom: string) => string> = {
+  color: couleur,
+  dimension,
+  shadow: (o: Ombre, nom) => [o.offsetX, o.offsetY, o.blur, ...(o.spread.value ? [o.spread] : [])].map(dimension).concat(couleur(o.color, nom)).join(' '),
+  fontFamily: (f: string[]) => f.map((x) => (x.includes(' ') ? `'${x}'` : x)).join(', '),
+  fontWeight: String,
+  // Une dimension DTCG s'écrit en px ou en rem : l'interlettrage, en em, est donc un nombre auquel on rend son unité.
+  number: (n: number, nom) => (nom.endsWith('-tracking') && n !== 0 ? `${n}em` : String(n)),
+};
+
+function enCss(type: string | undefined, valeur: unknown, nom: string): string {
+  const ecrire = EN_CSS[type ?? ''];
+  if (!ecrire) throw new Error(`--${nom} : type ${type ?? 'absent'} non pris en charge`);
+  return ecrire(valeur as never, nom);
+}
+
+StyleDictionary.registerTransform({ name: 'ds/nom', type: 'name', transform: (t) => t.path.join('-') });
+StyleDictionary.registerTransform({
+  name: 'ds/css',
+  type: 'value',
+  transitive: true,
+  // Un alias arrive ici déjà transformé, en texte.
+  filter: (t) => typeof t.$value !== 'string',
+  transform: (t) => enCss(t.$type, t.$value, t.path.join('-')),
+});
+
+async function lireTheme(racine: string, theme: 'clair' | 'sombre'): Promise<TransformedToken[]> {
+  const sd = new StyleDictionary({
+    include: ['coeur/tokens/*.tokens.json', 'themes/seuil/primitives.tokens.json'].map((f) => join(racine, f).replaceAll('\\', '/')),
+    source: [join(racine, `themes/seuil/${theme}.tokens.json`).replaceAll('\\', '/')],
+    platforms: { css: { transforms: ['ds/nom', 'ds/css'] } },
+    log: { verbosity: 'verbose' },
+  });
+  const { allTokens } = await sd.getPlatformTokens('css');
+  // Style Dictionary ignore une erreur levée dans une transformation et garde la valeur brute (« [object Object] » dans le CSS).
+  // La conversion est donc refaite ici, où l'erreur arrête la génération.
+  for (const t of allTokens) if (typeof t.original.$value !== 'string') enCss(t.$type, t.original.$value, t.name);
+  return allTokens;
+}
+
+/** Alias simple : « {neutral.50} » donne « var(--neutral-50) ». Toute autre valeur est écrite telle quelle. */
+function valeurCss(t: TransformedToken): string {
+  const alias = typeof t.original.$value === 'string' && t.original.$value.match(/^\{([^{}]+)\}$/);
+  return alias ? `var(--${alias[1].replaceAll('.', '-')})` : String(t.$value);
+}
+
+/** Les clés entières d'un objet JavaScript passent devant les autres (« 100 » avant « 050 ») : on remet l'échelle en ordre. */
+function enOrdre(tokens: TransformedToken[]): TransformedToken[] {
+  const echelle = tokens.every((t) => /^\d+$/.test(t.path.at(-1)!));
+  return echelle ? [...tokens].sort((a, b) => Number(a.path.at(-1)) - Number(b.path.at(-1))) : tokens;
+}
+
+const imbriquer = (entrees: [string[], unknown][]) => {
+  const racine: Record<string, unknown> = {};
+  for (const [chemin, valeur] of entrees) {
+    let o = racine;
+    for (const cle of chemin.slice(0, -1)) o = (o[cle] ??= {}) as Record<string, unknown>;
+    o[chemin.at(-1)!] = valeur;
+  }
+  return racine;
+};
+
+export async function genererTokens(racine = DS): Promise<{ css: string; json: string; deprecies: Record<string, string> }> {
+  const clair = await lireTheme(racine, 'clair');
+  const sombre = (await lireTheme(racine, 'sombre')).filter((t) => t.path[0] === 'color');
+  const groupe = (nom: string) => enOrdre(clair.filter((t) => t.path[0] === nom));
+  const roles = groupe('color');
+
+  // Chaque thème doit remplir les mêmes rôles : un rôle oublié garderait en silence la valeur de l'autre thème.
+  const noms = (l: TransformedToken[]) => new Set(l.map((t) => t.name));
+  const ecart = [...noms(roles).symmetricDifference(noms(sombre))].map((n) => `--${n}`);
+  if (ecart.length) throw new Error(`Rôles présents dans un seul thème : ${ecart.join(', ')}`);
+  const ranges = new Set(SECTIONS.flatMap(([, g]) => g));
+  const egares = clair.filter((t) => !ranges.has(t.path[0]));
+  if (egares.length) throw new Error(`Tokens sans section dans tokens.css : ${egares.map((t) => `--${t.name}`).join(', ')}`);
+
+  const ligne = (t: TransformedToken) => `  --${t.name}: ${valeurCss(t)};`;
+  const section = ([titre, groupes]: (typeof SECTIONS)[number]) =>
+    [`  /* ${titre} */`, ...groupes.flatMap((g) => [...groupe(g).map(ligne), ...(g === HORS_DTCG.groupe ? [`  ${HORS_DTCG.nom}: ${HORS_DTCG.valeur};`] : [])])].join('\n');
+  const css = `/* Seuil, tokens de design. Site clair par défaut, produit sombre avec ${PRODUIT}. Fichier généré par ${COMMANDE}, ne pas modifier. */
+/* Seuil est une entreprise fictive, conçue comme démonstration. */
+
+:root {
+${SECTIONS.map(section).join('\n\n')}
+}
+
+${PRODUIT} {
+  /* Sémantiques, produit sombre */
+${sombre.map(ligne).join('\n')}
+}
+`;
+
+  // Export JSON : même structure qu'avant la génération.
+  const brut = (t: TransformedToken) => (t.$type === 'dimension' ? (t.original.$value as Dimension).value : t.$type === 'fontWeight' || t.$type === 'number' ? t.original.$value : t.$value);
+  const primitivesCouleur = SECTIONS[0][1].flatMap(groupe);
+  const parHex = new Map(primitivesCouleur.map((t) => [(t.original.$value as Couleur).hex, t]));
+  const role = (t: TransformedToken) => {
+    const alias = valeurCss(t).match(/^var\(--(.+)\)$/);
+    const c = alias ? undefined : (t.original.$value as Couleur);
+    const source = c ? parHex.get(c.hex) : primitivesCouleur.find((p) => p.name === alias![1]);
+    if (!source) throw new Error(`--${t.name} : couleur absente des primitives`);
+    return { ref: source.path.join('/'), hex: (source.original.$value as Couleur).hex, ...(c ? { alpha: c.alpha } : {}) };
+  };
+  const feuille = (l: TransformedToken[], depuis = 0): [string[], unknown][] => l.map((t) => [t.path.slice(depuis), brut(t)]);
+  const typographie = ['display', 'title', 'text', 'figure'].flatMap(groupe).map((t): [string[], unknown] => {
+    const propriete = t.path[2];
+    const valeur = propriete === 'family' ? valeurCss(t).match(/--font-(\w+)/)![1] : propriete === 'tracking' ? String(t.$value) : brut(t);
+    return [[`${t.path[0]}/${t.path[1]}`, propriete], valeur];
+  });
+  const json = {
+    meta: {
+      nom: 'Seuil',
+      note: 'Seuil est une entreprise fictive, conçue comme démonstration.',
+      genere: `Fichier généré par ${COMMANDE}, ne pas modifier.`,
+      themes: { clair: ':root', sombre: PRODUIT },
+      nommage_css: 'le nom du token avec les / remplacés par des -, préfixé par --',
+    },
+    primitives: {
+      color: imbriquer(feuille(primitivesCouleur)),
+      ...imbriquer(feuille(['space', 'radius', 'shadow', 'blur', 'font'].flatMap(groupe))),
+    },
+    semantiques: {
+      color: Object.fromEntries(roles.map((t) => [t.path.join('/'), { clair: role(t), sombre: role(sombre.find((s) => s.name === t.name)!) }])),
+      typographie: imbriquer(typographie),
+      chiffres: { numeric: HORS_DTCG.valeur },
+      grille: imbriquer(feuille(groupe('grid'), 1)),
+      cible_tactile_min: brut(groupe('target')[0]),
+    },
+  };
+
+  const deprecies = Object.fromEntries(clair.filter((t) => t.original.$deprecated).map((t) => [`--${t.name}`, String(t.original.$deprecated)]));
+  return { css, json: `${JSON.stringify(json, null, 2)}\n`, deprecies };
+}
+
+if (import.meta.main) {
+  const { css, json } = await genererTokens();
+  let changes = 0;
+  for (const [fichier, contenu] of [['tokens.css', css], ['tokens.json', json]]) {
+    const chemin = join(SITE, fichier);
+    if (readFileSync(chemin, 'utf8').replaceAll('\r\n', '\n') === contenu) continue;
+    writeFileSync(chemin, contenu);
+    changes += 1;
+  }
+  console.log(changes ? `${changes} fichier(s) écrit(s) dans src/styles/.` : 'tokens.css et tokens.json déjà à jour.');
+}

@@ -1,0 +1,49 @@
+---
+// Échantillon : chaque faute est listée, avec sa ligne, dans verifier.test.ts. #ABCDEF et var(--commentaire) ne comptent pas.
+---
+
+<div class="panneau" data-theme="produit"><p class="titre">Texte</p></div>
+<div class="encart"><p class="aide">Texte</p></div>
+
+<style>
+  .panneau {
+    background: var(--neutral-900);
+    padding: 24px;
+    border-radius: 8px;
+    height: 48px;
+    border: 1px solid var(--color-text-primry);
+  }
+
+  .encart {
+    background: var(--neutral-900);
+    color: #00667F;
+    gap: var(--grid-desktop-gutter);
+    margin-top: -16px;
+    min-height: 44px;
+    outline-color: var(--cyan-850);
+  }
+
+  .titre {
+    font-size: 24px;
+    font-weight: 600;
+  }
+
+  .aide {
+    font-size: var(--text-md-size);
+    font-weight: 400;
+    line-height: 20px;
+    transition: opacity 0.2s;
+  }
+
+  @media (max-width: 767px) {
+    .aide {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .aide {
+      padding: 0;
+    }
+  }
+</style>

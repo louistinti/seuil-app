@@ -1,0 +1,108 @@
+{
+  "display": {
+    "xl": {
+      "size": { "$type": "dimension", "$value": { "value": 80, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 88, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": -0.02 }
+    },
+    "lg": {
+      "size": { "$type": "dimension", "$value": { "value": 72, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 80, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": -0.02 }
+    },
+    "md": {
+      "size": { "$type": "dimension", "$value": { "value": 56, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 64, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": -0.02 }
+    }
+  },
+  "title": {
+    "xl": {
+      "size": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 56, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": -0.01 }
+    },
+    "lg": {
+      "size": { "$type": "dimension", "$value": { "value": 40, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": -0.01 }
+    },
+    "md": {
+      "size": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 40, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "sm": {
+      "size": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.display}" },
+      "weight": { "$type": "fontWeight", "$value": 600 },
+      "tracking": { "$type": "number", "$value": 0 }
+    }
+  },
+  "text": {
+    "lg": {
+      "size": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 28, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.text}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "md": {
+      "size": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.text}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "sm": {
+      "size": { "$type": "dimension", "$value": { "value": 14, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.text}" },
+      "weight": { "$type": "fontWeight", "$value": 400 },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "xs": {
+      "size": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.text}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": 0 }
+    }
+  },
+  "figure": {
+    "lg": {
+      "size": { "$type": "dimension", "$value": { "value": 40, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 48, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.text}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": -0.02 }
+    },
+    "md": {
+      "size": { "$type": "dimension", "$value": { "value": 24, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 32, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.text}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": 0 }
+    },
+    "sm": {
+      "size": { "$type": "dimension", "$value": { "value": 14, "unit": "px" } },
+      "line": { "$type": "dimension", "$value": { "value": 20, "unit": "px" } },
+      "family": { "$type": "fontFamily", "$value": "{font.text}" },
+      "weight": { "$type": "fontWeight", "$value": 500 },
+      "tracking": { "$type": "number", "$value": 0 }
+    }
+  }
+}

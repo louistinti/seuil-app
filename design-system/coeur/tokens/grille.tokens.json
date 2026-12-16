@@ -1,0 +1,21 @@
+{
+  "grid": {
+    "desktop": {
+      "viewport": { "$type": "dimension", "$value": { "value": 1440, "unit": "px" } },
+      "columns": { "$type": "number", "$value": 12, "$deprecated": "Sans usage, décrit la maquette et non le site." },
+      "gutter": { "$type": "dimension", "$value": { "value": 24, "unit": "px" }, "$deprecated": "Sans usage, égal à --space-300." },
+      "margin": { "$type": "dimension", "$value": { "value": 64, "unit": "px" } },
+      "container": { "$type": "dimension", "$value": { "value": 1312, "unit": "px" }, "$deprecated": "Sans usage, égal à la largeur moins deux marges." }
+    },
+    "mobile": {
+      "viewport": { "$type": "dimension", "$value": { "value": 390, "unit": "px" }, "$deprecated": "Sans usage, largeur de maquette." },
+      "columns": { "$type": "number", "$value": 4, "$deprecated": "Sans usage, décrit la maquette et non le site." },
+      "gutter": { "$type": "dimension", "$value": { "value": 16, "unit": "px" }, "$deprecated": "Sans usage, égal à --space-200." },
+      "margin": { "$type": "dimension", "$value": { "value": 16, "unit": "px" } }
+    }
+  },
+  "target": {
+    "$type": "dimension",
+    "min": { "$value": { "value": 44, "unit": "px" }, "$description": "Cible tactile minimale sur mobile." }
+  }
+}

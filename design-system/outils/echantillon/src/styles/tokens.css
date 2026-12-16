@@ -1,0 +1,28 @@
+:root {
+  --neutral-0: #FFFFFF;
+  --neutral-900: #121516;
+  --cyan-800: #00667F;
+  --color-bg-page: var(--neutral-0);
+  --color-text-primary: var(--neutral-900);
+  --color-accent-text: var(--cyan-800);
+  --color-focus-ring: var(--neutral-900);
+  --title-sm-size: 24px;
+  --title-sm-weight: 600;
+  --text-md-size: 16px;
+  --text-md-line: 24px;
+  --text-md-weight: 400;
+  --figure-md-size: 24px;
+  --figure-numeric: tabular-nums;
+  --space-200: 16px;
+  --space-300: 24px;
+  --space-600: 48px;
+  --radius-sm: 8px;
+  --grid-desktop-gutter: 24px;
+  --target-min: 44px;
+}
+
+[data-theme="produit"] {
+  --color-bg-page: var(--neutral-900);
+  --color-text-primary: var(--neutral-0);
+  --color-focus-ring: var(--neutral-0);
+}

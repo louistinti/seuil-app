@@ -1,0 +1,27 @@
+/* Échantillon : tokens dont on connaît à l'avance les usages. Sert au test de l'inventaire. */
+:root {
+  --neutral-50: #F3F4F4;
+  --neutral-900: #121516;
+  --neutral-950: #0A0C0D;
+  --cyan-500: #00B8E6;
+  --red-500: #D9443A;
+  --color-bg-page: var(--neutral-50);
+  --color-text-primary: var(--neutral-900);
+  --color-accent-default: var(--cyan-500);
+  --color-orphelin: var(--red-500);
+  --space-100: 8px;
+  --space-200: 16px;
+  --radius-sm: 8px;
+  --text-md-size: 16px;
+  --text-md-weight: 400;
+  --text-xl-size: 64px;
+  --grand-line: 72px;
+  --petit-line: 20px;
+  --figure-numeric: tabular-nums;
+}
+
+[data-theme="produit"] {
+  --color-bg-page: var(--neutral-900);
+  --color-text-primary: var(--neutral-50);
+  --color-accent-default: #45D3F5;
+}
