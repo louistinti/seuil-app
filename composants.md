@@ -1,0 +1,165 @@
+# Seuil, outil de décision : composants
+
+Seuil est une entreprise fictive, conçue comme démonstration. Ce document accompagne `tokens.css`, `tokens.json` et `simulateur.json`.
+
+## Conventions
+
+- **Thèmes.** L'outil est sombre : `data-theme="produit"` est posé sur la page. Le thème clair (`:root`) existe dans les tokens, aucun écran ne l'utilise.
+- **Tokens.** Les noms ci-dessous sont ceux de `tokens.css`. Aucune valeur en dur dans les composants.
+- **États.** Chaque composant liste cinq états : défaut, survol, focus, désactivé, erreur. « Dessiné » signifie que l'état existe sur les planches. « À dériver » signifie qu'il n'a pas été dessiné et qu'il faut l'appliquer selon la règle indiquée. « Sans objet » signifie que l'état n'a pas de sens pour ce composant.
+- **Focus.** Partout le même : contour de 2 px `--color-focus-ring`, décalé de 2 px.
+- **Mobile.** Cible tactile de 44 px minimum (`--target-min`), 8 px entre deux cibles, bouton principal en pleine largeur.
+- **Chiffres.** Tous les montants et pourcentages en Geist avec `font-variant-numeric: tabular-nums`. Urbanist n'a pas de chiffres tabulaires : ne pas l'utiliser pour un montant. Pourcentages calculés avec une décimale (88,2 %).
+- **Libellés de résultat.** Acceptée, Refusée, Envoyée à l'analyste. Jamais d'autre formulation.
+- **Halo.** Retiré du simulateur (audit du 20 novembre 2026) : vu à travers la carte de verre, il teintait le fond sous le texte. Les tokens `--color-halo` et `--blur-halo` restent, sans usage.
+- **Texte.** Français, sans tiret cadratin. Trait d'union insécable dans « passe‑t‑elle » et « change‑t‑il ».
+
+## Actions
+
+### Bouton
+- **Variantes.** Principal (fond accent), secondaire (verre ou contour), tertiaire (lien fléché), icône (rond, 48 px, `aria-label` obligatoire). Tailles : 48 px par défaut, 40 px réservé au desktop dans le produit.
+- **États du principal.** Défaut, survol, focus, désactivé : dessinés. Erreur : sans objet.
+- **États des autres variantes.** Défaut : dessiné. Survol : à dériver (secondaire : `--color-bg-subtle` ; tertiaire : soulignement). Focus : règle commune. Désactivé : à dériver avec `--color-disabled-*`.
+- **Tokens.** `--color-accent-default`, `--color-accent-hover`, `--color-text-on-accent`, `--color-accent-text`, `--color-bg-glass`, `--color-border-glass`, `--color-border-strong`, `--color-disabled-bg`, `--color-disabled-text`, `--radius-full`, `--text-md-*`, `--space-300`.
+- **Comportement.** Le libellé ne passe pas à la ligne. Pleine largeur sur mobile pour le principal.
+- **Sections.** hero, bénéfices par rôle, tarifs, appel à l'action.
+
+### Chip de choix
+- **Variantes.** Client (3 choix), montant (5 choix). Sélection unique.
+- **États.** Défaut et sélectionné : dessinés (`aria-pressed`). Survol : à dériver (`--color-bg-subtle`). Focus : règle commune. Désactivé, erreur : sans objet.
+- **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-text-primary`, `--radius-full`, `--text-sm-*`. Sélectionné : fond `--color-text-primary`, texte `--color-bg-page`.
+- **Sections.** hero (dans le simulateur). Même composant pour les filtres de la file des exceptions.
+
+## Saisie
+
+### Champ texte et liste déroulante
+- **Variantes.** Texte, numérique (« Autre montant »), liste déroulante. Libellé toujours visible au-dessus, texte d'aide optionnel en dessous.
+- **États.** Défaut, focus, erreur : dessinés dans les deux thèmes. Survol : à dériver (bordure `--color-text-primary`). Désactivé : à dériver avec `--color-disabled-*`.
+- **Erreur.** Bordure de 2 px `--color-state-refused-text`, icône et message sous le champ, `role="alert"`. Message du simulateur : « Saisissez un montant en chiffres. »
+- **Tokens.** `--color-bg-surface` (clair) ou `--color-bg-subtle` (sombre), `--color-border-strong`, `--color-text-primary`, `--color-text-secondary`, `--color-state-refused-text`, `--radius-md`, `--text-md-*`, `--text-sm-*`, `--text-xs-*`. Hauteur 48 px.
+- **Sections.** hero (simulateur), appel à l'action (formulaire de démo).
+
+## Statuts
+
+### Badge d'état
+- **Variantes.** Acceptée (coche), Refusée (croix), Envoyée à l'analyste (horloge). Toujours icône et libellé, jamais la couleur seule. Accepte un compteur (« 3 envoyées à l'analyste »).
+- **États.** Défaut : dessiné dans les deux thèmes. Non interactif : survol, focus, désactivé, erreur sans objet.
+- **Tokens.** `--color-state-accepted-text`, `--color-state-accepted-bg`, `--color-state-refused-text`, `--color-state-refused-bg`, `--color-state-pending-text`, `--color-state-pending-bg`, `--radius-full`, `--text-sm-*`. Hauteur 28 px.
+- **Sections.** hero, bloc fonctionnalité.
+
+### Étiquette
+- **Variantes.** Neutre à contour (« Données fictives », « Règle 2 », « Groupe », « Limite »).
+- **États.** Défaut : dessiné. Non interactive.
+- **Tokens.** `--color-border-default`, `--color-text-secondary`, `--radius-sm`, `--text-xs-*`. Hauteur 24 px.
+- **Sections.** hero, bloc fonctionnalité. « Données fictives » est obligatoire sur toute capture ou tout panneau de données.
+
+### Badge de priorité
+- **Variantes.** « Priorité haute » uniquement (demandes de la règle 4).
+- **États.** Défaut : dessiné. Non interactif.
+- **Tokens.** Fond `--color-text-primary`, texte `--color-bg-page`, `--radius-full`, `--text-xs-*`.
+- **Sections.** bloc fonctionnalité (file des exceptions).
+
+### Échéance
+- **Variantes.** Icône horloge et texte neutre (« Livraison demain », « Sous 3 jours », « Sans échéance »). Jamais d'ambre : l'ambre est réservé à l'état Envoyée à l'analyste.
+- **États.** Défaut : dessiné. Non interactif.
+- **Tokens.** `--color-text-primary`, `--text-sm-*`.
+- **Sections.** bloc fonctionnalité.
+
+## Données
+
+### Carte de chiffre
+- **Variantes.** Avec jauge, avec ligne secondaire, sans.
+- **États.** Défaut : dessiné dans les deux thèmes. Non interactive.
+- **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--blur-glass`, `--shadow-md`, `--radius-xl`, `--figure-lg-*`, `--text-sm-*`, `--color-text-primary`, `--color-text-secondary`, `--space-300`.
+- **Sections.** bloc fonctionnalité.
+
+### Jauge
+- **Variantes.** Une seule, 8 px de haut. Toujours accompagnée de sa valeur en texte.
+- **États.** Défaut : dessiné. Non interactive.
+- **Tokens.** Remplissage `--color-gauge-fill` (3:1 sur la piste dans les deux thèmes), piste `--color-border-default`, `--radius-full`.
+- **Sections.** hero (simulateur), bloc fonctionnalité.
+
+### Bloc règle
+- **Variantes.** Numéro de règle ou « Par défaut », suivi du libellé de la règle.
+- **États.** Défaut : dessiné. Non interactif.
+- **Tokens.** Contour pointillé `--color-border-strong`, `--color-accent-text` pour le numéro, `--color-text-secondary` pour le texte, `--radius-md`, `--text-sm-*`.
+- **Règle d'usage.** Toute décision affichée cite sa règle. Les libellés exacts sont dans `simulateur.json`.
+- **Sections.** hero, bloc fonctionnalité.
+
+### Carte de décision
+- **Variantes.** Acceptée, Refusée, Envoyée à l'analyste (avec ou sans « Priorité haute »). Contient un Badge d'état, une phrase de verdict, un Bloc règle, des vérifications optionnelles et des actions.
+- **États.** Acceptée : dessinée. Refusée et Envoyée à l'analyste : dessinées dans le simulateur seulement.
+- **Tokens.** Ceux de Carte de chiffre, plus `--title-sm-*` pour le verdict et `--color-halo` derrière la carte.
+- **Sections.** hero, bloc fonctionnalité.
+
+### Tableau
+- **Variantes.** Clients (client, encours, limite, usage, commande, décision), file des exceptions, factures. Sur mobile : cartes empilées (client, encours / limite, badge de décision), jamais de défilement horizontal.
+- **États.** Défaut et ligne sélectionnée (contour `--color-accent-default`) : dessinés. Survol de ligne : à dériver (`--color-bg-subtle`). Focus : règle commune sur le lien d'ouverture (44 px).
+- **Tokens.** `--color-bg-glass`, `--color-border-default`, `--text-sm-*`, `--text-xs-*` pour les en-têtes, `--figure-sm-*` pour les montants alignés à droite, `--radius-xl`. Lignes de 56 px, en-tête de 40 px.
+- **Sections.** bloc fonctionnalité.
+
+### Panneau de données
+- **Variantes.** Alertes (liste client, message, étiquette de type), Portefeuille clients (3 chiffres, tableau ou cartes, répartition des décisions).
+- **États.** Défaut : dessiné. Non interactif.
+- **Tokens.** Fond `--neutral-900`, `--radius-2xl`, `--shadow-lg`, puis les tokens du thème produit.
+- **Sections.** bloc fonctionnalité.
+
+## Écrans du produit
+
+Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, données dans `src/data/app.json`. Thème produit sur toute la page.
+
+### Navigation du produit
+- **Variantes.** Desktop : colonne d'icônes rondes de 48 px. Mobile (non dessinée) : barre basse fixe, 4 entrées, icône et libellé toujours visibles.
+- **États.** Défaut et page courante : dessinés sur desktop (fond `--color-text-primary`, icône `--color-bg-page`, `aria-current="page"`). Survol : à dériver (`--color-bg-subtle`, et le nom de l'écran apparaît à droite, comme au focus). Focus : règle commune. Désactivé, erreur : sans objet.
+- **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-bg-subtle`, `--color-text-primary`, `--color-bg-page`, `--color-border-strong`, `--radius-full`, `--radius-lg`, `--radius-sm`, `--text-xs-*`, `--space-100`, `--space-150`.
+- **Règle d'usage.** Seuls les écrans qui existent y figurent : pas d'Accueil ni d'Alertes, visibles sur les maquettes.
+- **Sections.** Tous les écrans.
+
+### Ligne de file
+- **Variantes.** Desktop : ligne de tableau sur 4 colonnes. Mobile : carte empilée, chaque valeur avec son libellé.
+- **États.** Défaut et sélectionnée (contour `--color-accent-default`, `aria-current="true"` sur le bouton) : dessinés. Survol : `--color-bg-subtle`. Focus : règle commune, autour de toute la ligne. Désactivé, erreur : sans objet.
+- **Contenu.** Nom du client (bouton qui couvre la ligne), Badge de priorité, règle et motif, commande, après commande / limite, usage ou dépassement, échéance. Au-delà de la limite : « Dépasse la limite de X € », jamais de pourcentage.
+- **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-accent-default`, `--color-text-primary`, `--color-text-secondary`, `--radius-lg`, `--text-md-*`, `--text-sm-*`, `--text-xs-*`, `--figure-sm-weight`, `--space-200`.
+- **Sections.** File des exceptions.
+
+### Panneau de demande
+- **Variantes.** Client seul, groupe (encours par entité), demande renvoyée depuis la fiche client (résultat des règles et motif du renvoi).
+- **États.** Défaut : dessiné. Saisie du motif : à dériver (voir Saisie de motif). Masqué quand une autre demande est sélectionnée.
+- **Règle d'usage.** Les faits et la règle précèdent les boutons. « Accepter la commande » est en accent seulement si ce choix ne demande pas de motif. En règle 4, les règles n'ont rien recommandé : les deux boutons ont le même poids. Une phrase reliée aux boutons annonce, avant le clic, quand un motif sera demandé.
+- **Comportement.** À la sélection, le focus va sur le titre et une zone `aria-live="polite"` annonce la demande. Après une décision, il va sur la demande suivante, ou sur l'état vide.
+- **Tokens.** Ceux de Carte de chiffre, Bloc règle et Bouton, `--title-md-*`, `--space-250`.
+- **Sections.** File des exceptions.
+
+### Saisie de motif
+- **Variantes.** Une seule : phrase qui rappelle ce que la règle a établi, champ de 3 lignes, bouton de confirmation et « Annuler ».
+- **États.** Défaut, focus, erreur : ceux du Champ texte. Erreur : « Écrivez un motif d'au moins 10 caractères. », `role="alert"`, focus rendu au champ. Désactivé : sans objet, le bouton reste actif et l'erreur explique.
+- **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règle 4. Échap ou « Annuler » rend le focus au bouton d'origine.
+- **Tokens.** `--color-bg-subtle`, `--color-border-strong`, `--color-text-primary`, `--color-state-refused-text`, `--radius-md`, `--text-sm-*`, `--text-xs-*`, `--space-100`, `--space-150`, `--space-200`.
+- **Sections.** File des exceptions, fiche client.
+
+### Entrée de journal
+- **Variantes.** Décision (recommandation des règles, règle citée et conditions, décision prise, motif), action sur une règle (brouillon enregistré, validation demandée, règle en toutes lettres).
+- **États.** Statique : une entrée ne se modifie pas. État vide du journal : phrase et lien vers la file.
+- **Contenu.** Toujours qui et quand. En règle 4, la recommandation est « Aucune, les règles n'ont pas tranché ». Le titre du motif dit si la décision va contre la règle.
+- **Tokens.** Ceux de Carte de chiffre et de Badge d'état, `--text-sm-*`, `--text-xs-*`, `--color-text-secondary`, `--space-200`, `--space-300`.
+- **Sections.** Journal d'audit.
+
+### Carte de règle
+- **Variantes.** Lecture seule (règles 1, 3 et 4), modifiable (règle 2).
+- **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle publiée : à dériver (étiquette et bouton « Modifier »). Survol et focus des blocs : ceux du Rédacteur de règle.
+- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles.
+- **Tokens.** Ceux des blocs du Rédacteur de règle, `--color-accent-default`, `--radius-sm`, `--radius-full`, `--space-400`.
+- **Sections.** Éditeur de règles.
+
+### Squelette
+- **Variantes.** Une seule : liste à gauche, panneau à droite, empilés sur mobile.
+- **États.** Statique, opacité animée, sans animation si `prefers-reduced-motion`. Annoncé une fois (« Chargement des données. »), formes masquées aux lecteurs d'écran.
+- **Tokens.** `--color-bg-subtle`, `--radius-sm`, `--radius-full`, et ceux de Carte de chiffre.
+- **Sections.** Tous les écrans, avec `?etat=chargement`.
+
+### État vide et état d'erreur
+- **Variantes.** Vide (titre, précision, suite possible), sans résultat (retour à toute la file), erreur de données (icône, message, « Réessayer »).
+- **États.** Statique. L'erreur porte `role="alert"`, son titre `--color-state-refused-text` et une icône.
+- **Tokens.** Contour pointillé `--color-border-strong`, `--radius-lg`, `--space-300`, `--space-100`.
+- **Sections.** File des exceptions, journal, tous les écrans avec `?etat=erreur`.
+

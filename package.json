@@ -1,0 +1,43 @@
+{
+  "name": "seuil-app",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Outil de décision de crédit de Seuil, entreprise fictive. Démonstration avec des données fictives.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:captures": "playwright test --config playwright.captures.config.ts",
+    "test:captures:maj": "playwright test --config playwright.captures.config.ts --update-snapshots",
+    "ds:tokens": "node design-system/outils/build.ts",
+    "ds:verifier": "node design-system/outils/verifier.ts",
+    "ds:test": "vitest run --config design-system/vitest.config.ts",
+    "ds:contrastes": "node design-system/contrastes/contrastes.ts",
+    "ds:inventaire": "node design-system/inventaire/inventaire.ts",
+    "ds:correspondance": "node design-system/architecture/correspondance.ts"
+  },
+  "dependencies": {
+    "@fontsource/geist": "^5.3.0",
+    "@fontsource/urbanist": "^5.3.0",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "fast-check": "^4.11.0",
+    "postcss": "^8.5.33",
+    "postcss-value-parser": "^4.2.0",
+    "style-dictionary": "^5.8.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.1"
+  }
+}

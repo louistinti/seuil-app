@@ -1,0 +1,134 @@
+// Références du produit : les quatre écrans et les états qu'ils ne montrent pas au repos.
+// L'horloge est figée : une décision inscrit la date et l'heure au journal et sur la fiche client.
+import { expect, test, type Page } from '@playwright/test';
+import { animationsFinies, ouvrir } from './outils';
+
+const MOTIF = 'Virement reçu ce matin, retard soldé.';
+const panneau = (page: Page) => page.locator('[data-panneau]:visible');
+const choisir = (page: Page, client: string) => page.locator('table').getByRole('button', { name: client }).click();
+
+/** Page entière, souris écartée : aucun survol ne dépend du dernier clic. */
+async function capturer(page: Page, nom: string) {
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForFunction(() => window.scrollY === 0);
+  await animationsFinies(page);
+  await expect(page).toHaveScreenshot(`app-${nom}.png`, { fullPage: true });
+}
+
+async function refuser(page: Page, client: string) {
+  await choisir(page, client);
+  await panneau(page).getByRole('button', { name: 'Refuser' }).click();
+  await panneau(page).getByLabel('Motif de votre décision').fill(MOTIF);
+  await panneau(page).getByRole('button', { name: 'Confirmer le refus' }).click();
+}
+
+test.use({
+  // Sans défilement doux : la barre du bas, fixe, serait capturée en chemin.
+  contextOptions: { reducedMotion: 'reduce' },
+  // Sans repeint partiel : sinon un bord arrondi dépend, à un niveau de couleur près, de ce qui a été dessiné avant.
+  launchOptions: { args: ['--disable-partial-raster'] },
+});
+
+test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-16T10:30:00+01:00')));
+
+test.describe('file des exceptions', () => {
+  test.beforeEach(({ page }) => ouvrir(page, '/exceptions'));
+
+  test('au repos, puis chaque demande', async ({ page }) => {
+    await capturer(page, 'exceptions');
+    for (const [client, nom] of [['Groupe Orvelle', 'groupe'], ['Scierie du Haut-Lauzet', 'sans-limite']]) {
+      await choisir(page, client);
+      await capturer(page, `exceptions-${nom}`);
+    }
+  });
+
+  test("survol et focus d'une ligne", async ({ page }) => {
+    // La carte entière, pas le tableau : le contour de focus dépasse du tableau.
+    const file = page.locator('[data-liste]');
+    await file.getByRole('button', { name: 'Groupe Orvelle' }).hover();
+    await animationsFinies(page);
+    await expect(file).toHaveScreenshot('app-ligne-survol.png');
+    await page.mouse.move(0, 0);
+    // Au clavier jusqu'à la troisième ligne : le contour n'apparaît qu'avec :focus-visible.
+    await page.getByRole('button', { name: /^Groupes/ }).focus();
+    for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
+    await expect(file.getByRole('button', { name: 'Groupe Orvelle' })).toBeFocused();
+    await animationsFinies(page);
+    await expect(file).toHaveScreenshot('app-ligne-focus.png');
+  });
+
+  test('motif demandé, puis en erreur', async ({ page }) => {
+    await choisir(page, 'Fonderie Brévanne');
+    await panneau(page).getByRole('button', { name: 'Refuser' }).click();
+    await panneau(page).getByRole('button', { name: 'Confirmer le refus' }).click();
+    await capturer(page, 'exceptions-motif-erreur');
+  });
+
+  test('recherche sans résultat', async ({ page }) => {
+    await page.getByRole('searchbox', { name: 'Rechercher un client dans la file' }).fill('valdorre');
+    await expect(page.getByText('Aucune demande en attente pour « valdorre ».')).toBeVisible();
+    await capturer(page, 'exceptions-sans-resultat');
+  });
+
+  test('décision prise, file vide, journal rempli', async ({ page }) => {
+    await refuser(page, 'Fonderie Brévanne');
+    await capturer(page, 'exceptions-decision-prise');
+    await refuser(page, 'Scierie du Haut-Lauzet');
+    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeVisible();
+    await capturer(page, 'exceptions-vide');
+    await ouvrir(page, '/journal');
+    await capturer(page, 'journal');
+  });
+});
+
+test.describe('fiche client', () => {
+  test('au repos, puis confirmée', async ({ page }) => {
+    await ouvrir(page, '/clients/valdorre');
+    await capturer(page, 'client');
+    await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
+    await expect(page.getByText(/^Acceptée par Credit manager, le /)).toBeVisible();
+    await capturer(page, 'client-confirmee');
+  });
+
+  test("envoyée à l'analyste, puis dans la file", async ({ page }) => {
+    await ouvrir(page, '/clients/valdorre');
+    await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
+    await page.getByLabel('Motif de votre décision').fill('Changement de dirigeant à vérifier.');
+    await capturer(page, 'client-motif');
+    await page.getByRole('button', { name: "Confirmer l'envoi à l'analyste" }).click();
+    await page.getByRole('link', { name: 'Voir la demande dans la file' }).click();
+    await expect(page.getByRole('heading', { name: 'Menuiseries Valdorre' })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await capturer(page, 'exceptions-renvoyee');
+  });
+});
+
+test('éditeur de règles : au repos, seuil modifié, brouillon enregistré, historique', async ({ page }) => {
+  await ouvrir(page, '/regles');
+  await capturer(page, 'regles');
+  await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
+  await expect(page.getByText('1 décision sur 3 change par rapport aux règles publiées.')).toBeVisible();
+  await capturer(page, 'regles-modifiees');
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByText('Brouillon enregistré', { exact: true })).toBeVisible();
+  await capturer(page, 'regles-brouillon');
+  await page.getByRole('link', { name: "Voir l'historique" }).click();
+  await expect(page.locator('[data-entrees] > li')).toHaveCount(1);
+  await page.evaluate(() => document.fonts.ready);
+  await capturer(page, 'journal-regle');
+});
+
+test('journal vide', async ({ page }) => {
+  await ouvrir(page, '/journal');
+  await capturer(page, 'journal-vide');
+});
+
+for (const etat of ['chargement', 'erreur']) {
+  test(`état ${etat}`, async ({ page }) => {
+    await ouvrir(page, `/exceptions?etat=${etat}`);
+    // Pas d'attente des animations : celle du squelette ne finit jamais, Playwright la remet à son début.
+    await expect(page).toHaveScreenshot(`app-etat-${etat}.png`, { fullPage: true });
+  });
+}
