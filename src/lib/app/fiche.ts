@@ -38,7 +38,7 @@ export function verifications(d: Decision): Verification[] {
 export function verdict(d: Decision): { avant: string; montant: string; apres: string } {
   const fin: Record<Resultat, string> = {
     Acceptée: ' passe.',
-    Refusée: ' est refusée.',
+    Refusée: ' ne passe pas.',
     "Envoyée à l'analyste": " part chez l'analyste.",
   };
   return { avant: 'La commande de ', montant: euros(d.montant), apres: fin[d.resultat] };

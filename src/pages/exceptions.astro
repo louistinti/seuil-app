@@ -187,14 +187,27 @@ const filtres = [
     viserTitre();
   });
 
+  /** Plus rien dans la vue alors que la file n'est pas vide : on revient à toute la file, pour enchaîner sur la suivante. */
+  const enchainer = () => {
+    if (visibles().length > 0 || file(lireEtat().journal).length === 0) return;
+    filtre = 'toutes';
+    recherche.value = '';
+    // Sans quoi un rechargement filtrerait encore sur le client décidé.
+    const adresse = new URL(location.href);
+    adresse.searchParams.delete('client');
+    history.replaceState(null, '', adresse);
+    afficher();
+  };
+
   const apres = (entree: EntreeDecision) => {
+    enchainer();
     annoncer(
       `Commande de ${entree.client} ${entree.decision === 'Acceptée' ? 'acceptée' : 'refusée'}, décision inscrite au journal. Démonstration : rien n'est envoyé.`,
       'coche',
     );
     viserTitre();
   };
-  for (const p of panneaux) brancherDecision(p, p.dataset.panneau!, apres);
+  for (const p of panneaux) brancherDecision(p, p.dataset.panneau!, apres, viserTitre);
 
   suivre(afficher);
 </script>

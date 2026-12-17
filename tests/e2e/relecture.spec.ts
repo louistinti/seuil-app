@@ -1,6 +1,6 @@
-// Défauts trouvés par la relecture du 17 décembre 2026 : un parcours par défaut, pour qu'aucun ne revienne.
+// Défauts trouvés par les deux relectures du 17 décembre 2026 : un parcours par défaut, pour qu'aucun ne revienne.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const MOTIF = 'Litige confirmé, commande bloquée.';
 const panneau = (page: Page) => page.locator('[data-panneau]:visible');
@@ -12,10 +12,17 @@ const saisirMotif = async (page: Page, motif: string, confirmer: string) => {
   await page.getByLabel('Motif de votre décision').locator('visible=true').fill(motif);
   await page.getByRole('button', { name: confirmer }).locator('visible=true').click();
 };
+/** Écart entre le bas du message et le haut d'un élément : négatif si le message le recouvre. */
+const sousLeMessage = async (page: Page, element: Locator) => {
+  const m = (await page.locator('.message-app').boundingBox())!;
+  return (await element.boundingBox())!.y - m.y - m.height;
+};
 const seuilRetard = (page: Page) => page.getByRole('combobox', { name: 'Seuil, condition 3' });
 
 test.describe('message après une action', () => {
   test('la confirmation reste visible quand le panneau suivant prend le focus', async ({ page }) => {
+    // Sans défilement doux, la position mesurée est la position finale.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/exceptions');
     await ouvrir(page, 'Groupe Orvelle');
     await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
@@ -24,13 +31,22 @@ test.describe('message après une action', () => {
     // Le message ne recouvre pas le titre qui a le focus.
     const titre = page.getByRole('heading', { name: 'Fonderie Brévanne' });
     await expect(titre).toBeFocused();
-    // Répété jusqu'à la fin du défilement doux.
-    const ecart = async () => {
-      const bas = (await page.locator('.message-app').boundingBox())!;
-      return (await titre.boundingBox())!.y - bas.y - bas.height;
-    };
-    await expect.poll(ecart).toBeGreaterThanOrEqual(0);
+    expect(await sousLeMessage(page, titre)).toBeGreaterThanOrEqual(0);
     await expect(titre).toBeInViewport({ ratio: 1 });
+  });
+
+  test('un élément caché sous le message remonte à la vue quand il prend le focus', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: page.viewportSize()!.width, height: 500 });
+    await page.goto('/exceptions');
+    await ouvrir(page, 'Groupe Orvelle');
+    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    const ligne = page.locator('table').getByRole('button', { name: 'Scierie du Haut-Lauzet' });
+    // Le bouton est posé juste sous le haut de la fenêtre, là où se tient le message.
+    await ligne.evaluate((b) => window.scrollTo(0, window.scrollY + b.getBoundingClientRect().top - 30));
+    expect(await sousLeMessage(page, ligne)).toBeLessThan(0);
+    await ligne.focus();
+    expect(await sousLeMessage(page, ligne)).toBeGreaterThanOrEqual(0);
   });
 
   test('le message se ferme, et disparaît quand on passe à une autre demande', async ({ page }) => {
@@ -88,10 +104,70 @@ test.describe('une demande, une décision', () => {
     await autre.getByRole('button', { name: 'Confirmer', exact: true }).click();
 
     await expect(page.getByLabel('Motif de votre décision')).toBeHidden();
-    await expect(message(page, "Cette demande vient d'être décidée dans un autre onglet.")).toBeInViewport();
-    await expect(page.getByText(/^Acceptée par Credit manager, le /)).toBeVisible();
+    await expect(message(page, "La demande de Menuiseries Valdorre vient d'être décidée dans un autre onglet.")).toBeInViewport();
+    await expect(page.getByText(/^Acceptée par Credit manager, le /)).toBeFocused();
     await page.goto('/journal');
     await expect(entrees(page)).toHaveCount(1);
+  });
+
+  test('deux onglets, dans la file : le message nomme la demande décidée, et le focus va au panneau suivant', async ({ page, context }) => {
+    const autre = await context.newPage();
+    for (const p of [page, autre]) {
+      await p.goto('/exceptions');
+      await ouvrir(p, 'Fonderie Brévanne');
+      await panneau(p).getByRole('button', { name: 'Refuser' }).click();
+    }
+    await page.getByLabel('Motif de votre décision').locator('visible=true').fill(MOTIF);
+    await saisirMotif(autre, MOTIF, 'Confirmer le refus');
+
+    await expect(message(page, "La demande de Fonderie Brévanne vient d'être décidée dans un autre onglet.")).toBeInViewport();
+    await expect(panneau(page).getByRole('heading', { name: 'Scierie du Haut-Lauzet' })).toBeFocused();
+  });
+
+  test('deux onglets : une réinitialisation est annoncée, et la saisie refermée rend le focus', async ({ page, context }) => {
+    const autre = await context.newPage();
+    await autre.goto('/clients/trehault');
+    await autre.getByRole('button', { name: 'Confirmer', exact: true }).click();
+    await page.goto('/exceptions');
+    const refuser = panneau(page).getByRole('button', { name: 'Refuser' });
+    await refuser.click();
+    await page.getByLabel('Motif de votre décision').locator('visible=true').fill(MOTIF);
+    await autre.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+
+    await expect(message(page, 'Démo réinitialisée dans un autre onglet')).toBeInViewport();
+    await expect(refuser).toBeFocused();
+    await expect(message(autre, 'effacés de ce navigateur')).toBeVisible();
+  });
+
+  test('deux activations d’affilée n’inscrivent qu’une décision', async ({ page }) => {
+    await page.goto('/clients/valdorre');
+    await page.getByRole('button', { name: 'Confirmer', exact: true }).evaluate((b: HTMLButtonElement) => {
+      b.click();
+      b.click();
+    });
+    await page.goto('/journal');
+    await expect(entrees(page)).toHaveCount(1);
+  });
+
+  test('un refus recommandé ne se lit pas comme un refus déjà décidé', async ({ page }) => {
+    await page.goto('/clients/trehault');
+    const decision = page.locator('[data-decision]');
+    await expect(decision.getByRole('heading')).toHaveText(/^La commande de 12\s500\s€ ne passe pas\.$/);
+    await decision.getByRole('button', { name: 'Confirmer', exact: true }).click();
+    await expect(decision.getByRole('heading')).toHaveText(/^La commande de 12\s500\s€ est refusée\.$/);
+  });
+
+  test('décider depuis une fiche mène à la demande suivante de la file', async ({ page }) => {
+    await page.goto('/clients/brevanne');
+    await page.getByRole('link', { name: 'Décider dans la file' }).click();
+    await panneau(page).getByRole('button', { name: 'Refuser' }).click();
+    await saisirMotif(page, MOTIF, 'Confirmer le refus');
+
+    await expect(message(page, 'Commande de Fonderie Brévanne refusée')).toBeVisible();
+    await expect(panneau(page).getByRole('heading', { name: 'Scierie du Haut-Lauzet' })).toBeFocused();
+    await expect(page.getByRole('searchbox')).toHaveValue('');
+    await page.reload();
+    await expect(page.locator('table').getByRole('button')).toHaveCount(2);
   });
 
   test('réinitialiser pendant la saisie d’un motif referme le formulaire', async ({ page }) => {
@@ -117,6 +193,30 @@ test.describe('une demande, une décision', () => {
 
 test.describe('brouillon de règle', () => {
   const etiquette = (page: Page) => page.locator('[data-etat-brouillon]');
+
+  test('les choix des listes sont lisibles sur le fond de la liste ouverte', async ({ page }) => {
+    await page.goto('/regles');
+    await page.getByRole('button', { name: 'Modifier' }).click();
+    // Le navigateur dessine la liste ouverte avec la couleur et le fond du select. Axe ne la voit pas.
+    const contraste = await page.getByRole('combobox').first().evaluate((liste) => {
+      const { color, backgroundColor } = getComputedStyle(liste);
+      const luminance = (c: string) => {
+        const [r, v, b] = c.match(/[\d.]+/g)!.map((x) => Number(x) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4));
+        return 0.2126 * r + 0.7152 * v + 0.0722 * b;
+      };
+      const [clair, sombre] = [luminance(color), luminance(backgroundColor)].sort((a, b) => b - a);
+      return (clair + 0.05) / (sombre + 0.05);
+    });
+    expect(contraste).toBeGreaterThanOrEqual(4.5);
+  });
+
+  test('sur mobile, « Publier » occupe toute la largeur pendant une modification', async ({ page, viewport }) => {
+    test.skip(viewport!.width !== 390, 'propre au mobile');
+    await page.goto('/regles');
+    await page.getByRole('button', { name: 'Modifier' }).click();
+    const largeur = async (l: Locator) => (await l.boundingBox())!.width;
+    expect(await largeur(page.getByRole('button', { name: 'Publier' }))).toBe(await largeur(page.locator('main')));
+  });
 
   test('l’écran s’ouvre en lecture et « Brouillon non publié » n’apparaît qu’avec un brouillon', async ({ page }) => {
     await page.goto('/regles');

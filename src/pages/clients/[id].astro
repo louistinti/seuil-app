@@ -204,7 +204,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   import { brancherDecision } from '../../lib/app/decision-dom';
   import { annoncer, badge } from '../../lib/app/dom';
   import { suiteVerdict } from '../../lib/app/fiche';
-  import { derniereDecision, moment } from '../../lib/app/journal';
+  import { derniereDecision, moment, type EntreeDecision } from '../../lib/app/journal';
   import { suivre } from '../../lib/app/stockage';
 
   const carte = document.querySelector<HTMLElement>('[data-decision]')!;
@@ -212,15 +212,17 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => carte.querySelector<T>(s)!;
 
   if (carte.querySelector('[data-motif]')) {
-    brancherDecision(carte, id, (entree) => {
+    const viserDecision = () => $('[data-suite-texte]').focus();
+    const apres = (entree: EntreeDecision) => {
       annoncer(
         entree.decision === "Envoyée à l'analyste"
           ? "Demande ajoutée à la file des exceptions, motif inscrit au journal. Démonstration : rien n'est envoyé."
           : "Décision inscrite au journal. Démonstration : rien n'est envoyé.",
         'coche',
       );
-      $('[data-suite-texte]').focus();
-    });
+      viserDecision();
+    };
+    brancherDecision(carte, id, apres, viserDecision);
   }
 
   // Ce que disent les règles, tel que rendu par le serveur : à remettre après une réinitialisation.
