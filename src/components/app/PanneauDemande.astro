@@ -36,6 +36,7 @@ const annonce = annonceMotif(d.regle, ['Acceptée', 'Refusée']);
       Commande de {euros(demande.montant)}{entites.length > 0 && `, ${entites.length} entités`}
     </p>
     {d.priorite === 'haute' && <BadgePriorite />}
+    <a class="lien-app" href={`/clients/${demande.client.id}`}>Voir la fiche client</a>
   </div>
 
   <ListeFaits faits={faitsDemande(demande)} titre="Faits de la demande" />
@@ -95,6 +96,11 @@ const annonce = annonceMotif(d.regle, ['Acceptée', 'Refusée']);
     font-size: var(--text-xs-size);
     line-height: var(--text-xs-line);
     font-weight: 600;
+  }
+
+  /* Motif saisi librement : une longue adresse passe à la ligne. */
+  .renvoi p {
+    overflow-wrap: anywhere;
   }
 
   .renvoi {

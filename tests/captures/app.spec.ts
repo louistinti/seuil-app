@@ -1,4 +1,4 @@
-// Références du produit : les quatre écrans et les états qu'ils ne montrent pas au repos.
+// Références du produit : les écrans et les états qu'ils ne montrent pas au repos.
 // L'horloge est figée : une décision inscrit la date et l'heure au journal et sur la fiche client.
 import { expect, test, type Page } from '@playwright/test';
 import { animationsFinies, ouvrir } from './outils';
@@ -103,11 +103,29 @@ test.describe('fiche client', () => {
     await page.evaluate(() => document.fonts.ready);
     await capturer(page, 'exceptions-renvoyee');
   });
+
+  // Décision contraire aux règles, factures échues, groupe, nouveau client sans historique.
+  test('les autres fiches, et un refus confirmé', async ({ page }) => {
+    for (const id of ['brevanne', 'orvelle', 'haut-lauzet', 'trehault']) {
+      await ouvrir(page, `/clients/${id}`);
+      await capturer(page, `client-${id}`);
+    }
+    await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
+    await capturer(page, 'client-refusee');
+  });
+});
+
+test('liste des clients et page 404', async ({ page }) => {
+  await ouvrir(page, '/clients');
+  await capturer(page, 'clients');
+  await ouvrir(page, '/inconnue');
+  await capturer(page, '404');
 });
 
 test('éditeur de règles : au repos, seuil modifié, brouillon enregistré, historique', async ({ page }) => {
   await ouvrir(page, '/regles');
   await capturer(page, 'regles');
+  await page.getByRole('button', { name: 'Modifier' }).click();
   await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
   await expect(page.getByText('1 décision sur 3 change par rapport aux règles publiées.')).toBeVisible();
   await capturer(page, 'regles-modifiees');

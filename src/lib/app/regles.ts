@@ -2,6 +2,7 @@
 // Vocabulaire, blocs et évaluation des conditions : ceux du rédacteur en langage naturel. Moteur : decider().
 import data from '../../data/app.json';
 import redacteur from '../../data/regles-langage-naturel.json';
+import type { Entree, EntreeRegle } from './journal';
 import { blocs, modifier, regleVraie, type Bloc, type Condition, type RegleBrouillon } from '../regle-langage-naturel';
 import { clients, decider, euros, regles, seuils, type Decision, type NumeroRegle, type Resultat } from '../simulateur';
 
@@ -46,6 +47,15 @@ export function blocsRegle(r: RegleBrouillon): Bloc[] {
 /** La règle en toutes lettres, pour le journal. */
 export const texteRegle = (r: RegleBrouillon) =>
   `Règle ${ORDRE_BROUILLON} : ${blocsRegle(r).map((b) => (b.type === 'bloc' ? b.libelle : b.texte)).join(' ')}, alors ${r.resultat}.`;
+
+export type EtatBrouillon = 'aucun' | 'non_publie' | 'validation_demandee';
+
+/** La validation demandée vaut pour le texte exact du brouillon, et tant que rien n'a été enregistré après elle. */
+export function etatBrouillon(brouillon: RegleBrouillon | null, journal: Entree[]): EtatBrouillon {
+  if (!brouillon) return 'aucun';
+  const derniere = journal.findLast((e): e is EntreeRegle => e.type === 'regle');
+  return derniere?.action === 'Validation demandée' && derniere.texte === texteRegle(brouillon) ? 'validation_demandee' : 'non_publie';
+}
 
 export interface MotRegle {
   texte: string;

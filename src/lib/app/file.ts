@@ -94,7 +94,7 @@ export function faitsDemande({ client, decision: d, entites }: Demande): Fait[] 
     { libelle: `Limite${groupe}`, valeur: client.limite === null ? 'Aucune limite' : euros(client.limite) },
     { libelle: 'Usage de la limite', valeur: affichageUsage(d) },
     { libelle: 'Retard en cours', valeur: jours(client.retard_en_cours_jours) },
-    { libelle: 'Pire retard sur 12 mois', valeur: client.limite === null ? 'Sans historique' : jours(client.pire_retard_12_mois_jours) },
+    { libelle: 'Pire retard réglé sur 12 mois', valeur: client.limite === null ? 'Sans historique' : jours(client.pire_retard_12_mois_jours) },
     { libelle: "Couverture d'assurance-crédit", valeur: client.couverture_assurance_credit === 0 ? 'Aucune' : euros(client.couverture_assurance_credit) },
   ];
 }

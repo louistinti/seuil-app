@@ -47,4 +47,18 @@ export function demandeParId(id: string): Demande {
   return demande;
 }
 
-export const fiches = data.fiches;
+export interface Fiche {
+  demande: string;
+  /** null : nouveau client. */
+  client_depuis: number | null;
+  conditions_paiement: string | null;
+  /** Factures réglées. Vide pour un nouveau client. */
+  retards_par_mois: { mois: string; jours: number }[];
+  /** Échéance négative : facture échue depuis ce nombre de jours. */
+  factures_ouvertes: { piece: string; echeance_jours: number; montant: number }[];
+  assurance: { police: string };
+  informations_legales: { procedure_collective: string; comptes_annuels: string };
+}
+
+/** Une fiche par client, par identifiant de client. */
+export const fiches: Record<string, Fiche> = data.fiches;

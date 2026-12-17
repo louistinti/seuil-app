@@ -11,21 +11,22 @@ Le site qui présente le produit est un projet à part : [seuil.louistdesign.me]
 | Écran | Adresse | Rôle |
 |---|---|---|
 | File des exceptions | `/exceptions` | Décider des demandes que les règles n'ont pas tranchées |
+| Clients | `/clients` | Retrouver un client, son encours et l'état de sa demande |
 | Fiche client | `/clients/valdorre` | Voir pourquoi une commande passe, confirmer ou envoyer à l'analyste |
-| Règles | `/regles` | Modifier la règle 2 et tester le brouillon sur les demandes |
+| Règles | `/regles` | Modifier la règle 2 et tester le brouillon sur 3 clients de démonstration |
 | Journal | `/journal` | Retrouver chaque décision, sa règle et son motif |
 
 ## Limites
 
 - Pas de compte ni de serveur : les décisions sont gardées dans le navigateur. « Réinitialiser la démo » les efface.
 - Seule la règle 2 se modifie, et un brouillon ne change aucune décision.
-- Une seule fiche client est disponible.
+- Cinq clients, une demande chacun.
 
 ## Arborescence
 
 ```
 src/
-  pages/             les quatre écrans
+  pages/             les écrans
   components/        composants partagés, et app/ pour ceux des écrans
   data/              app.json (demandes), simulateur.json (clients, règles, cas de test)
   lib/simulateur.ts  moteur de décision, fonction pure
@@ -51,8 +52,13 @@ npm run ds:tokens      # génère tokens.css et tokens.json depuis design-system
 npm run ds:test        # tests des outils du design system
 npm run ds:contrastes  # contrastes WCAG AA des deux thèmes
 npm run -s ds:verifier # valeurs en dur et tokens inconnus dans src/, en JSON
+npm run ds:ecarts      # échoue seulement sur un nouvel écart
 npm run ds:inventaire  # inventaire des valeurs en dur de src/
 ```
+
+## Tests automatiques
+
+`.github/workflows/tests.yml` lance les contrôles ci-dessus à chaque PR et à chaque envoi sur `main`, sauf les captures de référence, propres à Windows.
 
 ## Mise en ligne
 

@@ -29,7 +29,7 @@ export interface EntreeRegle {
   id: string;
   quand: string;
   auteur: string;
-  action: 'Brouillon enregistré' | 'Validation demandée';
+  action: 'Brouillon enregistré' | 'Brouillon supprimé' | 'Validation demandée';
   /** La règle en toutes lettres au moment de l'action. */
   texte: string;
 }
@@ -102,6 +102,12 @@ export function entreeRegle(action: EntreeRegle['action'], texte: string, auteur
 /** Dernière décision prise par une personne sur une demande. */
 export function derniereDecision(journal: Entree[], demande: string): EntreeDecision | undefined {
   return journal.findLast((e): e is EntreeDecision => e.type === 'decision' && e.demande === demande);
+}
+
+/** Une demande se décide une fois. Envoyée à l'analyste par une personne, elle attend encore son accord ou son refus. */
+export function peutDecider(demande: string, choix: Resultat, journal: Entree[]): boolean {
+  const derniere = derniereDecision(journal, demande);
+  return !derniere || (derniere.decision === "Envoyée à l'analyste" && choix !== "Envoyée à l'analyste");
 }
 
 const FORMAT = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });

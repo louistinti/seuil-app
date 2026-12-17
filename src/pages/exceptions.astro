@@ -5,7 +5,7 @@ import App from '../layouts/App.astro';
 import Bouton from '../components/Bouton.astro';
 import LigneDemande from '../components/app/LigneDemande.astro';
 import PanneauDemande from '../components/app/PanneauDemande.astro';
-import { demandes, fiches } from '../lib/app/donnees';
+import { clients, demandes } from '../lib/app/donnees';
 import { compteurs, file, resumeFile, tauxBoutEnBout } from '../lib/app/file';
 
 const enFile = file([]);
@@ -13,7 +13,7 @@ const selection = enFile[0].id;
 const n = compteurs(enFile);
 const taux = tauxBoutEnBout([]);
 // Les demandes que les règles ont tranchées n'entrent dans la file que si une personne les renvoie depuis la fiche.
-const renvoyables = demandes.filter((d) => !enFile.includes(d) && Object.values(fiches).some((f) => f.demande === d.id));
+const renvoyables = demandes.filter((d) => !enFile.includes(d));
 const toutes = [...enFile, ...renvoyables];
 const presente = (id: string) => enFile.some((d) => d.id === id);
 const filtres = [
@@ -75,7 +75,7 @@ const filtres = [
 
   <div class="vide-app" data-sans-resultat hidden>
     <h2 class="titre-app" tabindex="-1" data-focus data-sans-resultat-texte></h2>
-    <a class="lien-app" href="/clients/valdorre" data-fiche hidden>Voir la fiche de Menuiseries Valdorre</a>
+    {clients.map((c) => <a class="lien-app" href={`/clients/${c.id}`} data-fiche={c.nom} hidden>Voir la fiche de {c.nom}</a>)}
     <button type="button" class="bouton bouton--secondaire" data-tout-voir>Voir toute la file</button>
   </div>
 
@@ -89,7 +89,7 @@ const filtres = [
 <script>
   import { brancherDecision } from '../lib/app/decision-dom';
   import { demandeParId } from '../lib/app/donnees';
-  import { annoncer } from '../lib/app/dom';
+  import { annoncer, effacerMessage } from '../lib/app/dom';
   import { compteurs, correspond, file, resumeFile, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
   import { derniereDecision, type EntreeDecision } from '../lib/app/journal';
   import { lireEtat, suivre } from '../lib/app/stockage';
@@ -144,13 +144,14 @@ const filtres = [
     $('[data-sans-resultat-texte]').textContent = saisie
       ? `Aucune demande en attente pour « ${saisie} ».`
       : 'Aucune demande ne correspond à ce filtre.';
-    $('[data-fiche]').hidden = !saisie || !trouve('Menuiseries Valdorre', saisie);
+    for (const lien of tous('[data-fiche]')) lien.hidden = !saisie || !trouve(lien.dataset.fiche!, saisie);
   };
 
   /** Titre de ce qui est affiché : le panneau, ou l'état vide. Le focus y va après une action. */
   const viserTitre = () => tous('[data-focus]').find((t) => t.offsetParent !== null)?.focus();
 
   const ouvrir = (id: string) => {
+    effacerMessage();
     selection = id;
     afficher();
     const d = demandeParId(id);

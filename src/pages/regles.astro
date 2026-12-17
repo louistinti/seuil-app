@@ -1,5 +1,5 @@
 ---
-// Éditeur de règles : les 4 règles en blocs, la règle 2 en cours de modification, son test sur 3 clients, la gouvernance.
+// Éditeur de règles : les 4 règles en blocs, la règle 2 modifiable, son test sur 3 clients, la gouvernance.
 // Les écrans continuent d'appliquer les règles publiées : un brouillon ne décide rien.
 import App from '../layouts/App.astro';
 import Etiquette from '../components/Etiquette.astro';
@@ -19,9 +19,9 @@ const definitions = textes.choix;
 <App titre="Règles de décision" description="Les 4 règles de la politique de crédit, en blocs modifiables, testées avant publication. Données fictives." ecran="regles">
   <p slot="sous-titre" class="texte-secondaire">Appliquées dans l'ordre : la première qui correspond décide.</p>
   <div slot="actions" class="actions-app actions-page">
-    <Etiquette>Brouillon non publié</Etiquette>
+    <span data-etat-brouillon hidden><Etiquette><span data-etat-brouillon-texte>Brouillon non publié</span></Etiquette></span>
     <a class="bouton bouton--verre bouton--compact" href="/journal?filtre=regles">Voir l'historique</a>
-    <button type="button" class="bouton bouton--principal bouton--compact" data-publier>Publier<Icone nom="fleche" /></button>
+    <button type="button" class="bouton bouton--principal bouton--compact" data-publier hidden>Publier<Icone nom="fleche" /></button>
   </div>
 
   <div class="colonnes-app">
@@ -30,7 +30,7 @@ const definitions = textes.choix;
         regles.map((r) =>
           r.ordre === ORDRE_BROUILLON ? (
             <CarteRegle regle={r} modifiable>
-              <div class="pied-regle" data-pied-edition>
+              <div class="pied-regle" data-pied-edition hidden>
                 <button type="button" class="lien-app" data-ajouter>
                   Ajouter une condition
                 </button>
@@ -44,7 +44,7 @@ const definitions = textes.choix;
                   </button>
                 </div>
               </div>
-              <div class="actions-app" data-pied-lecture hidden>
+              <div class="actions-app" data-pied-lecture>
                 <button type="button" class="bouton bouton--verre bouton--compact" data-modifier>
                   Modifier
                 </button>
@@ -106,11 +106,11 @@ const definitions = textes.choix;
 <script>
   import { utilisateur } from '../lib/app/donnees';
   import { annoncer, badge } from '../lib/app/dom';
-  import { entreeRegle } from '../lib/app/journal';
+  import { entreeRegle, type EntreeRegle } from '../lib/app/journal';
   import {
-    ajouterCondition, blocsRegle, CONDITIONS_MAX, CONDITIONS_PUBLIEES, identiques, modifier, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle,
+    ajouterCondition, blocsRegle, CONDITIONS_MAX, CONDITIONS_PUBLIEES, etatBrouillon, identiques, modifier, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle,
   } from '../lib/app/regles';
-  import { ajouter, garderBrouillon, lireEtat, suivre } from '../lib/app/stockage';
+  import { ajouter, estVide, garderBrouillon, lireEtat, suivre } from '../lib/app/stockage';
   import { svgIcone } from '../lib/icones';
   import { textes, type RegleBrouillon } from '../lib/regle-langage-naturel';
   import { typo } from '../lib/typo';
@@ -122,8 +122,10 @@ const definitions = textes.choix;
     Object.assign(document.createElement(nom), proprietes);
 
   const enregistree = () => lireEtat().brouillon ?? reglePubliee;
-  let edition = lireEtat().brouillon === null;
+  let edition = false;
   let regle: RegleBrouillon = enregistree();
+  /** Ce qui était enregistré au dernier affichage : pour savoir si un autre onglet l'a changé. */
+  let base: RegleBrouillon = regle;
 
   const dessinerBlocs = () => {
     conteneur.replaceChildren();
@@ -180,7 +182,17 @@ const definitions = textes.choix;
     if ($('[data-resume-test]').textContent !== resume) $('[data-resume-test]').textContent = resume;
   };
 
+  const afficherEtat = () => {
+    const { brouillon, journal } = lireEtat();
+    const etat = etatBrouillon(brouillon, journal);
+    $('[data-etat-brouillon]').hidden = etat === 'aucun';
+    // Rien à publier tant que rien n'est modifié.
+    $('[data-publier]').hidden = etat === 'aucun' && !edition;
+    $('[data-etat-brouillon-texte]').textContent = etat === 'validation_demandee' ? 'Validation demandée' : 'Brouillon non publié';
+  };
+
   const afficher = () => {
+    afficherEtat();
     carte.toggleAttribute('data-edition', edition);
     $('[data-statut]').textContent = edition ? 'En cours de modification' : identiques(regle, reglePubliee) ? 'Règle publiée' : 'Brouillon enregistré';
     $('[data-pied-edition]').hidden = !edition;
@@ -190,7 +202,7 @@ const definitions = textes.choix;
     dessinerTest();
   };
 
-  const journaliser = (action: 'Brouillon enregistré' | 'Validation demandée') => ajouter(entreeRegle(action, texteRegle(enregistree()), utilisateur.nom, new Date()));
+  const journaliser = (action: EntreeRegle['action']) => ajouter(entreeRegle(action, texteRegle(enregistree()), utilisateur.nom, new Date()));
 
   conteneur.addEventListener('change', (e) => {
     const liste = e.target as HTMLSelectElement;
@@ -226,31 +238,45 @@ const definitions = textes.choix;
     edition = false;
     if (identiques(regle, enregistree())) annoncer('Aucune modification à enregistrer.');
     else {
-      garderBrouillon(identiques(regle, reglePubliee) ? null : regle);
-      journaliser('Brouillon enregistré');
-      annoncer('Brouillon enregistré dans ce navigateur. Les règles publiées continuent de décider.', 'coche');
+      const retour = identiques(regle, reglePubliee);
+      garderBrouillon(retour ? null : regle);
+      journaliser(retour ? 'Brouillon supprimé' : 'Brouillon enregistré');
+      annoncer(
+        retour
+          ? 'Brouillon supprimé : la règle 2 est de nouveau la règle publiée.'
+          : 'Brouillon enregistré dans ce navigateur. Les règles publiées continuent de décider.',
+        'coche',
+      );
     }
     afficher();
     $('[data-modifier]').focus();
   });
   $('[data-publier]').addEventListener('click', () => {
     if (edition && !identiques(regle, enregistree())) annoncer('Enregistrez ou annulez la modification avant de publier.', 'alerte');
-    else if (identiques(enregistree(), reglePubliee)) annoncer('Le brouillon est identique aux règles publiées : rien à publier.');
+    else if (identiques(enregistree(), reglePubliee)) annoncer('Aucun brouillon à publier : modifiez la règle 2, puis enregistrez.');
+    else if (etatBrouillon(lireEtat().brouillon, lireEtat().journal) === 'validation_demandee') annoncer('La validation de ce brouillon est déjà demandée à la direction financière.');
     else {
       journaliser('Validation demandée');
       annoncer("Validation demandée à la direction financière. Démonstration : rien n'est envoyé, la règle n'est pas publiée.", 'coche');
     }
   });
 
-  // Réinitialisation de la démo : retour à la règle publiée, en modification comme au premier affichage.
-  let premiere = true;
+  // Changement venu d'ailleurs : réinitialisation, ou brouillon enregistré dans un autre onglet.
+  // Une modification en cours n'est jamais écrasée, sauf par une réinitialisation.
   suivre((etat) => {
-    if (!premiere && etat.journal.length === 0 && etat.brouillon === null) {
-      edition = true;
-      regle = reglePubliee;
+    const nouvelle = etat.brouillon ?? reglePubliee;
+    const enCours = edition && !identiques(regle, base);
+    const change = !identiques(nouvelle, base);
+    base = nouvelle;
+    if (estVide(etat)) edition = false;
+    else if (enCours) {
+      afficherEtat();
+      if (change) annoncer('Le brouillon a changé dans un autre onglet. Enregistrer remplacera ce brouillon, Annuler le reprendra.', 'alerte');
+      return;
     }
-    if (premiere || etat.journal.length === 0) afficher();
-    premiere = false;
+    regle = nouvelle;
+    if (edition && !change) afficherEtat();
+    else afficher();
   });
 </script>
 

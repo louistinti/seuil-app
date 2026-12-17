@@ -45,4 +45,4 @@ Si un de ces choix pose problème, le signaler avant d'écrire du code.
 
 ## Commandes
 
-Voir `README.md`. Avant de proposer une modification : `npm test`, `npm run ds:test`, `npm run test:e2e`, `npm run build`.
+Voir `README.md`. Avant de proposer une modification : `npm test`, `npm run ds:test`, `npm run ds:ecarts`, `npm run test:e2e`, `npm run build`. GitHub les relance à chaque PR.

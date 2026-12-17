@@ -9,6 +9,7 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/app.css';
 import '../components/Bouton.astro';
+import Icone from '../components/Icone.astro';
 import BarreApp from '../components/app/BarreApp.astro';
 import EtatErreur from '../components/app/EtatErreur.astro';
 import NavigationApp from '../components/app/NavigationApp.astro';
@@ -19,10 +20,11 @@ import { ENTREES, type EcranApp } from '../lib/app/navigation';
 interface Props {
   titre: string;
   description: string;
-  ecran: EcranApp;
+  /** Absent sur la page 404. */
+  ecran?: EcranApp;
   chemin?: string;
 }
-const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)!.href } = Astro.props;
+const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)?.href } = Astro.props;
 ---
 
 <!doctype html>
@@ -34,7 +36,7 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
     <meta name="description" content={description} />
     <!-- Démonstration : hors des moteurs de recherche. -->
     <meta name="robots" content="noindex" />
-    {Astro.site && <link rel="canonical" href={new URL(chemin, Astro.site)} />}
+    {Astro.site && chemin && <link rel="canonical" href={new URL(chemin, Astro.site)} />}
     <meta name="theme-color" content="#121516" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <!-- États de démonstration, posés avant l'affichage pour éviter un clignotement. -->
@@ -48,9 +50,9 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
   <body class="app" data-theme="produit">
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
     <div class="cadre">
-      <BarreApp />
-      <div class="zone-nav"><NavigationApp courant={ecran} /></div>
-      <main id="contenu">
+      <BarreApp file={ecran === 'exceptions'} />
+      <div class="zone-nav"><NavigationApp courant={ecran} chemin={chemin} /></div>
+      <main id="contenu" tabindex="-1">
         <div class="entete-app">
           <div class="entete-textes">
             <h1>{titre}</h1>
@@ -58,10 +60,13 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
           </div>
           <div class="si-pret"><slot name="actions" /></div>
         </div>
-        <p class="message-app si-pret" role="status" data-message></p>
+        <div class="message-app si-pret">
+          <p role="status" data-message></p>
+          <button type="button" aria-label="Fermer le message" data-message-fermer hidden><Icone nom="fermer" /></button>
+        </div>
         <div class="si-pret"><slot /></div>
         <div class="zone-etat zone-etat--chargement"><Squelette /></div>
-        <div class="zone-etat zone-etat--erreur"><EtatErreur chemin={chemin} /></div>
+        <div class="zone-etat zone-etat--erreur"><EtatErreur chemin={chemin ?? '/exceptions'} /></div>
       </main>
       <footer>
         <p>{mention}</p>
@@ -73,13 +78,19 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
     </div>
 
     <script>
-      import { annoncer } from '../lib/app/dom';
+      import { annoncer, effacerMessage } from '../lib/app/dom';
       import { reinitialiser } from '../lib/app/stockage';
 
       document.querySelector('[data-reinitialiser]')?.addEventListener('click', () => {
         reinitialiser();
         annoncer('Démo réinitialisée : décisions, journal et brouillon de règle sont effacés de ce navigateur.');
         window.scrollTo({ top: 0 });
+      });
+
+      // Le bouton disparaît avec le message : le focus va au contenu, sans faire défiler la page.
+      document.querySelector('[data-message-fermer]')?.addEventListener('click', () => {
+        effacerMessage();
+        document.querySelector<HTMLElement>('#contenu')?.focus({ preventScroll: true });
       });
     </script>
   </body>
@@ -108,6 +119,10 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
   .zone-nav {
     grid-area: nav;
     padding-top: var(--space-150);
+  }
+
+  main:focus {
+    outline: none;
   }
 
   main {
@@ -142,7 +157,7 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
   }
 
   /* La zone de message reste dans la page pour être annoncée, sans prendre de place quand elle est vide. */
-  .message-app:empty {
+  .message-app:has([data-message]:empty) {
     margin-top: calc(-1 * var(--space-300));
   }
 
@@ -190,7 +205,7 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
       line-height: var(--title-md-line);
     }
 
-    .message-app:empty {
+    .message-app:has([data-message]:empty) {
       margin-top: calc(-1 * var(--space-200));
     }
 

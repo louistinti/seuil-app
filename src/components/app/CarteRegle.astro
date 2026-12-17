@@ -1,9 +1,8 @@
 ---
-// Une règle de la politique, en blocs : numéro, nom, résultat, conditions. La règle en modification est dessinée
-// par le script de la page ; les autres sont en lecture seule.
+// Une règle de la politique, en blocs : numéro, nom, résultat, conditions. Toutes s'affichent en lecture ; celle qui
+// se modifie est redessinée par le script de la page.
 import Badge from '../Badge.astro';
 import Etiquette from '../Etiquette.astro';
-import Icone from '../Icone.astro';
 import { blocsLecture } from '../../lib/app/regles';
 import type { Regle } from '../../lib/simulateur';
 
@@ -14,23 +13,19 @@ interface Props {
 const { regle, modifiable = false } = Astro.props;
 ---
 
-<li class="carte-app regle-app" data-regle-modifiable={modifiable ? '' : undefined} data-edition={modifiable ? '' : undefined}>
+<li class="carte-app regle-app" data-regle-modifiable={modifiable ? '' : undefined}>
   <div class="entete-carte">
     <div class="nom">
       <span class="numero chiffres"><span class="sr-only">Règle </span>{regle.ordre}</span>
       <h2 class="titre-app">{regle.nom}</h2>
-      {modifiable && <Etiquette><span data-statut>En cours de modification</span></Etiquette>}
+      {modifiable && <Etiquette><span data-statut>Règle publiée</span></Etiquette>}
     </div>
     <Badge resultat={regle.resultat} />
   </div>
   <div class="blocs chiffres" data-blocs={modifiable ? '' : undefined}>
-    {/* Même encombrement que les listes dessinées ensuite par le script : pas de saut de mise en page. */}
     {
       blocsLecture(regle.ordre).map((b) => (
-        <span class:list={[b.bloc ? 'bloc' : 'mot', { 'bloc--modifiable': b.bloc && modifiable }]}>
-          {b.texte}
-          {b.bloc && modifiable && <Icone nom="chevron" />}
-        </span>
+        <span class={b.bloc ? 'bloc' : 'mot'}>{b.texte}</span>
       ))
     }
   </div>
