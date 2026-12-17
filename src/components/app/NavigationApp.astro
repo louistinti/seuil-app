@@ -5,9 +5,11 @@ import Icone from '../Icone.astro';
 import { ENTREES, type EcranApp } from '../../lib/app/navigation';
 
 interface Props {
-  courant: EcranApp;
+  /** Rubrique courante. Absente sur la page 404. */
+  courant?: EcranApp;
+  chemin?: string;
 }
-const { courant } = Astro.props;
+const { courant, chemin } = Astro.props;
 ---
 
 <nav class="nav-app" aria-label="Produit">
@@ -15,7 +17,7 @@ const { courant } = Astro.props;
     {
       ENTREES.map((e) => (
         <li>
-          <a href={e.href} aria-current={e.cle === courant ? 'page' : undefined}>
+          <a href={e.href} aria-current={e.cle !== courant ? undefined : e.href === chemin ? 'page' : 'true'}>
             <Icone nom={e.icone} taille={18} />
             <span class="nav-libelle">{e.libelle}</span>
           </a>
@@ -51,7 +53,7 @@ const { courant } = Astro.props;
     background: var(--color-bg-subtle);
   }
 
-  a[aria-current='page'] {
+  a[aria-current] {
     background: var(--color-text-primary);
     border-color: var(--color-text-primary);
     color: var(--color-bg-page);

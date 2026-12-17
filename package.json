@@ -18,6 +18,7 @@
     "test:captures:maj": "playwright test --config playwright.captures.config.ts --update-snapshots",
     "ds:tokens": "node design-system/outils/build.ts",
     "ds:verifier": "node design-system/outils/verifier.ts",
+    "ds:ecarts": "node design-system/outils/ecarts.ts",
     "ds:test": "vitest run --config design-system/vitest.config.ts",
     "ds:contrastes": "node design-system/contrastes/contrastes.ts",
     "ds:inventaire": "node design-system/inventaire/inventaire.ts",

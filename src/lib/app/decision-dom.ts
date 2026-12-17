@@ -3,14 +3,17 @@
 import type { Resultat } from '../simulateur';
 import { typo } from '../typo';
 import { demandeParId, utilisateur } from './donnees';
-import { entreeDecision, lireMotif, motifRequis, type EntreeDecision } from './journal';
-import { ajouter } from './stockage';
+import { annoncer, effacerMessage } from './dom';
+import { derniereDecision, entreeDecision, lireMotif, motifRequis, peutDecider, type EntreeDecision } from './journal';
+import { ajouter, estVide, lireEtat, suivre } from './stockage';
 
 const CONFIRMER: Record<Resultat, string> = {
   Acceptée: "Confirmer l'acceptation",
   Refusée: 'Confirmer le refus',
   "Envoyée à l'analyste": "Confirmer l'envoi à l'analyste",
 };
+
+const DEJA_DECIDEE = "Cette demande vient d'être décidée dans un autre onglet. Votre saisie n'a pas été inscrite.";
 
 /** Pourquoi un motif est demandé : la phrase rappelle ce que la règle a établi, ou qu'aucune n'a tranché. */
 function aide(id: string, choix: Resultat): string {
@@ -28,6 +31,8 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
   const champ = form.querySelector('textarea')!;
   const erreur = form.querySelector<HTMLElement>('[data-motif-erreur]')!;
   let origine: HTMLButtonElement | null = null;
+  /** Dernière décision connue quand la saisie du motif a commencé. */
+  let decisionAvant: string | undefined;
 
   const signaler = (enErreur: boolean) => {
     erreur.hidden = !enErreur;
@@ -43,6 +48,11 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
   };
 
   const decider = (choix: Resultat, motif: string) => {
+    if (!peutDecider(id, choix, lireEtat().journal)) {
+      fermer();
+      annoncer(DEJA_DECIDEE, 'alerte');
+      return;
+    }
     const entree = entreeDecision(demandeParId(id), choix, motif, utilisateur.nom, new Date());
     fermer();
     ajouter(entree);
@@ -58,6 +68,8 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
       return;
     }
     origine = bouton;
+    decisionAvant = derniereDecision(lireEtat().journal, id)?.id;
+    effacerMessage();
     form.dataset.pour = choix;
     form.querySelector('[data-motif-aide]')!.textContent = typo(aide(id, choix));
     form.querySelector('[data-motif-confirmer]')!.textContent = CONFIRMER[choix];
@@ -74,6 +86,15 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
       return;
     }
     decider(form.dataset.pour as Resultat, champ.value);
+  });
+
+  // Saisie en cours : elle n'a plus d'objet si la démo est réinitialisée ou si la demande est décidée ailleurs.
+  suivre((etat) => {
+    if (form.hidden) return;
+    const decidee = derniereDecision(etat.journal, id)?.id !== decisionAvant;
+    if (!decidee && !estVide(etat)) return;
+    fermer();
+    if (decidee && !estVide(etat)) annoncer(DEJA_DECIDEE, 'alerte');
   });
 
   champ.addEventListener('input', () => {

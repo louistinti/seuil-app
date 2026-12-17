@@ -3,16 +3,22 @@
 import Etiquette from '../Etiquette.astro';
 import Icone from '../Icone.astro';
 import { utilisateur } from '../../lib/app/donnees';
+
+interface Props {
+  /** Dans la file, la recherche filtre les demandes. Partout ailleurs, elle cherche dans la liste des clients. */
+  file?: boolean;
+}
+const { file = false } = Astro.props;
 ---
 
 <header class="barre">
   <a class="logo-app" href="/exceptions" aria-label="Seuil, file des exceptions"><span aria-hidden="true">S</span></a>
 
-  <!-- Sans JavaScript ou depuis un autre écran, la recherche ouvre la file filtrée. Dans la file, elle filtre à la frappe. -->
-  <form class="recherche" role="search" action="/exceptions" method="get">
-    <label class="sr-only" for="recherche-client">Rechercher un client dans la file</label>
+  <!-- Dans la file et dans la liste des clients, la recherche filtre à la frappe. -->
+  <form class="recherche" role="search" action={file ? '/exceptions' : '/clients'} method="get">
+    <label class="sr-only" for="recherche-client">{file ? 'Rechercher un client dans la file' : 'Rechercher un client'}</label>
     <Icone nom="recherche" />
-    <input id="recherche-client" type="search" name="client" placeholder="Rechercher un client" autocomplete="off" />
+    <input id="recherche-client" type="search" name="client" placeholder={file ? 'Rechercher dans la file' : 'Rechercher un client'} autocomplete="off" />
   </form>
 
   <div class="compte">

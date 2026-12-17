@@ -110,7 +110,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 
 ### Navigation du produit
 - **Variantes.** Desktop : colonne d'icônes rondes de 48 px. Mobile (non dessinée) : barre basse fixe, 4 entrées, icône et libellé toujours visibles.
-- **États.** Défaut et page courante : dessinés sur desktop (fond `--color-text-primary`, icône `--color-bg-page`, `aria-current="page"`). Survol : à dériver (`--color-bg-subtle`, et le nom de l'écran apparaît à droite, comme au focus). Focus : règle commune. Désactivé, erreur : sans objet.
+- **États.** Défaut et page courante : dessinés sur desktop (fond `--color-text-primary`, icône `--color-bg-page`, `aria-current="page"`, ou `"true"` sur une fiche client). Survol : à dériver (`--color-bg-subtle`, et le nom de l'écran apparaît à droite, comme au focus). Focus : règle commune. Désactivé, erreur : sans objet.
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-bg-subtle`, `--color-text-primary`, `--color-bg-page`, `--color-border-strong`, `--radius-full`, `--radius-lg`, `--radius-sm`, `--text-xs-*`, `--space-100`, `--space-150`.
 - **Règle d'usage.** Seuls les écrans qui existent y figurent : pas d'Accueil ni d'Alertes, visibles sur les maquettes.
 - **Sections.** Tous les écrans.
@@ -121,6 +121,26 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Contenu.** Nom du client (bouton qui couvre la ligne), Badge de priorité, règle et motif, commande, après commande / limite, usage ou dépassement, échéance. Au-delà de la limite : « Dépasse la limite de X € », jamais de pourcentage.
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-accent-default`, `--color-text-primary`, `--color-text-secondary`, `--radius-lg`, `--text-md-*`, `--text-sm-*`, `--text-xs-*`, `--figure-sm-weight`, `--space-200`.
 - **Sections.** File des exceptions.
+
+### Ligne de client
+- **Variantes.** À partir de 1024 px : ligne de tableau sur 5 colonnes. En dessous : carte empilée, chaque valeur avec son libellé. Non dessinée, dérivée de Ligne de file.
+- **États.** Défaut. Survol : `--color-bg-subtle`. Focus : règle commune, autour de toute la ligne. Désactivé, erreur : sans objet.
+- **Contenu.** Nom du client (lien qui couvre la ligne), ancienneté, encours / limite, usage ou dépassement, retard en cours, montant de la demande, Badge d'état et son origine (« Selon les règles » ou « Décision prise »).
+- **Tokens.** Ceux de Ligne de file.
+- **Sections.** Liste des clients.
+
+### Message
+- **Variantes.** Confirmation (coche), information, alerte. Non dessiné.
+- **États.** Vide : la zone `role="status"` reste dans la page, sans place. Affiché : `position: sticky` en haut de la fenêtre, bouton « Fermer le message » de 44 px.
+- **Comportement.** Reste visible pendant le défilement, jusqu'à ce qu'on le ferme, qu'un autre le remplace ou qu'on ouvre une autre demande. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
+- **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--radius-md`, `--target-min`, `--text-sm-*`.
+- **Sections.** Tous les écrans.
+
+### Carte de décision
+- **Variantes.** Les règles ont tranché : « Confirmer » et « Envoyer à l'analyste ». Elles n'ont pas tranché : lien « Décider dans la file ».
+- **États.** À décider : dessiné. Décidée (à dériver) : badge et titre disent la décision prise, puis qui, quand et le motif. La recommandation des règles passe en rappel, sous un filet.
+- **Tokens.** Ceux de Carte de chiffre, Bloc règle et Badge d'état, `--title-sm-*`.
+- **Sections.** Fiche client.
 
 ### Panneau de demande
 - **Variantes.** Client seul, groupe (encours par entité), demande renvoyée depuis la fiche client (résultat des règles et motif du renvoi).
@@ -138,7 +158,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** File des exceptions, fiche client.
 
 ### Entrée de journal
-- **Variantes.** Décision (recommandation des règles, règle citée et conditions, décision prise, motif), action sur une règle (brouillon enregistré, validation demandée, règle en toutes lettres).
+- **Variantes.** Décision (recommandation des règles, règle citée et conditions, décision prise, motif), action sur une règle (brouillon enregistré ou supprimé, validation demandée, règle en toutes lettres).
 - **États.** Statique : une entrée ne se modifie pas. État vide du journal : phrase et lien vers la file.
 - **Contenu.** Toujours qui et quand. En règle 4, la recommandation est « Aucune, les règles n'ont pas tranché ». Le titre du motif dit si la décision va contre la règle.
 - **Tokens.** Ceux de Carte de chiffre et de Badge d'état, `--text-sm-*`, `--text-xs-*`, `--color-text-secondary`, `--space-200`, `--space-300`.
@@ -147,7 +167,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 ### Carte de règle
 - **Variantes.** Lecture seule (règles 1, 3 et 4), modifiable (règle 2).
 - **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle publiée : à dériver (étiquette et bouton « Modifier »). Survol et focus des blocs : ceux du Rédacteur de règle.
-- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles.
+- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles. L'écran s'ouvre en lecture. « Brouillon non publié », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Publier » qu'avec un brouillon ou une modification.
 - **Tokens.** Ceux des blocs du Rédacteur de règle, `--color-accent-default`, `--radius-sm`, `--radius-full`, `--space-400`.
 - **Sections.** Éditeur de règles.
 
@@ -161,5 +181,5 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Variantes.** Vide (titre, précision, suite possible), sans résultat (retour à toute la file), erreur de données (icône, message, « Réessayer »).
 - **États.** Statique. L'erreur porte `role="alert"`, son titre `--color-state-danger-text` et une icône.
 - **Tokens.** Contour pointillé `--color-border-strong`, `--radius-lg`, `--space-300`, `--space-100`.
-- **Sections.** File des exceptions, journal, tous les écrans avec `?etat=erreur`.
+- **Sections.** File des exceptions, liste des clients, journal, tous les écrans avec `?etat=erreur`.
 

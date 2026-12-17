@@ -4,11 +4,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import app from '../../data/app.json';
 import panneaux from '../../data/donnees-produit.json';
 import { affichageUsage, clients as clientsSimulateur, decider, type Client } from '../simulateur';
-import { clients, demandeParId, demandes } from './donnees';
-import { chiffresClient, verdict, verifications } from './fiche';
+import { clients, demandeParId, demandes, fiches } from './donnees';
+import { chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
 import { apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, tauxBoutEnBout, trouve } from './file';
-import { annonceMotif, entreeDecision, lireMotif, motifRequis, type Entree } from './journal';
-import { ajouterCondition, blocsLecture, blocsRegle, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
+import { annonceMotif, entreeDecision, entreeRegle, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
+import { ajouterCondition, blocsLecture, blocsRegle, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
 import { relire } from './stockage';
 
 const plat = (s: string) => s.replace(/[  ]/g, ' ');
@@ -39,12 +39,18 @@ describe('données de app.json', () => {
     expect(app.groupes.orvelle.reduce((s, e) => s + e.encours, 0)).toBe(client('orvelle').encours);
   });
 
-  it('la fiche Valdorre : factures = encours, pire mois = pire retard sur 12 mois', () => {
-    const f = app.fiches.valdorre;
-    expect(f.factures_ouvertes.reduce((s, x) => s + x.montant, 0)).toBe(client('valdorre').encours);
-    expect(f.retards_par_mois).toHaveLength(12);
-    expect(Math.max(...f.retards_par_mois.map((m) => m.jours))).toBe(client('valdorre').pire_retard_12_mois_jours);
-    expect(demandeParId(f.demande).client.id).toBe('valdorre');
+  it('chaque client a sa fiche, reliée à sa demande', () => {
+    expect(Object.keys(fiches).sort()).toEqual(clients.map((c) => c.id).sort());
+    for (const [id, f] of Object.entries(fiches)) expect(demandeParId(f.demande).client.id).toBe(id);
+  });
+
+  it.each(clients.map((c) => [c.nom, c] as const))('fiche %s : factures, retards et historique redonnent les chiffres du client', (_, c) => {
+    const f = fiches[c.id];
+    expect(f.factures_ouvertes.reduce((s, x) => s + x.montant, 0)).toBe(c.encours);
+    // Une échéance négative est une facture échue : la plus ancienne donne le retard en cours.
+    expect(Math.max(0, ...f.factures_ouvertes.map((x) => -x.echeance_jours))).toBe(c.retard_en_cours_jours);
+    expect(f.retards_par_mois).toHaveLength(c.limite === null ? 0 : 12);
+    expect(Math.max(0, ...f.retards_par_mois.map((m) => m.jours))).toBe(c.pire_retard_12_mois_jours);
   });
 });
 
@@ -74,7 +80,7 @@ describe('décision de chaque demande', () => {
     const valeurs = Object.fromEntries(faitsDemande(demandeParId('D-1038')).map((f) => [f.libelle, f.valeur]));
     expect(valeurs.Limite).toBe('Aucune limite');
     expect(valeurs['Usage de la limite']).toBe('Limite à fixer');
-    expect(valeurs['Pire retard sur 12 mois']).toBe('Sans historique');
+    expect(valeurs['Pire retard réglé sur 12 mois']).toBe('Sans historique');
     expect(valeurs["Couverture d'assurance-crédit"]).toBe('Aucune');
   });
 });
@@ -175,6 +181,17 @@ describe('motif et journal d’audit', () => {
     });
   });
 
+  it('une demande se décide une fois ; renvoyée à l’analyste, elle attend encore un accord ou un refus', () => {
+    const valdorre = demandeParId('D-1041');
+    const apres = (choix: 'Acceptée' | 'Refusée' | "Envoyée à l'analyste") => [entreeDecision(valdorre, choix, MOTIF, 'Test', DATE)];
+    const possibles = (journal: Entree[]) => (['Acceptée', 'Refusée', "Envoyée à l'analyste"] as const).filter((c) => peutDecider('D-1041', c, journal));
+    expect(possibles([])).toEqual(['Acceptée', 'Refusée', "Envoyée à l'analyste"]);
+    expect(possibles(apres('Acceptée'))).toEqual([]);
+    expect(possibles(apres('Refusée'))).toEqual([]);
+    expect(possibles(apres("Envoyée à l'analyste"))).toEqual(['Acceptée', 'Refusée']);
+    expect(peutDecider('D-1040', 'Acceptée', apres('Refusée'))).toBe(true);
+  });
+
   it('lireMotif nettoie les espaces et refuse un motif trop court', () => {
     expect(lireMotif('  Accord   de la direction ')).toBe('Accord de la direction');
     expect(lireMotif('trop tôt')).toBeNull();
@@ -244,6 +261,18 @@ describe('fiche client', () => {
     expect(plat(v.avant + v.montant + v.apres)).toBe('La commande de 38 000 € passe.');
   });
 
+  it('une fois la décision prise, le verdict dit la décision, pas la recommandation', () => {
+    expect((['Acceptée', 'Refusée', "Envoyée à l'analyste"] as const).map(suiteVerdict)).toEqual([' est acceptée.', ' est refusée.', " part chez l'analyste."]);
+  });
+
+  it('nouveau client : l’historique manquant n’est pas coché comme vérifié', () => {
+    expect(verifications(demandeParId('D-1038').decision).map((v) => [v.ok, plat(v.texte)])).toEqual([
+      [false, 'Encours après commande : aucune limite fixée'],
+      [true, 'Aucun retard en cours'],
+      [false, 'Pire retard sur 12 mois : sans historique'],
+    ]);
+  });
+
   it('propriété : tout est coché si et seulement si le moteur accepte', () => {
     fc.assert(
       fc.property(unClient, fc.integer({ min: 1, max: 500_000 }), (c, montant) => {
@@ -299,6 +328,18 @@ describe('éditeur de règles', () => {
     const durci = modifier(reglePubliee, 1, 'condition', 'pire_retard_12_mois');
     expect(testerBrouillon(durci, 1)[0].change).toBe(false);
     expect(testerBrouillon(durci, 2)[0].change).toBe(true);
+  });
+
+  it('état du brouillon : aucun, non publié, puis validation demandée tant que le brouillon ne bouge pas', () => {
+    const brouillon = modifier(reglePubliee, 2, 'seuil', 'j60');
+    const demandee = [entreeRegle('Validation demandée', texteRegle(brouillon), 'Test', DATE)];
+    expect(etatBrouillon(null, [])).toBe('aucun');
+    expect(etatBrouillon(null, demandee)).toBe('aucun');
+    expect(etatBrouillon(brouillon, [])).toBe('non_publie');
+    expect(etatBrouillon(brouillon, demandee)).toBe('validation_demandee');
+    expect(etatBrouillon(modifier(reglePubliee, 0, 'seuil', 'limite_110'), demandee)).toBe('non_publie');
+    // Enregistré à nouveau après la demande : c'est un nouveau brouillon à faire valider.
+    expect(etatBrouillon(brouillon, [...demandee, entreeRegle('Brouillon enregistré', texteRegle(brouillon), 'Test', DATE)])).toBe('non_publie');
   });
 
   it('ajouter et retirer une condition ; celles de la règle publiée ne se retirent pas', () => {

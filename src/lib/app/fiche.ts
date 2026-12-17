@@ -4,6 +4,9 @@ import { affichageUsage, decider, euros, pourcentage, seuils, type Client, type 
 const INSECABLE = ' ';
 const jours = (n: number) => `${n}${INSECABLE}jour${n > 1 ? 's' : ''}`;
 
+/** Nouveau client : ni limite, ni facture réglée. Un retard de 0 jour ne veut alors rien dire. */
+export const sansHistorique = (client: Client) => client.limite === null && client.pire_retard_12_mois_jours === 0;
+
 export interface Verification {
   ok: boolean;
   texte: string;
@@ -25,7 +28,9 @@ export function verifications(d: Decision): Verification[] {
           : `Encours après commande : ${euros(d.total)} ${dansLaLimite ? '≤' : '>'} ${euros(client.limite)}`,
     },
     { ok: retard === 0, texte: retard === 0 ? 'Aucun retard en cours' : `Retard en cours : ${jours(retard)}` },
-    { ok: pire <= max, texte: `Pire retard sur 12 mois : ${jours(pire)} ${pire <= max ? '≤' : '>'} ${jours(max)}` },
+    sansHistorique(client)
+      ? { ok: false, texte: 'Pire retard sur 12 mois : sans historique' }
+      : { ok: pire <= max, texte: `Pire retard sur 12 mois : ${jours(pire)} ${pire <= max ? '≤' : '>'} ${jours(max)}` },
   ];
 }
 
@@ -38,6 +43,10 @@ export function verdict(d: Decision): { avant: string; montant: string; apres: s
   };
   return { avant: 'La commande de ', montant: euros(d.montant), apres: fin[d.resultat] };
 }
+
+/** Fin du verdict une fois la décision prise par une personne : « La commande de 38 000 € est refusée. » */
+export const suiteVerdict = (choix: Resultat): string =>
+  ({ Acceptée: ' est acceptée.', Refusée: ' est refusée.', "Envoyée à l'analyste": " part chez l'analyste." })[choix];
 
 /** Encours d'aujourd'hui : le moteur, sans commande. */
 export function chiffresClient(client: Client) {

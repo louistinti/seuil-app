@@ -86,6 +86,8 @@ function ecrire(nouvel: EtatDemo) {
 export const ajouter = (entree: Entree) => ecrire({ ...lireEtat(), journal: [...lireEtat().journal, entree] });
 export const garderBrouillon = (brouillon: RegleBrouillon | null) => ecrire({ ...lireEtat(), brouillon });
 export const reinitialiser = () => ecrire(VIDE);
+/** Rien de décidé, aucun brouillon : l'état du premier affichage et celui d'une démo réinitialisée. */
+export const estVide = (e: EtatDemo) => e.journal.length === 0 && e.brouillon === null;
 
 /** Appelle `f` tout de suite, puis à chaque changement, y compris fait dans un autre onglet. */
 export function suivre(f: (e: EtatDemo) => void) {

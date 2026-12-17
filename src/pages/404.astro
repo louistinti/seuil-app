@@ -1,0 +1,13 @@
+---
+// Adresse inconnue. Vercel sert ce fichier avec le code 404.
+import App from '../layouts/App.astro';
+import Bouton from '../components/Bouton.astro';
+---
+
+<App titre="Cette page n'existe pas" description="Adresse inconnue dans l'outil de démonstration Seuil.">
+  <p slot="sous-titre" class="texte-secondaire">L'adresse est incomplète, ou l'écran n'existe plus.</p>
+  <div class="actions-app">
+    <Bouton lien={{ libelle: 'Ouvrir la file des exceptions', href: '/exceptions' }} />
+    <a class="bouton bouton--verre" href="/clients">Voir tous les clients</a>
+  </div>
+</App>

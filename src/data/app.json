@@ -70,6 +70,94 @@
       ],
       "assurance": { "police": "En vigueur" },
       "informations_legales": { "procedure_collective": "Aucune", "comptes_annuels": "Déposés" }
+    },
+    "orvelle": {
+      "demande": "D-1040",
+      "client_depuis": 2016,
+      "conditions_paiement": "60 jours date de facture",
+      "retards_par_mois": [
+        { "mois": "Décembre", "jours": 0 },
+        { "mois": "Janvier", "jours": 6 },
+        { "mois": "Février", "jours": 0 },
+        { "mois": "Mars", "jours": 22 },
+        { "mois": "Avril", "jours": 3 },
+        { "mois": "Mai", "jours": 0 },
+        { "mois": "Juin", "jours": 0 },
+        { "mois": "Juillet", "jours": 11 },
+        { "mois": "Août", "jours": 0 },
+        { "mois": "Septembre", "jours": 4 },
+        { "mois": "Octobre", "jours": 0 },
+        { "mois": "Novembre", "jours": 2 }
+      ],
+      "factures_ouvertes": [
+        { "piece": "F-2012", "echeance_jours": 4, "montant": 118000 },
+        { "piece": "F-2033", "echeance_jours": 15, "montant": 96500 },
+        { "piece": "F-2048", "echeance_jours": 27, "montant": 131500 },
+        { "piece": "F-2066", "echeance_jours": 41, "montant": 66000 }
+      ],
+      "assurance": { "police": "En vigueur" },
+      "informations_legales": { "procedure_collective": "Aucune", "comptes_annuels": "Déposés" }
+    },
+    "brevanne": {
+      "demande": "D-1039",
+      "client_depuis": 2020,
+      "conditions_paiement": "30 jours fin de mois",
+      "retards_par_mois": [
+        { "mois": "Décembre", "jours": 5 },
+        { "mois": "Janvier", "jours": 0 },
+        { "mois": "Février", "jours": 12 },
+        { "mois": "Mars", "jours": 0 },
+        { "mois": "Avril", "jours": 24 },
+        { "mois": "Mai", "jours": 7 },
+        { "mois": "Juin", "jours": 0 },
+        { "mois": "Juillet", "jours": 0 },
+        { "mois": "Août", "jours": 15 },
+        { "mois": "Septembre", "jours": 0 },
+        { "mois": "Octobre", "jours": 3 },
+        { "mois": "Novembre", "jours": 0 }
+      ],
+      "factures_ouvertes": [
+        { "piece": "F-1974", "echeance_jours": -41, "montant": 18700 },
+        { "piece": "F-2044", "echeance_jours": 8, "montant": 24900 },
+        { "piece": "F-2061", "echeance_jours": 19, "montant": 17600 }
+      ],
+      "assurance": { "police": "En vigueur" },
+      "informations_legales": { "procedure_collective": "Aucune", "comptes_annuels": "Déposés" }
+    },
+    "haut-lauzet": {
+      "demande": "D-1038",
+      "client_depuis": null,
+      "conditions_paiement": null,
+      "retards_par_mois": [],
+      "factures_ouvertes": [],
+      "assurance": { "police": "Aucune" },
+      "informations_legales": { "procedure_collective": "Aucune", "comptes_annuels": "Déposés" }
+    },
+    "trehault": {
+      "demande": "D-1037",
+      "client_depuis": 2021,
+      "conditions_paiement": "30 jours fin de mois",
+      "retards_par_mois": [
+        { "mois": "Décembre", "jours": 12 },
+        { "mois": "Janvier", "jours": 0 },
+        { "mois": "Février", "jours": 25 },
+        { "mois": "Mars", "jours": 8 },
+        { "mois": "Avril", "jours": 0 },
+        { "mois": "Mai", "jours": 41 },
+        { "mois": "Juin", "jours": 14 },
+        { "mois": "Juillet", "jours": 0 },
+        { "mois": "Août", "jours": 30 },
+        { "mois": "Septembre", "jours": 9 },
+        { "mois": "Octobre", "jours": 0 },
+        { "mois": "Novembre", "jours": 17 }
+      ],
+      "factures_ouvertes": [
+        { "piece": "F-1988", "echeance_jours": -18, "montant": 22350 },
+        { "piece": "F-2036", "echeance_jours": 9, "montant": 41800 },
+        { "piece": "F-2059", "echeance_jours": 21, "montant": 32600 }
+      ],
+      "assurance": { "police": "En vigueur" },
+      "informations_legales": { "procedure_collective": "Aucune", "comptes_annuels": "Déposés" }
     }
   },
   "politique": {

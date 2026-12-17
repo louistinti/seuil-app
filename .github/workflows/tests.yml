@@ -1,0 +1,44 @@
+# Tests lancés à chaque PR et à chaque envoi sur main.
+# Les captures de référence (test:captures) n'y sont pas : elles sont propres à Windows, à lancer en local.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Moteur de décision et logique des écrans
+        run: npm test
+      - name: Outils du design system
+        run: npm run ds:test
+      - name: Contrastes
+        run: npm run ds:contrastes
+      - name: Aucune nouvelle valeur en dur
+        run: npm run ds:ecarts
+      - name: tokens.css est bien celui que génère le design system
+        run: npm run ds:tokens && git diff --exit-code src/styles
+      - name: Navigateur
+        run: npx playwright install --with-deps chromium
+      - name: Parcours, clavier et accessibilité
+        run: npm run test:e2e

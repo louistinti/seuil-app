@@ -26,6 +26,8 @@ test.describe('file des exceptions', () => {
     await expect(panneau(page)).toContainText('Orvelle Logistique');
 
     await page.keyboard.press('Tab');
+    await expect(panneau(page).getByRole('link', { name: 'Voir la fiche client' })).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Accepter la commande' })).toBeFocused();
     await page.keyboard.press('Enter');
 
@@ -250,6 +252,7 @@ test.describe('fiche client', () => {
 test.describe('éditeur de règles', () => {
   test('un bloc modifié change le test ; enregistré, il va à l’historique sans changer la file', async ({ page }) => {
     await page.goto('/regles');
+    await page.getByRole('button', { name: 'Modifier' }).click();
     const orvelle = page.locator('[data-lignes] li', { hasText: 'Groupe Orvelle' });
     await expect(orvelle).toContainText("Envoyée à l'analyste");
     await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
@@ -277,6 +280,7 @@ test.describe('éditeur de règles', () => {
 
   test('ajouter puis retirer une condition, annuler rend la règle publiée', async ({ page }) => {
     await page.goto('/regles');
+    await page.getByRole('button', { name: 'Modifier' }).click();
     await page.getByRole('button', { name: 'Ajouter une condition' }).click();
     await expect(page.getByRole('combobox', { name: 'Mesure, condition 4' })).toBeFocused();
     expect(await axe(page)).toEqual([]);
@@ -304,7 +308,7 @@ test('hauteur des tableaux : en-tête de 40 px, ligne de 48 px, ligne cliquable 
 });
 
 test.describe('états de démonstration', () => {
-  for (const chemin of ['/exceptions', '/clients/valdorre', '/regles', '/journal']) {
+  for (const chemin of ['/exceptions', '/clients', '/clients/valdorre', '/regles', '/journal']) {
     test(`chargement et erreur sur ${chemin}`, async ({ page }) => {
       await page.goto(`${chemin}?etat=chargement`);
       await expect(page.getByText('Chargement des données.')).toBeAttached();
@@ -324,11 +328,13 @@ test.describe('états de démonstration', () => {
 
 test.describe('navigation du produit', () => {
   test('l’écran courant est marqué et le focus est visible sur toute la ligne', async ({ page }) => {
-    for (const [chemin, nom] of [['/exceptions', 'Exceptions'], ['/clients/valdorre', 'Clients'], ['/regles', 'Règles'], ['/journal', 'Journal']]) {
+    // Sur une fiche, « Clients » est la rubrique courante, pas la page courante.
+    for (const [chemin, nom, etat] of [['/exceptions', 'Exceptions', 'page'], ['/clients', 'Clients', 'page'], ['/clients/valdorre', 'Clients', 'true'], ['/regles', 'Règles', 'page'], ['/journal', 'Journal', 'page']]) {
       await page.goto(chemin);
-      const courants = page.getByRole('navigation', { name: 'Produit' }).locator('[aria-current="page"]');
+      const courants = page.getByRole('navigation', { name: 'Produit' }).locator('[aria-current]');
       await expect(courants).toHaveCount(1);
       await expect(courants).toHaveAccessibleName(nom);
+      await expect(courants).toHaveAttribute('aria-current', etat);
     }
     await page.goto('/exceptions');
     await page.getByRole('button', { name: /^Groupes/ }).focus();

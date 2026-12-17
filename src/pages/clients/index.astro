@@ -1,0 +1,289 @@
+---
+// Liste des clients (non dessinée) : même tableau que la file, une ligne par client, l'état de sa demande à droite.
+import App from '../../layouts/App.astro';
+import Badge from '../../components/Badge.astro';
+import { clients, demandeParId, fiches } from '../../lib/app/donnees';
+import { affichageUsage, decider, euros } from '../../lib/simulateur';
+
+const lignes = clients
+  .map((client) => ({ client, fiche: fiches[client.id], demande: demandeParId(fiches[client.id].demande), usage: affichageUsage(decider(client, 0)) }))
+  .sort((a, b) => a.client.nom.localeCompare(b.client.nom, 'fr'));
+const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`);
+---
+
+<App titre="Clients" description="Les clients, leur encours, leur limite et l'état de leur demande. Données fictives." ecran="clients">
+  <p slot="sous-titre" class="texte-secondaire">{lignes.length} clients, avec leur encours et l'état de leur demande.</p>
+
+  <p class="sr-only" aria-live="polite" data-annonce></p>
+
+  <div class="carte-app carte-clients" data-liste>
+    <table role="table">
+      <caption class="sr-only">Clients. Choisissez un client pour ouvrir sa fiche.</caption>
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">Client</th>
+          <th role="columnheader" scope="col">Encours / limite</th>
+          <th role="columnheader" scope="col">Retard en cours</th>
+          <th role="columnheader" scope="col">Demande</th>
+          <th role="columnheader" scope="col">État</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {
+          lignes.map(({ client, fiche, demande, usage }) => (
+            <tr role="row" data-client={client.nom} data-demande={demande.id}>
+              <th role="rowheader" scope="row">
+                <a href={`/clients/${client.id}`}>{client.nom}</a>
+                <span class="second">{fiche.client_depuis === null ? 'Nouveau client' : `Client depuis ${fiche.client_depuis}`}</span>
+              </th>
+              <td role="cell" class="chiffres">
+                <span class="libelle-mobile" aria-hidden="true">Encours / limite</span>
+                <span class="double">
+                  <span>{euros(client.encours)} / {client.limite === null ? 'aucune limite' : euros(client.limite)}</span>
+                  <span class="second">{usage}</span>
+                </span>
+              </td>
+              <td role="cell" class="chiffres">
+                <span class="libelle-mobile" aria-hidden="true">Retard en cours</span>
+                <span>{jours(client.retard_en_cours_jours)}</span>
+              </td>
+              <td role="cell" class="chiffres">
+                <span class="libelle-mobile" aria-hidden="true">Demande</span>
+                <span>{euros(demande.montant)}</span>
+              </td>
+              <td role="cell">
+                <span class="libelle-mobile" aria-hidden="true">État</span>
+                <span class="double">
+                  <span class="etat" data-etat-demande><Badge resultat={demande.decision.resultat} /></span>
+                  <span class="second" data-origine>Selon les règles</span>
+                </span>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="vide-app" data-sans-resultat hidden>
+    <h2 class="titre-app" tabindex="-1" data-focus data-sans-resultat-texte></h2>
+    <button type="button" class="bouton bouton--secondaire" data-tout-voir>Voir tous les clients</button>
+  </div>
+</App>
+
+<script>
+  import { badge } from '../../lib/app/dom';
+  import { trouve } from '../../lib/app/file';
+  import { derniereDecision } from '../../lib/app/journal';
+  import { suivre } from '../../lib/app/stockage';
+
+  const $ = <T extends HTMLElement = HTMLElement>(s: string, dans: ParentNode = document) => dans.querySelector<T>(s)!;
+  const lignes = [...document.querySelectorAll<HTMLElement>('[data-client]')];
+  const recherche = $<HTMLInputElement>('#recherche-client');
+  const initiaux = new Map(lignes.map((l) => [l, [...$('[data-etat-demande]', l).childNodes]]));
+  recherche.value = new URLSearchParams(location.search).get('client') ?? '';
+
+  const filtrer = () => {
+    const montrees = lignes.filter((l) => trouve(l.dataset.client!, recherche.value));
+    for (const l of lignes) l.hidden = !montrees.includes(l);
+    $('[data-liste]').hidden = montrees.length === 0;
+    $('[data-sans-resultat]').hidden = montrees.length > 0;
+    $('[data-sans-resultat-texte]').textContent = `Aucun client ne correspond à « ${recherche.value.trim()} ».`;
+    return montrees.length;
+  };
+  const annoncerNombre = (n: number) => {
+    $('[data-annonce]').textContent = `${n} client${n > 1 ? 's' : ''} affiché${n > 1 ? 's' : ''}.`;
+  };
+
+  recherche.addEventListener('input', () => annoncerNombre(filtrer()));
+  recherche.form!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const premier = lignes.find((l) => !l.hidden);
+    (premier ? $('a', premier) : $('[data-sans-resultat-texte]')).focus();
+  });
+  $('[data-tout-voir]').addEventListener('click', () => {
+    recherche.value = '';
+    annoncerNombre(filtrer());
+    recherche.focus();
+  });
+  filtrer();
+
+  // L'état suit les décisions prises dans ce navigateur.
+  suivre(({ journal }) => {
+    for (const l of lignes) {
+      const entree = derniereDecision(journal, l.dataset.demande!);
+      $('[data-etat-demande]', l).replaceChildren(...(entree ? [badge(entree.decision)] : initiaux.get(l)!));
+      $('[data-origine]', l).textContent = entree ? 'Décision prise' : 'Selon les règles';
+    }
+  });
+</script>
+
+<style>
+  .carte-clients {
+    padding: var(--space-200);
+  }
+
+  table {
+    /* L'état a la largeur du badge le plus long, les autres se partagent le reste. */
+    --colonnes-clients: minmax(0, 1.4fr) minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.7fr) calc(var(--space-1600) + var(--space-800));
+  }
+
+  table,
+  thead,
+  tbody {
+    display: block;
+  }
+
+  tr {
+    display: grid;
+    grid-template-columns: var(--colonnes-clients);
+    align-items: center;
+    gap: var(--space-150);
+    padding: 0 var(--space-200);
+  }
+
+  thead tr {
+    height: var(--size-row-header);
+    border-bottom: 1px solid var(--color-border-default);
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs-size);
+    line-height: var(--text-xs-line);
+  }
+
+  th,
+  td {
+    min-width: 0;
+    padding: 0;
+    text-align: right;
+  }
+
+  thead th {
+    font-weight: 600;
+  }
+
+  th:first-child {
+    text-align: left;
+  }
+
+  tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+    padding-top: var(--space-100);
+  }
+
+  tbody tr {
+    position: relative;
+    min-height: var(--size-row-interactive);
+    padding: var(--space-200);
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    font-size: var(--text-sm-size);
+    line-height: var(--text-sm-line);
+  }
+
+  tbody tr:hover {
+    background: var(--color-bg-subtle);
+  }
+
+  tbody th {
+    display: flex;
+    flex-direction: column;
+    font-weight: var(--text-sm-weight);
+  }
+
+  tbody td {
+    font-weight: var(--figure-sm-weight);
+  }
+
+  /* Le lien couvre toute la ligne : une seule cible au clavier, toute la surface à la souris. */
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    color: var(--color-text-primary);
+    font-size: var(--text-md-size);
+    line-height: var(--text-md-line);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  a:focus-visible {
+    outline: none;
+  }
+
+  a:focus-visible::after {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .second {
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs-size);
+    line-height: var(--text-xs-line);
+    font-weight: var(--text-sm-weight);
+  }
+
+  .double {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-050);
+  }
+
+  .etat {
+    display: inline-flex;
+  }
+
+  .libelle-mobile {
+    display: none;
+  }
+
+  /* Cinq colonnes ne tiennent pas en dessous de 1024 px : les cartes empilées commencent plus tôt que dans la file. */
+  @media (max-width: 1023px) {
+    .carte-clients {
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    /* Les en-têtes de colonne sont lus avec chaque cellule, et répétés en libellé visible. */
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    tbody {
+      padding-top: 0;
+    }
+
+    tbody tr {
+      grid-template-columns: minmax(0, 1fr);
+      border-color: var(--color-border-glass);
+      background: var(--color-bg-glass);
+    }
+
+    tbody td {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-200);
+    }
+
+    .libelle-mobile {
+      display: inline;
+      color: var(--color-text-secondary);
+      font-weight: var(--text-sm-weight);
+    }
+  }
+</style>
