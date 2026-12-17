@@ -1,5 +1,5 @@
 ---
-// Éditeur de règles : les 4 règles en blocs, la règle 2 modifiable, son test sur 3 clients, la gouvernance.
+// Éditeur de règles : les 4 règles en blocs, la règle 2 modifiable, son test sur la demande de chaque client, la gouvernance.
 // Les écrans continuent d'appliquer les règles publiées : un brouillon ne décide rien.
 import App from '../layouts/App.astro';
 import Etiquette from '../components/Etiquette.astro';
@@ -60,7 +60,7 @@ const definitions = textes.choix;
     <div class="pile-app">
       <section class="carte-app" aria-labelledby="titre-test">
         <h2 class="titre-app" id="titre-test">Tester le brouillon</h2>
-        <p class="texte-secondaire petit">Les 3 clients de démonstration, avec les règles telles qu'elles sont écrites sur cette page.</p>
+        <p class="texte-secondaire petit">Les demandes des {lignes.length} clients, avec les règles telles qu'elles sont écrites sur cette page.</p>
         <ul class="lignes" data-lignes>
           {
             lignes.map((l) => (

@@ -210,6 +210,24 @@ test.describe('brouillon de règle', () => {
     expect(contraste).toBeGreaterThanOrEqual(4.5);
   });
 
+  test('le brouillon est testé sur chaque client de la liste', async ({ page }) => {
+    await page.goto('/clients');
+    const noms = await page.locator('tbody').getByRole('link').allTextContents();
+    await page.goto('/regles');
+    const test = page.getByRole('region', { name: 'Tester le brouillon' });
+    const testes = async () => (await test.locator('.client').allTextContents()).sort();
+    expect(await testes()).toEqual(noms.sort());
+    await expect(test).toContainText(`${noms.length} clients`);
+
+    // La première condition ne porte plus sur la limite : un client qui n'en a pas serait accepté.
+    await page.getByRole('button', { name: 'Modifier' }).click();
+    await page.getByRole('combobox').first().selectOption({ label: 'un retard en cours' });
+    const scierie = test.getByRole('listitem').filter({ hasText: 'Scierie du Haut-Lauzet' });
+    await expect(scierie.locator('.badge')).toHaveText('Acceptée');
+    await expect(scierie).toContainText("Avec les règles publiées : envoyée à l'analyste, par défaut.");
+    expect(await testes()).toEqual(noms.sort());
+  });
+
   test('sur mobile, « Publier » occupe toute la largeur pendant une modification', async ({ page, viewport }) => {
     test.skip(viewport!.width !== 390, 'propre au mobile');
     await page.goto('/regles');

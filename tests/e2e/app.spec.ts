@@ -260,7 +260,7 @@ test.describe('éditeur de règles', () => {
     await expect(orvelle).toContainText('Acceptée');
     await expect(orvelle).toContainText("Avec les règles publiées : envoyée à l'analyste, règle 3.");
     await expect(page.locator('[data-lignes] li', { hasText: 'Négoce Tréhault' })).toContainText('Refusée');
-    await expect(page.getByText('1 décision sur 3 change par rapport aux règles publiées.')).toBeVisible();
+    await expect(page.getByText('1 décision sur 5 change par rapport aux règles publiées.')).toBeVisible();
     expect(await axe(page)).toEqual([]);
 
     await page.getByRole('button', { name: 'Publier' }).click();

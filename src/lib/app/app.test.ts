@@ -314,21 +314,29 @@ describe('éditeur de règles', () => {
     );
   });
 
-  it('sans modification, le test redonne les trois décisions de la maquette', () => {
+  it('sans modification, le test redonne la décision des règles pour les cinq demandes', () => {
     const lignes = testerBrouillon(reglePubliee);
     expect(lignes.map((l) => [l.id, plat(l.commande), l.regle, l.resultat, l.change])).toEqual([
       ['valdorre', '38 000 €', 'règle 2', 'Acceptée', false],
       ['trehault', '12 500 €', 'règle 1', 'Refusée', false],
       ['orvelle', '60 000 €', 'règle 3', "Envoyée à l'analyste", false],
+      ['brevanne', '24 300 €', 'par défaut', "Envoyée à l'analyste", false],
+      ['haut-lauzet', '9 800 €', 'par défaut', "Envoyée à l'analyste", false],
     ]);
     expect(resumeTest(lignes)).toMatch(/^Aucune décision ne change/);
   });
 
   it('brouillon assoupli à la limite × 1,10 : Orvelle passe, le refus de Tréhault tient', () => {
     const lignes = testerBrouillon(modifier(reglePubliee, 0, 'seuil', 'limite_110'));
-    expect(lignes.map((l) => l.resultat)).toEqual(['Acceptée', 'Refusée', 'Acceptée']);
+    expect(lignes.map((l) => l.resultat)).toEqual(['Acceptée', 'Refusée', 'Acceptée', "Envoyée à l'analyste", "Envoyée à l'analyste"]);
     expect(lignes[2].avant).toBe("Avec les règles publiées : envoyée à l'analyste, règle 3.");
-    expect(resumeTest(lignes)).toBe('1 décision sur 3 change par rapport aux règles publiées.');
+    expect(resumeTest(lignes)).toBe('1 décision sur 5 change par rapport aux règles publiées.');
+  });
+
+  it('brouillon sans condition sur la limite : le test montre qu’un client sans limite serait accepté', () => {
+    const lignes = testerBrouillon(modifier(reglePubliee, 0, 'mesure', 'retard_en_cours'));
+    expect(lignes.filter((l) => l.change).map((l) => [l.id, l.resultat])).toEqual([['orvelle', 'Acceptée'], ['haut-lauzet', 'Acceptée']]);
+    expect(resumeTest(lignes)).toBe('2 décisions sur 5 changent par rapport aux règles publiées.');
   });
 
   it('brouillon durci (aucun retard sur 12 mois) : Valdorre part chez l’analyste, par défaut', () => {

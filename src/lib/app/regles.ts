@@ -1,10 +1,10 @@
 // Éditeur de règles : les 4 règles en blocs et le test du brouillon de la règle 2.
 // Vocabulaire, blocs et évaluation des conditions : ceux du rédacteur en langage naturel. Moteur : decider().
 import data from '../../data/app.json';
-import redacteur from '../../data/regles-langage-naturel.json';
+import { clients, demandes } from './donnees';
 import type { Entree, EntreeRegle } from './journal';
 import { blocs, modifier, regleVraie, type Bloc, type Condition, type RegleBrouillon } from '../regle-langage-naturel';
-import { clients, decider, euros, regles, seuils, type Decision, type NumeroRegle, type Resultat } from '../simulateur';
+import { euros, regles, seuils, type Decision, type NumeroRegle, type Resultat } from '../simulateur';
 
 const INSECABLE = ' ';
 export const ORDRE_BROUILLON = data.regle_en_modification.ordre as NumeroRegle;
@@ -112,11 +112,10 @@ export interface LigneBrouillon {
   avant: string;
 }
 
-const commandes = redacteur.commandes_test as Record<string, number>;
-
+/** Le brouillon face à la demande de chaque client, dans l'ordre de `clients`. */
 export function testerBrouillon(brouillon: RegleBrouillon, position: PositionTest = POSITION_TEST): LigneBrouillon[] {
   return clients.map((client) => {
-    const d = decider(client, commandes[client.id]);
+    const { decision: d } = demandes.find((x) => x.client.id === client.id)!;
     const n = regleAvecBrouillon(brouillon, d, position);
     return {
       id: client.id,
