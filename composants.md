@@ -167,7 +167,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 ### Carte de règle
 - **Variantes.** Lecture seule (règles 1, 3 et 4), modifiable (règle 2).
 - **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle publiée : à dériver (étiquette et bouton « Modifier »). Survol et focus des blocs : ceux du Rédacteur de règle.
-- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles. L'écran s'ouvre en lecture. « Brouillon non publié », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Publier » qu'avec un brouillon ou une modification.
+- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles, sur la demande de chaque client. L'écran s'ouvre en lecture. « Brouillon non publié », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Publier » qu'avec un brouillon ou une modification.
 - **Tokens.** Ceux des blocs du Rédacteur de règle, `--color-accent-default`, `--radius-sm`, `--radius-full`, `--space-400`.
 - **Sections.** Éditeur de règles.
 

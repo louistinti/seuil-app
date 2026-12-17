@@ -127,7 +127,7 @@ test('éditeur de règles : au repos, seuil modifié, brouillon enregistré, his
   await capturer(page, 'regles');
   await page.getByRole('button', { name: 'Modifier' }).click();
   await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
-  await expect(page.getByText('1 décision sur 3 change par rapport aux règles publiées.')).toBeVisible();
+  await expect(page.getByText('1 décision sur 5 change par rapport aux règles publiées.')).toBeVisible();
   await capturer(page, 'regles-modifiees');
   await page.getByRole('button', { name: 'Enregistrer' }).click();
   await expect(page.getByText('Brouillon enregistré', { exact: true })).toBeVisible();

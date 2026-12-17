@@ -13,7 +13,7 @@ Le site qui présente le produit est un projet à part : [seuil.louistdesign.me]
 | File des exceptions | `/exceptions` | Décider des demandes que les règles n'ont pas tranchées |
 | Clients | `/clients` | Retrouver un client, son encours et l'état de sa demande |
 | Fiche client | `/clients/valdorre` | Voir pourquoi une commande passe, confirmer ou envoyer à l'analyste |
-| Règles | `/regles` | Modifier la règle 2 et tester le brouillon sur 3 clients de démonstration |
+| Règles | `/regles` | Modifier la règle 2 et tester le brouillon sur les cinq clients |
 | Journal | `/journal` | Retrouver chaque décision, sa règle et son motif |
 
 ## Limites
