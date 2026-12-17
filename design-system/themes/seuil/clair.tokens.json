@@ -29,15 +29,15 @@
       "ring": { "$value": "{neutral.900}" }
     },
     "state": {
-      "accepted": {
+      "success": {
         "text": { "$value": "{green.700}" },
         "bg": { "$value": "{green.100}" }
       },
-      "refused": {
+      "danger": {
         "text": { "$value": "{red.700}" },
         "bg": { "$value": "{red.100}" }
       },
-      "pending": {
+      "warning": {
         "text": { "$value": "{amber.700}" },
         "bg": { "$value": "{amber.100}" }
       }

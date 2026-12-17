@@ -117,7 +117,7 @@ function conseiller(inv: Inventaire, racine: string, deprecies: Record<string, s
     if (categorie === 'dimension') {
       const cible = /^min-(width|height)$/.test(p) ? avecValeur(/^--target-min$/, lue) : [];
       const memes = avecValeur(/^--space-/, lue);
-      return proposer(cible, `Aucun token de taille pour l'instant.${memes.length ? ` ${memes.join(', ')} a la même valeur, mais sert aux espacements.` : ''}`);
+      return proposer(cible, `Aucun token de taille pour cet usage : --size-row-* ne sert qu'aux lignes de tableau.${memes.length ? ` ${memes.join(', ')} a la même valeur, mais sert aux espacements.` : ''}`);
     }
     return aucune(SANS_TOKEN[categorie] ?? 'Aucun token pour cette propriété pour l\'instant.');
   }

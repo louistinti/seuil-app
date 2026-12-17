@@ -29,15 +29,15 @@
       "ring": { "$value": "{neutral.0}" }
     },
     "state": {
-      "accepted": {
+      "success": {
         "text": { "$value": "{green.300}" },
         "bg": { "$value": { "colorSpace": "srgb", "components": [0.3725, 0.8784, 0.6588], "alpha": 0.14, "hex": "#5FE0A8" } }
       },
-      "refused": {
+      "danger": {
         "text": { "$value": "{red.300}" },
         "bg": { "$value": { "colorSpace": "srgb", "components": [1, 0.5412, 0.502], "alpha": 0.14, "hex": "#FF8A80" } }
       },
-      "pending": {
+      "warning": {
         "text": { "$value": "{amber.300}" },
         "bg": { "$value": { "colorSpace": "srgb", "components": [0.9608, 0.7686, 0.3176], "alpha": 0.14, "hex": "#F5C451" } }
       }

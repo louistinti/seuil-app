@@ -1,0 +1,22 @@
+{
+  "color": {
+    "$type": "color",
+    "state": {
+      "accepted": {
+        "$description": "Décision favorable.",
+        "text": { "$value": "{color.state.success.text}" },
+        "bg": { "$value": "{color.state.success.bg}" }
+      },
+      "refused": {
+        "$description": "Décision défavorable.",
+        "text": { "$value": "{color.state.danger.text}" },
+        "bg": { "$value": "{color.state.danger.bg}" }
+      },
+      "pending": {
+        "$description": "Décision laissée à une personne.",
+        "text": { "$value": "{color.state.warning.text}" },
+        "bg": { "$value": "{color.state.warning.bg}" }
+      }
+    }
+  }
+}

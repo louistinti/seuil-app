@@ -1,4 +1,4 @@
-// Génère src/styles/tokens.css et src/styles/tokens.json à partir des sources DTCG (coeur/tokens et themes/seuil).
+// Génère src/styles/tokens.css et src/styles/tokens.json à partir des sources DTCG (coeur/tokens, metier/tokens et themes/seuil).
 // Style Dictionary fusionne les fichiers, résout les alias et transforme les valeurs ; ce script écrit les deux blocs CSS,
 // un par thème, sous la forme que lit l'outil.
 // Usage : npm run ds:tokens
@@ -19,6 +19,7 @@ const SECTIONS: [titre: string, groupes: string[]][] = [
   ['Espacements, base 8 avec demi-pas de 4', ['space']],
   ['Rayons', ['radius']],
   ['Ombres et verre', ['shadow', 'blur']],
+  ['Tailles : lignes de tableau', ['size']],
   ['Grille', ['grid', 'target']],
 ];
 // Aucun type DTCG ne décrit font-variant-numeric : ce token est ajouté ici, à la suite des chiffres.
@@ -69,7 +70,9 @@ StyleDictionary.registerTransform({
 async function lireTheme(racine: string, theme: 'clair' | 'sombre'): Promise<TransformedToken[]> {
   const sd = new StyleDictionary({
     include: ['coeur/tokens/*.tokens.json', 'themes/seuil/primitives.tokens.json'].map((f) => join(racine, f).replaceAll('\\', '/')),
-    source: [join(racine, `themes/seuil/${theme}.tokens.json`).replaceAll('\\', '/')],
+    // Le métier vient avec le thème : ses états sont des alias, écrits dans chaque bloc de thème. Déclarés dans :root seul, ils
+    // y seraient résolus, et un conteneur sombre recevrait la couleur claire.
+    source: [`themes/seuil/${theme}.tokens.json`, 'metier/tokens/*.tokens.json'].map((f) => join(racine, f).replaceAll('\\', '/')),
     platforms: { css: { transforms: ['ds/nom', 'ds/css'] } },
     log: { verbosity: 'verbose' },
   });
@@ -132,16 +135,18 @@ ${sombre.map(ligne).join('\n')}
 }
 `;
 
-  // Export JSON : même structure qu'avant la génération.
+  // Export JSON : la structure d'avant la génération, plus les tailles.
   const brut = (t: TransformedToken) => (t.$type === 'dimension' ? (t.original.$value as Dimension).value : t.$type === 'fontWeight' || t.$type === 'number' ? t.original.$value : t.$value);
   const primitivesCouleur = SECTIONS[0][1].flatMap(groupe);
   const parHex = new Map(primitivesCouleur.map((t) => [(t.original.$value as Couleur).hex, t]));
-  const role = (t: TransformedToken) => {
+  // « ref » nomme la couleur opaque : un alias est suivi jusqu'à sa primitive, dans son thème.
+  const role = (t: TransformedToken, theme: TransformedToken[]): { ref: string; hex: string; alpha?: number } => {
     const alias = valeurCss(t).match(/^var\(--(.+)\)$/);
-    const c = alias ? undefined : (t.original.$value as Couleur);
-    const source = c ? parHex.get(c.hex) : primitivesCouleur.find((p) => p.name === alias![1]);
+    if (alias) return role([...theme, ...primitivesCouleur].find((x) => x.name === alias[1])!, theme);
+    const c = t.original.$value as Couleur;
+    const source = parHex.get(c.hex);
     if (!source) throw new Error(`--${t.name} : couleur absente des primitives`);
-    return { ref: source.path.join('/'), hex: (source.original.$value as Couleur).hex, ...(c ? { alpha: c.alpha } : {}) };
+    return { ref: source.path.join('/'), hex: c.hex, ...(c.alpha === undefined ? {} : { alpha: c.alpha }) };
   };
   const feuille = (l: TransformedToken[], depuis = 0): [string[], unknown][] => l.map((t) => [t.path.slice(depuis), brut(t)]);
   const typographie = ['display', 'title', 'text', 'figure'].flatMap(groupe).map((t): [string[], unknown] => {
@@ -162,11 +167,12 @@ ${sombre.map(ligne).join('\n')}
       ...imbriquer(feuille(['space', 'radius', 'shadow', 'blur', 'font'].flatMap(groupe))),
     },
     semantiques: {
-      color: Object.fromEntries(roles.map((t) => [t.path.join('/'), { clair: role(t), sombre: role(sombre.find((s) => s.name === t.name)!) }])),
+      color: Object.fromEntries(roles.map((t) => [t.path.join('/'), { clair: role(t, roles), sombre: role(sombre.find((s) => s.name === t.name)!, sombre) }])),
       typographie: imbriquer(typographie),
       chiffres: { numeric: HORS_DTCG.valeur },
       grille: imbriquer(feuille(groupe('grid'), 1)),
       cible_tactile_min: brut(groupe('target')[0]),
+      tailles: imbriquer(feuille(groupe('size'), 1)),
     },
   };
 

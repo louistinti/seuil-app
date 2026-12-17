@@ -1,13 +1,13 @@
 # Architecture des tokens : proposition
 
-Statut : l'étape 1 du passage est faite (`tokens.css` et `tokens.json` sont générés, mêmes valeurs). Le reste est une proposition à relire. Ce document a été écrit dans le repo du site, d'où vient ce design system : les comptages, les numéros d'écart et les mentions du site datent de ce moment. L'[inventaire](../inventaire/inventaire.md) porte sur l'outil. La liste complète des noms est dans la [correspondance](correspondance.md).
+Statut : l'étape 1 du passage est faite (`tokens.css` et `tokens.json` sont générés, mêmes valeurs), et l'étape 2 est commencée (noms d'état et hauteurs de ligne). Le reste est une proposition à relire. Ce document a été écrit dans le repo du site, d'où vient ce design system : les comptages, les numéros d'écart et les mentions du site datent de ce moment. L'[inventaire](../inventaire/inventaire.md) porte sur l'outil. La liste complète des noms est dans la [correspondance](correspondance.md).
 
 Deux documents complètent celui-ci : le [classement des composants](classement-composants.md), outils métier d'abord, et [ce qui change pour les agents IA](agents-ia.md) (fiches, commande de vérification, second thème, mesures).
 
 ## En bref
 
 1. **Trois couches.** Primitives (valeurs brutes), sémantiques (rôles), composants (rares). Un composant ne lit jamais une primitive de couleur.
-2. **Les noms actuels restent.** 151 noms sur 165 sont inchangés, 8 sont marqués dépréciés sans être retirés, 6 noms d'état reçoivent un équivalent neutre dans le cœur et gardent leur nom au niveau métier. `tokens.css` garde donc ses 165 variables : le travail en cours sur le prototype n'a rien à changer.
+2. **Les noms actuels restent.** 151 noms sur 165 sont inchangés, 8 sont marqués dépréciés sans être retirés, 6 noms d'état reçoivent un équivalent neutre dans le cœur et gardent leur nom au niveau métier. `tokens.css` garde donc ses 165 variables et en gagne 9 pour l'instant.
 3. **Une seule source.** Des fichiers JSON au format DTCG 2025.10, d'où Style Dictionary tire `tokens.css` et `tokens.json`. Plus personne ne modifie ces deux fichiers à la main.
 4. **Le thème est une instance.** Le cœur fixe la liste des rôles. Un thème leur donne des valeurs. Un thème incomplet fait échouer le build.
 5. **Trois niveaux de dossiers.** Cœur neutre, composants métier de décision, thème Seuil. Le cœur ne contient ni texte ni règle de Seuil.
@@ -159,7 +159,7 @@ Essai fait avec la version 5.8.1, hors du repo, sur un extrait de ces fichiers.
 
 ## Deux pièges à éviter
 
-**Un alias déclaré dans `:root` seul ne suit pas le thème.** Une variable CSS est résolue à l'endroit où elle est déclarée. Vérifié dans Chromium : avec `--ancien: var(--nouveau)` dans `:root`, un conteneur sombre reçoit la valeur claire. Les alias d'état et les tokens de composant seront donc écrits dans chaque bloc de thème. Un test comparera la valeur de chaque nom dans chaque thème.
+**Un alias déclaré dans `:root` seul ne suit pas le thème.** Une variable CSS est résolue à l'endroit où elle est déclarée. Vérifié dans Chromium : avec `--ancien: var(--nouveau)` dans `:root`, un conteneur sombre reçoit la valeur claire. Les alias d'état sont donc écrits dans chaque bloc de thème, et les tokens de composant le seront aussi. Un test compare la valeur de chaque nom dans chaque thème.
 
 **« Jamais utilisé » ne veut pas dire inutile.** 48 tokens n'ont aucun usage dans le site, mais le prototype produit en emploie déjà plusieurs (`--figure-md-*`, `--space-1000`, `--space-1600`). Aucun token n'est supprimé avant la fusion de son travail et un nouvel inventaire.
 
@@ -167,15 +167,19 @@ Essai fait avec la version 5.8.1, hors du repo, sur un extrait de ces fichiers.
 
 Chaque étape est au moins un commit séparé, vérifié par les captures à tolérance zéro.
 
-1. **Même contenu, généré. Fait.** `npm run ds:tokens` écrit `tokens.css` et `tokens.json` avec les mêmes 165 noms. Un test compare chaque valeur résolue à celle d'avant, dans les deux thèmes. En attendant le choix des noms d'état, `accepted`, `refused` et `pending` restent dans les fichiers du thème Seuil.
-2. **Ajouts.** Les 36 nouveaux tokens arrivent, dont `--space-150`, `--space-250` et `--space-350`, qui gardent leur nom. Rien n'est renommé.
+1. **Même contenu, généré. Fait.** `npm run ds:tokens` écrit `tokens.css` et `tokens.json` avec les mêmes 165 noms. Un test compare chaque valeur résolue à celle d'avant, dans les deux thèmes.
+2. **Ajouts. Commencée.** Les 6 noms d'état neutres et les 3 hauteurs de ligne (`--size-row-header`, `--size-row-static`, `--size-row-interactive`) sont là. Les autres nouveaux tokens restent à ajouter, dont `--space-150`, `--space-250` et `--space-350`, qui gardent leur nom. Rien n'est renommé.
 3. **Valeurs en dur de l'outil.** Remplacées composant par composant.
 4. **Lint.** Il refuse une valeur en dur ou une primitive de couleur dans un composant. Les exceptions sont écrites dans un fichier, pas dans le code.
 5. **Dépréciés.** Retrait après un nouvel inventaire de tout le repo, prototype compris.
 
 L'extraction des composants suit l'ordre du [classement](classement-composants.md).
 
+## Choix faits le 17 décembre 2026
+
+- **Noms d'état.** Dans le cœur, `success`, `danger` et `warning`. `accepted`, `refused` et `pending` restent au niveau métier, pour les décisions seulement. Une erreur de champ s'écrit avec `danger`.
+- **Lignes de tableau.** 48 px pour une ligne qu'on lit, 56 px au minimum pour une ligne qu'on ouvre.
+
 ## Choix à confirmer
 
-- **Noms d'état.** Dans le cœur, `success`, `danger` et `warning`. `accepted`, `refused` et `pending` restent valables au niveau métier. L'autre option est de n'avoir que les noms de décision : moins de code, mais une erreur de champ s'écrirait avec `refused`, comme aujourd'hui.
 - **Rayons et ombres dans le thème, pas dans le cœur.** Ils portent le caractère visuel autant que la couleur. Conséquence : chaque thème doit les définir.

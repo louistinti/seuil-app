@@ -466,21 +466,81 @@
    "usages": 3
   },
   {
-   "nom": "--color-state-accepted-text",
+   "nom": "--color-state-success-text",
    "famille": "sémantique couleur",
    "valeurs": {
     "clair": "var(--green-700)",
     "produit": "var(--green-300)"
    },
    "statut": "utilisé",
-   "usages": 2
+   "usages": 1
+  },
+  {
+   "nom": "--color-state-success-bg",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--green-100)",
+    "produit": "rgb(95 224 168 / 0.14)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--color-state-danger-text",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--red-700)",
+    "produit": "var(--red-300)"
+   },
+   "statut": "utilisé",
+   "usages": 4
+  },
+  {
+   "nom": "--color-state-danger-bg",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--red-100)",
+    "produit": "rgb(255 138 128 / 0.14)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--color-state-warning-text",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--amber-700)",
+    "produit": "var(--amber-300)"
+   },
+   "statut": "utilisé",
+   "usages": 1
+  },
+  {
+   "nom": "--color-state-warning-bg",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--amber-100)",
+    "produit": "rgb(245 196 81 / 0.14)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--color-state-accepted-text",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--color-state-success-text)",
+    "produit": "var(--color-state-success-text)"
+   },
+   "statut": "utilisé",
+   "usages": 1
   },
   {
    "nom": "--color-state-accepted-bg",
    "famille": "sémantique couleur",
    "valeurs": {
-    "clair": "var(--green-100)",
-    "produit": "rgb(95 224 168 / 0.14)"
+    "clair": "var(--color-state-success-bg)",
+    "produit": "var(--color-state-success-bg)"
    },
    "statut": "utilisé",
    "usages": 1
@@ -489,18 +549,18 @@
    "nom": "--color-state-refused-text",
    "famille": "sémantique couleur",
    "valeurs": {
-    "clair": "var(--red-700)",
-    "produit": "var(--red-300)"
+    "clair": "var(--color-state-danger-text)",
+    "produit": "var(--color-state-danger-text)"
    },
    "statut": "utilisé",
-   "usages": 5
+   "usages": 1
   },
   {
    "nom": "--color-state-refused-bg",
    "famille": "sémantique couleur",
    "valeurs": {
-    "clair": "var(--red-100)",
-    "produit": "rgb(255 138 128 / 0.14)"
+    "clair": "var(--color-state-danger-bg)",
+    "produit": "var(--color-state-danger-bg)"
    },
    "statut": "utilisé",
    "usages": 1
@@ -509,18 +569,18 @@
    "nom": "--color-state-pending-text",
    "famille": "sémantique couleur",
    "valeurs": {
-    "clair": "var(--amber-700)",
-    "produit": "var(--amber-300)"
+    "clair": "var(--color-state-warning-text)",
+    "produit": "var(--color-state-warning-text)"
    },
    "statut": "utilisé",
-   "usages": 2
+   "usages": 1
   },
   {
    "nom": "--color-state-pending-bg",
    "famille": "sémantique couleur",
    "valeurs": {
-    "clair": "var(--amber-100)",
-    "produit": "rgb(245 196 81 / 0.14)"
+    "clair": "var(--color-state-warning-bg)",
+    "produit": "var(--color-state-warning-bg)"
    },
    "statut": "utilisé",
    "usages": 1
@@ -1273,7 +1333,7 @@
     "clair": "40px"
    },
    "statut": "utilisé",
-   "usages": 6
+   "usages": 4
   },
   {
    "nom": "--space-600",
@@ -1418,6 +1478,33 @@
    },
    "statut": "jamais utilisé",
    "usages": 0
+  },
+  {
+   "nom": "--size-row-header",
+   "famille": "grille et cibles",
+   "valeurs": {
+    "clair": "40px"
+   },
+   "statut": "utilisé",
+   "usages": 2
+  },
+  {
+   "nom": "--size-row-static",
+   "famille": "grille et cibles",
+   "valeurs": {
+    "clair": "48px"
+   },
+   "statut": "utilisé",
+   "usages": 1
+  },
+  {
+   "nom": "--size-row-interactive",
+   "famille": "grille et cibles",
+   "valeurs": {
+    "clair": "56px"
+   },
+   "statut": "utilisé",
+   "usages": 1
   },
   {
    "nom": "--grid-desktop-viewport",
@@ -1589,7 +1676,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 68,
+     "ligne": 69,
      "selecteur": ".ligne-demande:has(button[aria-current='true'])",
      "propriete": "border-color"
     }
@@ -1643,13 +1730,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 69,
+     "ligne": 70,
      "selecteur": ".ligne-demande:has(button[aria-current='true'])",
      "propriete": "background"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 167,
+     "ligne": 168,
      "selecteur": "@media (max-width: 767px) .ligne-demande",
      "propriete": "background"
     },
@@ -1757,7 +1844,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 64,
+     "ligne": 65,
      "selecteur": ".ligne-demande:hover",
      "propriete": "background"
     },
@@ -1859,13 +1946,13 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 333,
+     "ligne": 334,
      "selecteur": ".suite",
      "propriete": "border-top"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 369,
+     "ligne": 370,
      "selecteur": "@media (max-width: 767px) .factures tbody tr",
      "propriete": "border-bottom"
     },
@@ -1895,7 +1982,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 166,
+     "ligne": 167,
      "selecteur": "@media (max-width: 767px) .ligne-demande",
      "propriete": "border-color"
     },
@@ -2015,7 +2102,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 118,
+     "ligne": 119,
      "selecteur": "button:focus-visible::after",
      "propriete": "outline"
     },
@@ -2062,15 +2149,39 @@
    "declare": "tokens.css",
    "lieux": [
     {
-     "fichier": "src/pages/clients/[id].astro",
-     "ligne": 321,
-     "selecteur": ".verifications li :global(svg)",
-     "propriete": "color"
-    },
-    {
      "fichier": "src/styles/base.css",
      "ligne": 125,
      "selecteur": ".badge[data-etat='accepted']",
+     "propriete": "color"
+    }
+   ]
+  },
+  {
+   "nom": "--color-state-danger-text",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/EtatErreur.astro",
+     "ligne": 22,
+     "selecteur": ".erreur-titre",
+     "propriete": "color"
+    },
+    {
+     "fichier": "src/components/app/SaisieMotif.astro",
+     "ligne": 58,
+     "selecteur": "textarea[aria-invalid='true']",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/SaisieMotif.astro",
+     "ligne": 65,
+     "selecteur": ".erreur-motif",
+     "propriete": "color"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 326,
+     "selecteur": ".verifications li[data-ok='non'] :global(svg)",
      "propriete": "color"
     }
    ]
@@ -2091,12 +2202,6 @@
    "nom": "--color-state-pending-text",
    "declare": "tokens.css",
    "lieux": [
-    {
-     "fichier": "src/pages/regles.astro",
-     "ligne": 318,
-     "selecteur": ".lignes :global(.changement)",
-     "propriete": "color"
-    },
     {
      "fichier": "src/styles/base.css",
      "ligne": 135,
@@ -2122,33 +2227,33 @@
    "declare": "tokens.css",
    "lieux": [
     {
-     "fichier": "src/components/app/EtatErreur.astro",
-     "ligne": 22,
-     "selecteur": ".erreur-titre",
-     "propriete": "color"
-    },
-    {
-     "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 58,
-     "selecteur": "textarea[aria-invalid='true']",
-     "propriete": "border"
-    },
-    {
-     "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 65,
-     "selecteur": ".erreur-motif",
-     "propriete": "color"
-    },
-    {
-     "fichier": "src/pages/clients/[id].astro",
-     "ligne": 325,
-     "selecteur": ".verifications li[data-ok='non'] :global(svg)",
-     "propriete": "color"
-    },
-    {
      "fichier": "src/styles/base.css",
      "ligne": 130,
      "selecteur": ".badge[data-etat='refused']",
+     "propriete": "color"
+    }
+   ]
+  },
+  {
+   "nom": "--color-state-success-text",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 322,
+     "selecteur": ".verifications li :global(svg)",
+     "propriete": "color"
+    }
+   ]
+  },
+  {
+   "nom": "--color-state-warning-text",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/pages/regles.astro",
+     "ligne": 318,
+     "selecteur": ".lignes :global(.changement)",
      "propriete": "color"
     }
    ]
@@ -2207,7 +2312,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 127,
+     "ligne": 128,
      "selecteur": ".motif-ligne strong",
      "propriete": "color"
     },
@@ -2333,13 +2438,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 123,
+     "ligne": 124,
      "selecteur": ".motif-ligne",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 189,
+     "ligne": 190,
      "selecteur": "@media (max-width: 767px) .libelle-mobile",
      "propriete": "color"
     },
@@ -2369,7 +2474,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 281,
+     "ligne": 282,
      "selecteur": ".factures thead th",
      "propriete": "color"
     },
@@ -2507,13 +2612,13 @@
    "lieux": [
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 134,
+     "ligne": 135,
      "selecteur": ".montant",
      "propriete": "font-weight"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 141,
+     "ligne": 142,
      "selecteur": ".double",
      "propriete": "font-weight"
     },
@@ -2687,13 +2792,13 @@
    "lieux": [
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 58,
+     "ligne": 59,
      "selecteur": ".ligne-demande",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 109,
+     "ligne": 110,
      "selecteur": "button::after",
      "propriete": "border-radius"
     },
@@ -2778,6 +2883,48 @@
    ]
   },
   {
+   "nom": "--size-row-header",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 281,
+     "selecteur": ".factures thead th",
+     "propriete": "height"
+    },
+    {
+     "fichier": "src/pages/exceptions.astro",
+     "ligne": 282,
+     "selecteur": "thead tr",
+     "propriete": "height"
+    }
+   ]
+  },
+  {
+   "nom": "--size-row-interactive",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 56,
+     "selecteur": ".ligne-demande",
+     "propriete": "min-height"
+    }
+   ]
+  },
+  {
+   "nom": "--size-row-static",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 265,
+     "selecteur": ".factures th, .factures td",
+     "propriete": "height"
+    }
+   ]
+  },
+  {
    "nom": "--space-050",
    "declare": "tokens.css",
    "lieux": [
@@ -2825,19 +2972,19 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 75,
+     "ligne": 76,
      "selecteur": "th",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 90,
+     "ligne": 91,
      "selecteur": ".nom",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 140,
+     "ligne": 141,
      "selecteur": ".double",
      "propriete": "gap"
     },
@@ -2879,19 +3026,19 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 320,
+     "ligne": 321,
      "selecteur": ".verifications li :global(svg)",
      "propriete": "margin-top"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 331,
+     "ligne": 332,
      "selecteur": ".suite",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 347,
+     "ligne": 348,
      "selecteur": "@media (max-width: 767px) .barres",
      "propriete": "gap"
     },
@@ -2999,13 +3146,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 90,
+     "ligne": 91,
      "selecteur": ".nom",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 154,
+     "ligne": 155,
      "selecteur": ".echeance",
      "propriete": "gap"
     },
@@ -3089,13 +3236,13 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 306,
+     "ligne": 307,
      "selecteur": ".verifications",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 315,
+     "ligne": 316,
      "selecteur": ".verifications li",
      "propriete": "gap"
     },
@@ -3299,7 +3446,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 165,
+     "ligne": 166,
      "selecteur": "@media (max-width: 767px) .ligne-demande",
      "propriete": "gap"
     },
@@ -3329,7 +3476,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 368,
+     "ligne": 369,
      "selecteur": "@media (max-width: 767px) .factures tbody tr",
      "propriete": "padding"
     },
@@ -3437,13 +3584,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 56,
+     "ligne": 57,
      "selecteur": ".ligne-demande",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 174,
+     "ligne": 175,
      "selecteur": "@media (max-width: 767px) td",
      "propriete": "gap"
     },
@@ -3515,13 +3662,13 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 332,
+     "ligne": 333,
      "selecteur": ".suite",
      "propriete": "padding-top"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 343,
+     "ligne": 344,
      "selecteur": "@media (max-width: 767px) .cartes",
      "propriete": "gap"
     },
@@ -3862,22 +4009,10 @@
      "propriete": "height"
     },
     {
-     "fichier": "src/pages/clients/[id].astro",
-     "ligne": 265,
-     "selecteur": ".factures th, .factures td",
-     "propriete": "height"
-    },
-    {
      "fichier": "src/pages/exceptions.astro",
      "ligne": 267,
      "selecteur": "@container (min-width: 700px) table",
      "propriete": "--colonnes-file"
-    },
-    {
-     "fichier": "src/pages/exceptions.astro",
-     "ligne": 282,
-     "selecteur": "thead tr",
-     "propriete": "height"
     },
     {
      "fichier": "src/styles/app.css",
@@ -4007,7 +4142,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 94,
+     "ligne": 95,
      "selecteur": "button",
      "propriete": "min-height"
     },
@@ -4061,13 +4196,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 99,
+     "ligne": 100,
      "selecteur": "button",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 133,
+     "ligne": 134,
      "selecteur": ".montant",
      "propriete": "line-height"
     },
@@ -4103,13 +4238,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 98,
+     "ligne": 99,
      "selecteur": "button",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 132,
+     "ligne": 133,
      "selecteur": ".montant",
      "propriete": "font-size"
     },
@@ -4175,13 +4310,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 60,
+     "ligne": 61,
      "selecteur": ".ligne-demande",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 179,
+     "ligne": 180,
      "selecteur": "@media (max-width: 767px) .montant",
      "propriete": "line-height"
     },
@@ -4211,7 +4346,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 310,
+     "ligne": 311,
      "selecteur": ".verifications",
      "propriete": "line-height"
     },
@@ -4307,13 +4442,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 59,
+     "ligne": 60,
      "selecteur": ".ligne-demande",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 178,
+     "ligne": 179,
      "selecteur": "@media (max-width: 767px) .montant",
      "propriete": "font-size"
     },
@@ -4343,7 +4478,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 309,
+     "ligne": 310,
      "selecteur": ".verifications",
      "propriete": "font-size"
     },
@@ -4415,7 +4550,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 146,
+     "ligne": 147,
      "selecteur": ".second",
      "propriete": "line-height"
     },
@@ -4445,7 +4580,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 283,
+     "ligne": 284,
      "selecteur": ".factures thead th",
      "propriete": "line-height"
     },
@@ -4493,7 +4628,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 145,
+     "ligne": 146,
      "selecteur": ".second",
      "propriete": "font-size"
     },
@@ -4523,7 +4658,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 282,
+     "ligne": 283,
      "selecteur": ".factures thead th",
      "propriete": "font-size"
     },
@@ -4691,7 +4826,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 292,
+     "ligne": 293,
      "selecteur": ".verdict",
      "propriete": "font-family"
     }
@@ -4709,7 +4844,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 294,
+     "ligne": 295,
      "selecteur": ".verdict",
      "propriete": "line-height"
     }
@@ -4727,7 +4862,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 293,
+     "ligne": 294,
      "selecteur": ".verdict",
      "propriete": "font-size"
     }
@@ -4745,7 +4880,7 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 295,
+     "ligne": 296,
      "selecteur": ".verdict",
      "propriete": "font-weight"
     }
@@ -5198,7 +5333,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 57,
+   "ligne": 58,
    "selecteur": ".ligne-demande",
    "propriete": "border",
    "zone": "css",
@@ -5208,7 +5343,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 77,
+   "ligne": 78,
    "selecteur": "th",
    "propriete": "font-weight",
    "zone": "css",
@@ -5222,7 +5357,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 100,
+   "ligne": 101,
    "selecteur": "button",
    "propriete": "font-weight",
    "zone": "css",
@@ -5243,7 +5378,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 118,
+   "ligne": 119,
    "selecteur": "button:focus-visible::after",
    "propriete": "outline",
    "zone": "css",
@@ -5253,7 +5388,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 119,
+   "ligne": 120,
    "selecteur": "button:focus-visible::after",
    "propriete": "outline-offset",
    "zone": "css",
@@ -5263,7 +5398,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 128,
+   "ligne": 129,
    "selecteur": ".motif-ligne strong",
    "propriete": "font-weight",
    "zone": "css",
@@ -5284,7 +5419,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 147,
+   "ligne": 148,
    "selecteur": ".second",
    "propriete": "font-weight",
    "zone": "css",
@@ -5298,7 +5433,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 162,
+   "ligne": 163,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
@@ -5308,7 +5443,7 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 190,
+   "ligne": 191,
    "selecteur": "@media (max-width: 767px) .libelle-mobile",
    "propriete": "font-weight",
    "zone": "css",
@@ -5606,7 +5741,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 284,
+   "ligne": 285,
    "selecteur": ".factures thead th",
    "propriete": "font-weight",
    "zone": "css",
@@ -5618,7 +5753,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 333,
+   "ligne": 334,
    "selecteur": ".suite",
    "propriete": "border-top",
    "zone": "css",
@@ -5628,7 +5763,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 340,
+   "ligne": 341,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
@@ -5638,7 +5773,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 358,
+   "ligne": 359,
    "selecteur": "@media (max-width: 767px) .factures thead",
    "propriete": "width",
    "zone": "css",
@@ -5648,7 +5783,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 359,
+   "ligne": 360,
    "selecteur": "@media (max-width: 767px) .factures thead",
    "propriete": "height",
    "zone": "css",
@@ -5658,7 +5793,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 369,
+   "ligne": 370,
    "selecteur": "@media (max-width: 767px) .factures tbody tr",
    "propriete": "border-bottom",
    "zone": "css",
@@ -6230,7 +6365,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 320,
+   "ligne": 321,
    "selecteur": ".verifications li :global(svg)",
    "propriete": "margin-top",
    "valeur": "calc(var(--space-050) / 2)"

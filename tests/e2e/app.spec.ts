@@ -290,6 +290,19 @@ test.describe('éditeur de règles', () => {
   });
 });
 
+test('hauteur des tableaux : en-tête de 40 px, ligne de 48 px, ligne cliquable de 56 px au minimum', async ({ page, viewport }) => {
+  test.skip(viewport!.width !== 1440, 'en mobile, les lignes sont des cartes');
+  const hauteurs = (selecteur: string) => page.locator(selecteur).evaluateAll((l) => l.filter((e) => e.checkVisibility()).map((e) => Math.round(e.getBoundingClientRect().height)));
+  await page.goto('/clients/valdorre');
+  expect(await hauteurs('.factures thead tr')).toEqual([40]);
+  expect(await hauteurs('.factures tbody tr')).toEqual([48, 48, 48, 48]);
+
+  await page.goto('/exceptions');
+  expect(await hauteurs('thead tr')).toEqual([40]);
+  // 56 px est un minimum : ici, deux niveaux de texte font des lignes plus hautes.
+  expect(await page.locator('[data-ligne]').first().evaluate((e) => getComputedStyle(e).minHeight)).toBe('56px');
+});
+
 test.describe('états de démonstration', () => {
   for (const chemin of ['/exceptions', '/clients/valdorre', '/regles', '/journal']) {
     test(`chargement et erreur sur ${chemin}`, async ({ page }) => {

@@ -1,0 +1,10 @@
+{
+  "size": {
+    "$type": "dimension",
+    "row": {
+      "header": { "$value": { "value": 40, "unit": "px" }, "$description": "En-tête de tableau." },
+      "static": { "$value": { "value": 48, "unit": "px" }, "$description": "Ligne de tableau qu'on lit." },
+      "interactive": { "$value": { "value": 56, "unit": "px" }, "$description": "Ligne de tableau qu'on ouvre. C'est un minimum : deux niveaux de texte la font grandir." }
+    }
+  }
+}

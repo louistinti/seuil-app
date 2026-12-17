@@ -55,12 +55,18 @@
   --color-accent-text: var(--cyan-800);
   --color-gauge-fill: var(--cyan-700);
   --color-focus-ring: var(--neutral-900);
-  --color-state-accepted-text: var(--green-700);
-  --color-state-accepted-bg: var(--green-100);
-  --color-state-refused-text: var(--red-700);
-  --color-state-refused-bg: var(--red-100);
-  --color-state-pending-text: var(--amber-700);
-  --color-state-pending-bg: var(--amber-100);
+  --color-state-success-text: var(--green-700);
+  --color-state-success-bg: var(--green-100);
+  --color-state-danger-text: var(--red-700);
+  --color-state-danger-bg: var(--red-100);
+  --color-state-warning-text: var(--amber-700);
+  --color-state-warning-bg: var(--amber-100);
+  --color-state-accepted-text: var(--color-state-success-text);
+  --color-state-accepted-bg: var(--color-state-success-bg);
+  --color-state-refused-text: var(--color-state-danger-text);
+  --color-state-refused-bg: var(--color-state-danger-bg);
+  --color-state-pending-text: var(--color-state-warning-text);
+  --color-state-pending-bg: var(--color-state-warning-bg);
   --color-disabled-bg: var(--neutral-200);
   --color-disabled-text: var(--neutral-500);
   --color-halo: rgb(0 184 230 / 0.45);
@@ -169,6 +175,11 @@
   --blur-glass: 24px;
   --blur-halo: 40px;
 
+  /* Tailles : lignes de tableau */
+  --size-row-header: 40px;
+  --size-row-static: 48px;
+  --size-row-interactive: 56px;
+
   /* Grille */
   --grid-desktop-viewport: 1440px;
   --grid-desktop-columns: 12;
@@ -199,12 +210,18 @@
   --color-accent-text: var(--cyan-300);
   --color-gauge-fill: var(--cyan-300);
   --color-focus-ring: var(--neutral-0);
-  --color-state-accepted-text: var(--green-300);
-  --color-state-accepted-bg: rgb(95 224 168 / 0.14);
-  --color-state-refused-text: var(--red-300);
-  --color-state-refused-bg: rgb(255 138 128 / 0.14);
-  --color-state-pending-text: var(--amber-300);
-  --color-state-pending-bg: rgb(245 196 81 / 0.14);
+  --color-state-success-text: var(--green-300);
+  --color-state-success-bg: rgb(95 224 168 / 0.14);
+  --color-state-danger-text: var(--red-300);
+  --color-state-danger-bg: rgb(255 138 128 / 0.14);
+  --color-state-warning-text: var(--amber-300);
+  --color-state-warning-bg: rgb(245 196 81 / 0.14);
+  --color-state-accepted-text: var(--color-state-success-text);
+  --color-state-accepted-bg: var(--color-state-success-bg);
+  --color-state-refused-text: var(--color-state-danger-text);
+  --color-state-refused-bg: var(--color-state-danger-bg);
+  --color-state-pending-text: var(--color-state-warning-text);
+  --color-state-pending-bg: var(--color-state-warning-bg);
   --color-disabled-bg: var(--neutral-700);
   --color-disabled-text: var(--neutral-500);
   --color-halo: rgb(69 211 245 / 0.10);

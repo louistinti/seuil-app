@@ -24,7 +24,7 @@ Le bouton, le champ et l'icône en font partie, bien qu'ils servent aussi au sit
 |---|---|---|---|
 | Badge d'état | Cœur (statut), métier (décision) | Site | `Badge.astro` compare le texte « Acceptée » et affiche l'horloge pour tout libellé inconnu. Le cœur reçoit un ton et un texte ; le métier associe ton et décision |
 | Étiquette | Cœur | Site | Rien |
-| Tableau | Cœur | Site | Deux variantes, statique et interactive. Colonnes hors de la fiche. Hauteur de ligne à trancher (48 ou 56 px) |
+| Tableau | Cœur | Site | Deux variantes, statique et interactive. Colonnes hors de la fiche. Hauteur de ligne : 48 px en statique, 56 px au minimum en interactif |
 | Carte de chiffre | Cœur | Site et prototype | Deux variantes, nue et carte |
 | Jauge | Cœur | Site et prototype | Codée deux fois. Au-delà de sa borne, elle n'affiche jamais de pourcentage ; la phrase de remplacement vient de l'écran |
 | Panneau de données | Cœur | Site | Lit `--neutral-900` directement (écart 30). Garder le conteneur. Alertes et Portefeuille deviennent des exemples |

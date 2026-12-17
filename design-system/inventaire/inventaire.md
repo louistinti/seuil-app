@@ -8,12 +8,12 @@ Ne sont pas des valeurs en dur : `0`, les pourcentages, `fr`, `auto`, `transpare
 
 | Mesure | Nombre |
 |---|---|
-| Tokens déclarés dans `tokens.css` | 165 |
-| Tokens, statut « utilisé » | 73 |
+| Tokens déclarés dans `tokens.css` | 174 |
+| Tokens, statut « utilisé » | 79 |
 | Tokens, statut « jamais utilisé » | 65 |
-| Tokens, statut « par alias » | 27 |
-| Usages `var(--…)` | 461 |
-| Variables distinctes utilisées | 79 |
+| Tokens, statut « par alias » | 30 |
+| Usages `var(--…)` | 463 |
+| Variables distinctes utilisées | 85 |
 | Variables utilisées sans être déclarées | 0 |
 | Usages directs d'une primitive de couleur | 0 |
 | Valeurs en dur dans les styles | 108 |
@@ -41,14 +41,14 @@ Ne sont pas des valeurs en dur : `0`, les pourcentages, `fr`, `auto`, `transpare
 
 | Catégorie | Valeur | Nombre | Tokens de même valeur | Lieux |
 |---|---|---|---|---|
-| épaisseur | `1px` | 23 | aucun | components/Bouton.astro:64 (border), components/Etiquette.astro:19 (border), components/app/BarreApp.astro:70 (border), components/app/BarreApp.astro:103 (border), components/app/BlocRegle.astro:36 (border), components/app/CarteRegle.astro:93 (border), components/app/LigneDemande.astro:57 (border), components/app/ListeFaits.astro:37 (border-top), components/app/NavigationApp.astro:45 (border), components/app/NavigationApp.astro:80 (border), components/app/NavigationApp.astro:99 (border-top), components/app/SaisieMotif.astro:46 (border), layouts/App.astro:157 (border-top), pages/clients/[id].astro:267 (border-bottom), pages/clients/[id].astro:333 (border-top), pages/clients/[id].astro:369 (border-bottom), pages/exceptions.astro:284 (border-bottom), pages/regles.astro:294 (border-top), styles/app.css:19 (border), styles/app.css:71 (border), styles/app.css:124 (border), styles/app.css:151 (border), styles/app.css:170 (border) |
-| graisse | `500` | 14 | `--display-xl-weight`, `--display-lg-weight`, `--display-md-weight`, `--title-xl-weight`, `--title-lg-weight`, `--title-md-weight`, `--text-xs-weight`, `--figure-lg-weight`, `--figure-md-weight`, `--figure-sm-weight` | components/Bouton.astro:66 (font-weight), components/app/BarreApp.astro:107 (font-weight), components/app/CarteRegle.astro:89 (font-weight), components/app/EntreeJournal.astro:62 (font-weight), components/app/LigneDemande.astro:100 (font-weight), components/app/LigneDemande.astro:128 (font-weight), components/app/SaisieMotif.astro:38 (font-weight), pages/clients/[id].astro:268 (font-weight), pages/regles.astro:308 (font-weight), pages/regles.astro:323 (font-weight), styles/app.css:27 (font-weight), styles/app.css:74 (font-weight), styles/app.css:129 (font-weight), styles/base.css:119 (font-weight) |
-| graisse | `600` | 13 | `--title-sm-weight` | components/Bouton.astro:47 (font-weight), components/app/BadgePriorite.astro:18 (font-weight), components/app/BarreApp.astro:119 (font-weight), components/app/BlocRegle.astro:44 (font-weight), components/app/CarteRegle.astro:66 (font-weight), components/app/EntreeJournal.astro:95 (font-weight), components/app/EtatErreur.astro:23 (font-weight), components/app/NavigationApp.astro:63 (font-weight), components/app/PanneauDemande.astro:97 (font-weight), pages/clients/[id].astro:284 (font-weight), pages/exceptions.astro:292 (font-weight), styles/app.css:101 (font-weight), styles/base.css:91 (font-weight) |
-| rupture | `767px` | 11 | aucun | components/Bouton.astro:77 (media), components/app/BarreApp.astro:135 (media), components/app/CarteChiffre.astro:68 (media), components/app/CarteRegle.astro:132 (media), components/app/LigneDemande.astro:162 (media), components/app/NavigationApp.astro:93 (media), layouts/App.astro:169 (media), pages/clients/[id].astro:340 (media), pages/exceptions.astro:307 (media), pages/regles.astro:326 (media), styles/app.css:194 (media) |
-| dimension | `1px` | 8 | aucun | components/app/BarreApp.astro:142 (width), components/app/BarreApp.astro:143 (height), pages/clients/[id].astro:358 (width), pages/clients/[id].astro:359 (height), pages/exceptions.astro:326 (width), pages/exceptions.astro:327 (height), styles/base.css:72 (width), styles/base.css:73 (height) |
-| graisse | `400` | 5 | `--text-lg-weight`, `--text-md-weight`, `--text-sm-weight` | components/app/LigneDemande.astro:77 (font-weight), components/app/LigneDemande.astro:147 (font-weight), components/app/LigneDemande.astro:190 (font-weight), pages/clients/[id].astro:273 (font-weight), pages/exceptions.astro:218 (font-weight) |
-| épaisseur | `2px` | 4 | aucun | components/app/CarteRegle.astro:111 (outline), components/app/LigneDemande.astro:118 (outline), components/app/SaisieMotif.astro:58 (border), styles/base.css:66 (outline) |
-| espacement | `2px` | 3 | aucun | components/app/CarteRegle.astro:112 (outline-offset), components/app/LigneDemande.astro:119 (outline-offset), styles/base.css:67 (outline-offset) |
+| épaisseur | `1px` | 23 | aucun | components/Bouton.astro:64 (border), components/Etiquette.astro:19 (border), components/app/BarreApp.astro:70 (border), components/app/BarreApp.astro:103 (border), components/app/BlocRegle.astro:36 (border), components/app/CarteRegle.astro:93 (border), components/app/LigneDemande.astro:58 (border), components/app/ListeFaits.astro:37 (border-top), components/app/NavigationApp.astro:45 (border), components/app/NavigationApp.astro:80 (border), components/app/NavigationApp.astro:99 (border-top), components/app/SaisieMotif.astro:46 (border), layouts/App.astro:157 (border-top), pages/clients/[id].astro:267 (border-bottom), pages/clients/[id].astro:334 (border-top), pages/clients/[id].astro:370 (border-bottom), pages/exceptions.astro:284 (border-bottom), pages/regles.astro:294 (border-top), styles/app.css:19 (border), styles/app.css:71 (border), styles/app.css:124 (border), styles/app.css:151 (border), styles/app.css:170 (border) |
+| graisse | `500` | 14 | `--display-xl-weight`, `--display-lg-weight`, `--display-md-weight`, `--title-xl-weight`, `--title-lg-weight`, `--title-md-weight`, `--text-xs-weight`, `--figure-lg-weight`, `--figure-md-weight`, `--figure-sm-weight` | components/Bouton.astro:66 (font-weight), components/app/BarreApp.astro:107 (font-weight), components/app/CarteRegle.astro:89 (font-weight), components/app/EntreeJournal.astro:62 (font-weight), components/app/LigneDemande.astro:101 (font-weight), components/app/LigneDemande.astro:129 (font-weight), components/app/SaisieMotif.astro:38 (font-weight), pages/clients/[id].astro:268 (font-weight), pages/regles.astro:308 (font-weight), pages/regles.astro:323 (font-weight), styles/app.css:27 (font-weight), styles/app.css:74 (font-weight), styles/app.css:129 (font-weight), styles/base.css:119 (font-weight) |
+| graisse | `600` | 13 | `--title-sm-weight` | components/Bouton.astro:47 (font-weight), components/app/BadgePriorite.astro:18 (font-weight), components/app/BarreApp.astro:119 (font-weight), components/app/BlocRegle.astro:44 (font-weight), components/app/CarteRegle.astro:66 (font-weight), components/app/EntreeJournal.astro:95 (font-weight), components/app/EtatErreur.astro:23 (font-weight), components/app/NavigationApp.astro:63 (font-weight), components/app/PanneauDemande.astro:97 (font-weight), pages/clients/[id].astro:285 (font-weight), pages/exceptions.astro:292 (font-weight), styles/app.css:101 (font-weight), styles/base.css:91 (font-weight) |
+| rupture | `767px` | 11 | aucun | components/Bouton.astro:77 (media), components/app/BarreApp.astro:135 (media), components/app/CarteChiffre.astro:68 (media), components/app/CarteRegle.astro:132 (media), components/app/LigneDemande.astro:163 (media), components/app/NavigationApp.astro:93 (media), layouts/App.astro:169 (media), pages/clients/[id].astro:341 (media), pages/exceptions.astro:307 (media), pages/regles.astro:326 (media), styles/app.css:194 (media) |
+| dimension | `1px` | 8 | aucun | components/app/BarreApp.astro:142 (width), components/app/BarreApp.astro:143 (height), pages/clients/[id].astro:359 (width), pages/clients/[id].astro:360 (height), pages/exceptions.astro:326 (width), pages/exceptions.astro:327 (height), styles/base.css:72 (width), styles/base.css:73 (height) |
+| graisse | `400` | 5 | `--text-lg-weight`, `--text-md-weight`, `--text-sm-weight` | components/app/LigneDemande.astro:78 (font-weight), components/app/LigneDemande.astro:148 (font-weight), components/app/LigneDemande.astro:191 (font-weight), pages/clients/[id].astro:273 (font-weight), pages/exceptions.astro:218 (font-weight) |
+| épaisseur | `2px` | 4 | aucun | components/app/CarteRegle.astro:111 (outline), components/app/LigneDemande.astro:119 (outline), components/app/SaisieMotif.astro:58 (border), styles/base.css:66 (outline) |
+| espacement | `2px` | 3 | aucun | components/app/CarteRegle.astro:112 (outline-offset), components/app/LigneDemande.astro:120 (outline-offset), styles/base.css:67 (outline-offset) |
 | rupture | `1023px` | 3 | aucun | components/app/BarreApp.astro:122 (media), components/app/EntreeJournal.astro:107 (media), styles/app.css:188 (media) |
 | dimension | `100vh` | 2 | aucun | layouts/App.astro:99 (min-height), styles/app.css:8 (min-height) |
 | dimension | `160px` | 1 | aucun | pages/regles.astro:302 (flex) |
@@ -192,7 +192,7 @@ Noms construits dans un fichier `.ts`, et ce qu'ils donnent : aucun.
 | layouts/App.astro:176 | padding-bottom | `calc(var(--space-1000) + var(--space-200) + env(safe-area-inset-bottom, 0px))` |
 | layouts/App.astro:194 | margin-top | `calc(-1 * var(--space-200))` |
 | pages/clients/[id].astro:243 | height | `calc(var(--space-800) * var(--part) + var(--space-050))` |
-| pages/clients/[id].astro:320 | margin-top | `calc(var(--space-050) / 2)` |
+| pages/clients/[id].astro:321 | margin-top | `calc(var(--space-050) / 2)` |
 | styles/app.css:159 | margin-top | `calc(var(--space-050) / 2)` |
 
 ## Usages de chaque variable
@@ -220,13 +220,13 @@ Noms construits dans un fichier `.ts`, et ce qu'ils donnent : aucun.
 | `--text-md-line` | tokens.css | 7 | components/app/LigneDemande.astro (2), styles/app.css (2), components/Bouton.astro (1), components/app/EntreeJournal.astro (1), styles/base.css (1) |
 | `--color-bg-page` | tokens.css | 6 | components/app/NavigationApp.astro (2), styles/base.css (2), components/app/BadgePriorite.astro (1), styles/app.css (1) |
 | `--color-border-glass` | tokens.css | 6 | styles/app.css (3), components/app/BarreApp.astro (1), components/app/LigneDemande.astro (1), components/app/NavigationApp.astro (1) |
-| `--space-500` | tokens.css | 6 | components/app/BarreApp.astro (2), pages/exceptions.astro (2), pages/clients/[id].astro (1), styles/app.css (1) |
 | `--target-min` | tokens.css | 6 | components/app/CarteRegle.astro (3), styles/app.css (2), components/app/LigneDemande.astro (1) |
 | `--text-md-size` | tokens.css | 6 | components/app/LigneDemande.astro (2), styles/app.css (2), components/Bouton.astro (1), styles/base.css (1) |
-| `--color-state-refused-text` | tokens.css | 5 | components/app/SaisieMotif.astro (2), components/app/EtatErreur.astro (1), pages/clients/[id].astro (1), styles/base.css (1) |
 | `--color-accent-default` | tokens.css | 4 | components/Bouton.astro (1), components/app/BarreApp.astro (1), components/app/CarteRegle.astro (1), components/app/LigneDemande.astro (1) |
+| `--color-state-danger-text` | tokens.css | 4 | components/app/SaisieMotif.astro (2), components/app/EtatErreur.astro (1), pages/clients/[id].astro (1) |
 | `--radius-lg` | tokens.css | 4 | components/app/LigneDemande.astro (2), components/app/NavigationApp.astro (1), styles/app.css (1) |
 | `--radius-sm` | tokens.css | 4 | components/Etiquette.astro (1), components/app/CarteRegle.astro (1), components/app/NavigationApp.astro (1), components/app/Squelette.astro (1) |
+| `--space-500` | tokens.css | 4 | components/app/BarreApp.astro (2), pages/exceptions.astro (1), styles/app.css (1) |
 | `--color-focus-ring` | tokens.css | 3 | components/app/CarteRegle.astro (1), components/app/LigneDemande.astro (1), styles/base.css (1) |
 | `--figure-sm-weight` | tokens.css | 3 | components/app/LigneDemande.astro (2), components/app/ListeFaits.astro (1) |
 | `--radius-md` | tokens.css | 3 | components/app/BlocRegle.astro (1), components/app/SaisieMotif.astro (1), styles/app.css (1) |
@@ -238,13 +238,12 @@ Noms construits dans un fichier `.ts`, et ce qu'ils donnent : aucun.
 | `--color-accent-text` | tokens.css | 2 | components/app/BlocRegle.astro (1), styles/app.css (1) |
 | `--color-bg-surface` | tokens.css | 2 | components/app/NavigationApp.astro (1), styles/app.css (1) |
 | `--color-gauge-fill` | tokens.css | 2 | components/app/CarteChiffre.astro (1), pages/clients/[id].astro (1) |
-| `--color-state-accepted-text` | tokens.css | 2 | pages/clients/[id].astro (1), styles/base.css (1) |
-| `--color-state-pending-text` | tokens.css | 2 | pages/regles.astro (1), styles/base.css (1) |
 | `--color-text-on-accent` | tokens.css | 2 | components/Bouton.astro (1), components/app/BarreApp.astro (1) |
 | `--figure-lg-size` | tokens.css | 2 | components/app/CarteChiffre.astro (2) |
 | `--figure-md-size` | tokens.css | 2 | components/app/CarteChiffre.astro (1), pages/exceptions.astro (1) |
 | `--font-text` | tokens.css | 2 | styles/base.css (2) |
 | `--grid-mobile-margin` | tokens.css | 2 | components/app/NavigationApp.astro (1), layouts/App.astro (1) |
+| `--size-row-header` | tokens.css | 2 | pages/clients/[id].astro (1), pages/exceptions.astro (1) |
 | `--space-1200` | tokens.css | 2 | components/app/SaisieMotif.astro (1), layouts/App.astro (1) |
 | `--text-md-family` | tokens.css | 2 | components/Bouton.astro (1), styles/app.css (1) |
 | `--title-md-line` | tokens.css | 2 | components/app/PanneauDemande.astro (1), layouts/App.astro (1) |
@@ -257,8 +256,13 @@ Noms construits dans un fichier `.ts`, et ce qu'ils donnent : aucun.
 | `--color-disabled-bg` | tokens.css | 1 | components/Bouton.astro (1) |
 | `--color-disabled-text` | tokens.css | 1 | components/Bouton.astro (1) |
 | `--color-state-accepted-bg` | tokens.css | 1 | styles/base.css (1) |
+| `--color-state-accepted-text` | tokens.css | 1 | styles/base.css (1) |
 | `--color-state-pending-bg` | tokens.css | 1 | styles/base.css (1) |
+| `--color-state-pending-text` | tokens.css | 1 | styles/base.css (1) |
 | `--color-state-refused-bg` | tokens.css | 1 | styles/base.css (1) |
+| `--color-state-refused-text` | tokens.css | 1 | styles/base.css (1) |
+| `--color-state-success-text` | tokens.css | 1 | pages/clients/[id].astro (1) |
+| `--color-state-warning-text` | tokens.css | 1 | pages/regles.astro (1) |
 | `--figure-lg-line` | tokens.css | 1 | components/app/CarteChiffre.astro (1) |
 | `--figure-lg-tracking` | tokens.css | 1 | components/app/CarteChiffre.astro (1) |
 | `--figure-lg-weight` | tokens.css | 1 | components/app/CarteChiffre.astro (1) |
@@ -268,6 +272,8 @@ Noms construits dans un fichier `.ts`, et ce qu'ils donnent : aucun.
 | `--grid-desktop-viewport` | tokens.css | 1 | layouts/App.astro (1) |
 | `--part` | local | 1 | pages/clients/[id].astro (1) |
 | `--radius-xl` | tokens.css | 1 | styles/app.css (1) |
+| `--size-row-interactive` | tokens.css | 1 | components/app/LigneDemande.astro (1) |
+| `--size-row-static` | tokens.css | 1 | pages/clients/[id].astro (1) |
 | `--space-1000` | tokens.css | 1 | layouts/App.astro (1) |
 | `--space-250` | local | 1 | components/app/PanneauDemande.astro (1) |
 | `--text-xs-weight` | tokens.css | 1 | components/Etiquette.astro (1) |

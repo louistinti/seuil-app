@@ -35,8 +35,8 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 ### Champ texte et liste déroulante
 - **Variantes.** Texte, numérique (« Autre montant »), liste déroulante. Libellé toujours visible au-dessus, texte d'aide optionnel en dessous.
 - **États.** Défaut, focus, erreur : dessinés dans les deux thèmes. Survol : à dériver (bordure `--color-text-primary`). Désactivé : à dériver avec `--color-disabled-*`.
-- **Erreur.** Bordure de 2 px `--color-state-refused-text`, icône et message sous le champ, `role="alert"`. Message du simulateur : « Saisissez un montant en chiffres. »
-- **Tokens.** `--color-bg-surface` (clair) ou `--color-bg-subtle` (sombre), `--color-border-strong`, `--color-text-primary`, `--color-text-secondary`, `--color-state-refused-text`, `--radius-md`, `--text-md-*`, `--text-sm-*`, `--text-xs-*`. Hauteur 48 px.
+- **Erreur.** Bordure de 2 px `--color-state-danger-text`, icône et message sous le champ, `role="alert"`. Message du simulateur : « Saisissez un montant en chiffres. »
+- **Tokens.** `--color-bg-surface` (clair) ou `--color-bg-subtle` (sombre), `--color-border-strong`, `--color-text-primary`, `--color-text-secondary`, `--color-state-danger-text`, `--radius-md`, `--text-md-*`, `--text-sm-*`, `--text-xs-*`. Hauteur 48 px.
 - **Sections.** hero (simulateur), appel à l'action (formulaire de démo).
 
 ## Statuts
@@ -44,7 +44,7 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 ### Badge d'état
 - **Variantes.** Acceptée (coche), Refusée (croix), Envoyée à l'analyste (horloge). Toujours icône et libellé, jamais la couleur seule. Accepte un compteur (« 3 envoyées à l'analyste »).
 - **États.** Défaut : dessiné dans les deux thèmes. Non interactif : survol, focus, désactivé, erreur sans objet.
-- **Tokens.** `--color-state-accepted-text`, `--color-state-accepted-bg`, `--color-state-refused-text`, `--color-state-refused-bg`, `--color-state-pending-text`, `--color-state-pending-bg`, `--radius-full`, `--text-sm-*`. Hauteur 28 px.
+- **Tokens.** `--color-state-accepted-text`, `--color-state-accepted-bg`, `--color-state-refused-text`, `--color-state-refused-bg`, `--color-state-pending-text`, `--color-state-pending-bg`, `--radius-full`, `--text-sm-*`. Hauteur 28 px. Ces six noms sont réservés aux décisions ; hors décision, employer `success`, `danger` et `warning`.
 - **Sections.** hero, bloc fonctionnalité.
 
 ### Étiquette
@@ -95,7 +95,7 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 ### Tableau
 - **Variantes.** Clients (client, encours, limite, usage, commande, décision), file des exceptions, factures. Sur mobile : cartes empilées (client, encours / limite, badge de décision), jamais de défilement horizontal.
 - **États.** Défaut et ligne sélectionnée (contour `--color-accent-default`) : dessinés. Survol de ligne : à dériver (`--color-bg-subtle`). Focus : règle commune sur le lien d'ouverture (44 px).
-- **Tokens.** `--color-bg-glass`, `--color-border-default`, `--text-sm-*`, `--text-xs-*` pour les en-têtes, `--figure-sm-*` pour les montants alignés à droite, `--radius-xl`. Lignes de 56 px, en-tête de 40 px.
+- **Tokens.** `--color-bg-glass`, `--color-border-default`, `--text-sm-*`, `--text-xs-*` pour les en-têtes, `--figure-sm-*` pour les montants alignés à droite, `--radius-xl`. En-tête `--size-row-header` (40 px). Ligne qu'on lit `--size-row-static` (48 px). Ligne qu'on ouvre `--size-row-interactive` (56 px), en minimum : deux niveaux de texte la font grandir.
 - **Sections.** bloc fonctionnalité.
 
 ### Panneau de données
@@ -134,7 +134,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Variantes.** Une seule : phrase qui rappelle ce que la règle a établi, champ de 3 lignes, bouton de confirmation et « Annuler ».
 - **États.** Défaut, focus, erreur : ceux du Champ texte. Erreur : « Écrivez un motif d'au moins 10 caractères. », `role="alert"`, focus rendu au champ. Désactivé : sans objet, le bouton reste actif et l'erreur explique.
 - **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règle 4. Échap ou « Annuler » rend le focus au bouton d'origine.
-- **Tokens.** `--color-bg-subtle`, `--color-border-strong`, `--color-text-primary`, `--color-state-refused-text`, `--radius-md`, `--text-sm-*`, `--text-xs-*`, `--space-100`, `--space-150`, `--space-200`.
+- **Tokens.** `--color-bg-subtle`, `--color-border-strong`, `--color-text-primary`, `--color-state-danger-text`, `--radius-md`, `--text-sm-*`, `--text-xs-*`, `--space-100`, `--space-150`, `--space-200`.
 - **Sections.** File des exceptions, fiche client.
 
 ### Entrée de journal
@@ -159,7 +159,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 
 ### État vide et état d'erreur
 - **Variantes.** Vide (titre, précision, suite possible), sans résultat (retour à toute la file), erreur de données (icône, message, « Réessayer »).
-- **États.** Statique. L'erreur porte `role="alert"`, son titre `--color-state-refused-text` et une icône.
+- **États.** Statique. L'erreur porte `role="alert"`, son titre `--color-state-danger-text` et une icône.
 - **Tokens.** Contour pointillé `--color-border-strong`, `--radius-lg`, `--space-300`, `--space-100`.
 - **Sections.** File des exceptions, journal, tous les écrans avec `?etat=erreur`.
 

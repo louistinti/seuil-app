@@ -16,28 +16,50 @@ afterAll(() => copies.forEach((c) => rmSync(c, { recursive: true, force: true })
 function sourcesModifiees(fichier: string, cherche: string, remplace: string): string {
   const copie = mkdtempSync(join(tmpdir(), 'ds-'));
   copies.push(copie);
-  for (const d of ['coeur', 'themes']) cpSync(join(DS, d), join(copie, d), { recursive: true });
+  for (const d of ['coeur', 'metier', 'themes']) cpSync(join(DS, d), join(copie, d), { recursive: true });
   const texte = readFileSync(join(copie, fichier), 'utf8');
   if (!texte.includes(cherche)) throw new Error(`${fichier} ne contient pas ${cherche}`);
   writeFileSync(join(copie, fichier), texte.replace(cherche, remplace));
   return copie;
 }
 
+// Les tokens ajoutés depuis, avec leur valeur claire écrite à la main. Les états du cœur reprennent les valeurs des états de décision.
+const AJOUTS: Record<string, string> = {
+  '--color-state-success-text': '#0B6B4A', '--color-state-success-bg': '#DFF3EA',
+  '--color-state-danger-text': '#B3261E', '--color-state-danger-bg': '#FBE7E4',
+  '--color-state-warning-text': '#8A5A00', '--color-state-warning-bg': '#FAEFD6',
+  '--size-row-header': '40px', '--size-row-static': '48px', '--size-row-interactive': '56px',
+};
+
 describe('tokens.css généré', () => {
-  it('déclare les mêmes 165 noms, dans le même ordre', async () => {
+  it('garde les 165 noms d\'avant, et n\'ajoute que les noms prévus, avec leur valeur', async () => {
     const apres = lireTokens((await genererTokens()).css);
     expect(avant.size).toBe(165);
-    expect([...apres.keys()]).toEqual([...avant.keys()]);
+    expect([...avant.keys()].filter((n) => !apres.has(n))).toEqual([]);
+    const ajoutes = [...apres.keys()].filter((n) => !avant.has(n));
+    expect(Object.fromEntries(ajoutes.map((n) => [n, resoudre(apres, n, 'clair')]))).toEqual(AJOUTS);
   });
 
-  it.each(['clair', 'produit'])('donne la même valeur résolue à chaque token, thème %s', async (theme) => {
+  it.each(['clair', 'produit'])('donne la même valeur résolue à chaque token d\'avant, thème %s', async (theme) => {
     const apres = lireTokens((await genererTokens()).css);
-    const valeurs = (t: typeof avant) => Object.fromEntries([...t.keys()].map((n) => [n, resoudre(t, n, theme)]));
+    const valeurs = (t: typeof avant) => Object.fromEntries([...avant.keys()].map((n) => [n, resoudre(t, n, theme)]));
     expect(valeurs(apres)).toEqual(valeurs(avant));
   });
 
-  it('redéclare les mêmes rôles dans le bloc produit, avec les mêmes alias', async () => {
-    expect(Object.fromEntries(lireTokens((await genererTokens()).css))).toEqual(Object.fromEntries(avant));
+  it('écrit les états de décision en alias des états du cœur, dans chaque bloc de thème', async () => {
+    const apres = lireTokens((await genererTokens()).css);
+    for (const [metier, coeur] of [['accepted', 'success'], ['refused', 'danger'], ['pending', 'warning']]) {
+      for (const partie of ['text', 'bg']) {
+        const alias = `var(--color-state-${coeur}-${partie})`;
+        expect(apres.get(`--color-state-${metier}-${partie}`)).toEqual({ clair: alias, produit: alias });
+      }
+    }
+  });
+
+  it('garde tels quels les autres tokens d\'avant, alias compris', async () => {
+    const apres = lireTokens((await genererTokens()).css);
+    const sansEtats = (t: typeof avant) => Object.fromEntries([...avant.keys()].filter((n) => !n.startsWith('--color-state-')).map((n) => [n, t.get(n)]));
+    expect(sansEtats(apres)).toEqual(sansEtats(avant));
   });
 
   it('garde un seul bloc :root et un seul bloc produit, que partage.ts retrouve par leur texte', async () => {
@@ -48,12 +70,16 @@ describe('tokens.css généré', () => {
 });
 
 describe('tokens.json généré', () => {
-  it('garde la structure et les valeurs d\'avant, plus --figure-numeric qui manquait', async () => {
-    const apres = JSON.parse((await genererTokens()).json);
-    expect(apres.semantiques.chiffres).toEqual({ numeric: 'tabular-nums' });
-    delete apres.semantiques.chiffres;
-    delete apres.meta.genere;
-    expect(apres).toEqual(JSON.parse(lire(DS, 'outils/reference/tokens.json')));
+  it('garde la structure et les valeurs d\'avant', async () => {
+    expect(JSON.parse((await genererTokens()).json)).toMatchObject(JSON.parse(lire(DS, 'outils/reference/tokens.json')));
+  });
+
+  it('contient aussi chaque ajout', async () => {
+    const { semantiques } = JSON.parse((await genererTokens()).json);
+    expect(semantiques.chiffres).toEqual({ numeric: 'tabular-nums' });
+    expect(semantiques.color['color/state/danger/bg']).toEqual({ clair: { ref: 'red/100', hex: '#FBE7E4' }, sombre: { ref: 'red/300', hex: '#FF8A80', alpha: 0.14 } });
+    expect(semantiques.color['color/state/refused/bg']).toEqual(semantiques.color['color/state/danger/bg']);
+    expect(semantiques.tailles.row).toEqual({ header: 40, static: 48, interactive: 56 });
   });
 });
 
@@ -78,6 +104,9 @@ describe('une source fausse arrête la génération', () => {
   });
   it('type inconnu', async () => {
     await expect(genererTokens(sourcesModifiees('themes/seuil/primitives.tokens.json', '"$type": "shadow"', '"$type": "ombre"'))).rejects.toThrow(/--shadow-sm : type ombre/);
+  });
+  it('état de décision vers un état du cœur absent', async () => {
+    await expect(genererTokens(sourcesModifiees('metier/tokens/decision.tokens.json', '{color.state.danger.text}', '{color.state.error.text}'))).rejects.toThrow(/error\.text/);
   });
   it('rôle de couleur absent du thème sombre', async () => {
     await expect(genererTokens(sourcesModifiees('themes/seuil/sombre.tokens.json', '"ring"', '"anneau"'))).rejects.toThrow(/--color-focus-ring/);
