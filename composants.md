@@ -132,13 +132,13 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 ### Message
 - **Variantes.** Confirmation (coche), information, alerte. Non dessiné.
 - **États.** Vide : la zone `role="status"` reste dans la page, sans place. Affiché : `position: sticky` en haut de la fenêtre, bouton « Fermer le message » de 44 px.
-- **Comportement.** Reste visible pendant le défilement, jusqu'à ce qu'on le ferme, qu'un autre le remplace ou qu'on ouvre une autre demande. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
+- **Comportement.** Reste visible pendant le défilement, jusqu'à ce qu'on le ferme, qu'un autre le remplace ou qu'on ouvre une autre demande. Un message venu d'un autre onglet nomme ce qui a changé : le client de la demande décidée, ou la démo réinitialisée. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
 - **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--radius-md`, `--target-min`, `--text-sm-*`.
 - **Sections.** Tous les écrans.
 
 ### Carte de décision
 - **Variantes.** Les règles ont tranché : « Confirmer » et « Envoyer à l'analyste ». Elles n'ont pas tranché : lien « Décider dans la file ».
-- **États.** À décider : dessiné. Décidée (à dériver) : badge et titre disent la décision prise, puis qui, quand et le motif. La recommandation des règles passe en rappel, sous un filet.
+- **États.** À décider : dessiné. Décidée (à dériver) : badge et titre disent la décision prise, puis qui, quand et le motif. Le titre distingue la recommandation (« passe », « ne passe pas ») de la décision (« est acceptée », « est refusée »). La recommandation des règles passe en rappel, sous un filet.
 - **Tokens.** Ceux de Carte de chiffre, Bloc règle et Badge d'état, `--title-sm-*`.
 - **Sections.** Fiche client.
 
@@ -146,14 +146,14 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Variantes.** Client seul, groupe (encours par entité), demande renvoyée depuis la fiche client (résultat des règles et motif du renvoi).
 - **États.** Défaut : dessiné. Saisie du motif : à dériver (voir Saisie de motif). Masqué quand une autre demande est sélectionnée.
 - **Règle d'usage.** Les faits et la règle précèdent les boutons. « Accepter la commande » est en accent seulement si ce choix ne demande pas de motif. En règle 4, les règles n'ont rien recommandé : les deux boutons ont le même poids. Une phrase reliée aux boutons annonce, avant le clic, quand un motif sera demandé.
-- **Comportement.** À la sélection, le focus va sur le titre et une zone `aria-live="polite"` annonce la demande. Après une décision, il va sur la demande suivante, ou sur l'état vide.
+- **Comportement.** À la sélection, le focus va sur le titre et une zone `aria-live="polite"` annonce la demande. Après une décision, il va sur la demande suivante, ou sur l'état vide. Si la recherche ou le filtre ne montre plus rien alors que la file n'est pas vide, ils sont effacés.
 - **Tokens.** Ceux de Carte de chiffre, Bloc règle et Bouton, `--title-md-*`, `--space-250`.
 - **Sections.** File des exceptions.
 
 ### Saisie de motif
 - **Variantes.** Une seule : phrase qui rappelle ce que la règle a établi, champ de 3 lignes, bouton de confirmation et « Annuler ».
 - **États.** Défaut, focus, erreur : ceux du Champ texte. Erreur : « Écrivez un motif d'au moins 10 caractères. », `role="alert"`, focus rendu au champ. Désactivé : sans objet, le bouton reste actif et l'erreur explique.
-- **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règle 4. Échap ou « Annuler » rend le focus au bouton d'origine.
+- **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règle 4. Échap ou « Annuler » rend le focus au bouton d'origine. Une décision ou une réinitialisation faite dans un autre onglet referme la saisie : le focus va au bouton d'origine, ou à ce qui l'a remplacé.
 - **Tokens.** `--color-bg-subtle`, `--color-border-strong`, `--color-text-primary`, `--color-state-danger-text`, `--radius-md`, `--text-sm-*`, `--text-xs-*`, `--space-100`, `--space-150`, `--space-200`.
 - **Sections.** File des exceptions, fiche client.
 

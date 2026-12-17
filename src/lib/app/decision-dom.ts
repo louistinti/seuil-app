@@ -13,7 +13,8 @@ const CONFIRMER: Record<Resultat, string> = {
   "Envoyée à l'analyste": "Confirmer l'envoi à l'analyste",
 };
 
-const DEJA_DECIDEE = "Cette demande vient d'être décidée dans un autre onglet. Votre saisie n'a pas été inscrite.";
+const dejaDecidee = (id: string) =>
+  `La demande de ${demandeParId(id).client.nom} vient d'être décidée dans un autre onglet. Votre saisie n'a pas été inscrite.`;
 
 /** Pourquoi un motif est demandé : la phrase rappelle ce que la règle a établi, ou qu'aucune n'a tranché. */
 function aide(id: string, choix: Resultat): string {
@@ -24,8 +25,11 @@ function aide(id: string, choix: Resultat): string {
   return `Vous contredisez la règle ${d.regle}, qui donne « ${d.resultat} » et non « ${choix} ». ${fin}`;
 }
 
-/** Branche les boutons `data-choix` d'un panneau. `apres` reçoit l'entrée une fois la décision inscrite au journal. */
-export function brancherDecision(panneau: HTMLElement, id: string, apres: (entree: EntreeDecision) => void) {
+/**
+ * Branche les boutons `data-choix` d'un panneau. `apres` reçoit l'entrée une fois la décision inscrite au journal.
+ * `viser` donne le focus à ce qui remplace le panneau, quand une décision prise ailleurs interrompt la saisie.
+ */
+export function brancherDecision(panneau: HTMLElement, id: string, apres: (entree: EntreeDecision) => void, viser: () => void) {
   const zone = panneau.querySelector<HTMLElement>('[data-choix-zone]')!;
   const form = panneau.querySelector<HTMLFormElement>('[data-motif]')!;
   const champ = form.querySelector('textarea')!;
@@ -50,7 +54,7 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
   const decider = (choix: Resultat, motif: string) => {
     if (!peutDecider(id, choix, lireEtat().journal)) {
       fermer();
-      annoncer(DEJA_DECIDEE, 'alerte');
+      annoncer(dejaDecidee(id), 'alerte');
       return;
     }
     const entree = entreeDecision(demandeParId(id), choix, motif, utilisateur.nom, new Date());
@@ -89,12 +93,20 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
   });
 
   // Saisie en cours : elle n'a plus d'objet si la démo est réinitialisée ou si la demande est décidée ailleurs.
+  // La réinitialisation est annoncée par le cadre (App.astro), sur tous les écrans.
   suivre((etat) => {
     if (form.hidden) return;
     const decidee = derniereDecision(etat.journal, id)?.id !== decisionAvant;
     if (!decidee && !estVide(etat)) return;
+    const focusPerdu = form.contains(document.activeElement);
     fermer();
-    if (decidee && !estVide(etat)) annoncer(DEJA_DECIDEE, 'alerte');
+    if (decidee && !estVide(etat)) annoncer(dejaDecidee(id), 'alerte');
+    if (!focusPerdu) return;
+    // Une fois l'écran à jour : le bouton d'origine s'il est encore là, sinon ce qui a pris sa place.
+    queueMicrotask(() => {
+      if (origine?.checkVisibility()) origine.focus();
+      else viser();
+    });
   });
 
   champ.addEventListener('input', () => {

@@ -1,5 +1,10 @@
 /* Styles partagés des écrans du produit, en thème sombre. Toutes les valeurs viennent de tokens.css. */
 
+/* Ce que le navigateur dessine lui-même (listes ouvertes, barres de défilement) suit le thème sombre. */
+html {
+  color-scheme: dark;
+}
+
 .app [hidden] {
   display: none !important;
 }

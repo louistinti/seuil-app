@@ -79,12 +79,20 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
 
     <script>
       import { annoncer, effacerMessage } from '../lib/app/dom';
-      import { reinitialiser } from '../lib/app/stockage';
+      import { estVide, lireEtat, reinitialiser, suivre } from '../lib/app/stockage';
 
       document.querySelector('[data-reinitialiser]')?.addEventListener('click', () => {
         reinitialiser();
         annoncer('Démo réinitialisée : décisions, journal et brouillon de règle sont effacés de ce navigateur.');
         window.scrollTo({ top: 0 });
+      });
+
+      // Réinitialisation venue d'un autre onglet : l'écran change seul, il faut le dire. Faite ici, le message ci-dessus remplace celui-ci.
+      let vide = estVide(lireEtat());
+      suivre((etat) => {
+        const videAvant = vide;
+        vide = estVide(etat);
+        if (vide && !videAvant) annoncer('Démo réinitialisée dans un autre onglet : décisions, journal, brouillon de règle et saisie en cours sont effacés.', 'alerte');
       });
 
       // Le bouton disparaît avec le message : le focus va au contenu, sans faire défiler la page.
@@ -198,6 +206,11 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
 
     main {
       gap: var(--space-200);
+    }
+
+    /* Les actions de l'écran prennent toute la largeur : le bouton principal aussi. */
+    .entete-app > .si-pret {
+      flex: 1 1 100%;
     }
 
     h1 {

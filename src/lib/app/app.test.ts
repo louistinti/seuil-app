@@ -52,6 +52,20 @@ describe('données de app.json', () => {
     expect(f.retards_par_mois).toHaveLength(c.limite === null ? 0 : 12);
     expect(Math.max(0, ...f.retards_par_mois.map((m) => m.jours))).toBe(c.pire_retard_12_mois_jours);
   });
+
+  // Valdorre est laissé de côté : ses données sont aussi celles du site, qui ne change pas depuis ce repo.
+  it.each(clients.filter((c) => c.id !== 'valdorre' && fiches[c.id].conditions_paiement).map((c) => [c.nom, fiches[c.id]] as const))(
+    'fiche %s : les échéances sont possibles avec ses conditions de paiement',
+    (_, f) => {
+      const echeances = f.factures_ouvertes.map((x) => x.echeance_jours).sort((a, b) => a - b);
+      const [delai] = f.conditions_paiement!.match(/^\d+/)!;
+      if (f.conditions_paiement!.endsWith('fin de mois')) {
+        // Une échéance par mois : deux factures tombent le même jour, ou à 28 jours d'écart au moins.
+        const ecarts = echeances.slice(1).map((e, i) => e - echeances[i]);
+        expect(ecarts.filter((n) => n !== 0 && n < 28)).toEqual([]);
+      } else expect(echeances.at(-1)).toBeLessThanOrEqual(Number(delai));
+    },
+  );
 });
 
 describe('décision de chaque demande', () => {
@@ -259,6 +273,11 @@ describe('fiche client', () => {
     ]);
     const v = verdict(decision);
     expect(plat(v.avant + v.montant + v.apres)).toBe('La commande de 38 000 € passe.');
+  });
+
+  it('un refus recommandé ne s’annonce pas comme une décision prise', () => {
+    const v = verdict(demandeParId('D-1037').decision);
+    expect(plat(v.avant + v.montant + v.apres)).toBe('La commande de 12 500 € ne passe pas.');
   });
 
   it('une fois la décision prise, le verdict dit la décision, pas la recommandation', () => {

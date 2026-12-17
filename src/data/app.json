@@ -101,7 +101,7 @@
     "brevanne": {
       "demande": "D-1039",
       "client_depuis": 2020,
-      "conditions_paiement": "30 jours fin de mois",
+      "conditions_paiement": "30 jours date de facture",
       "retards_par_mois": [
         { "mois": "Décembre", "jours": 5 },
         { "mois": "Janvier", "jours": 0 },
@@ -136,7 +136,7 @@
     "trehault": {
       "demande": "D-1037",
       "client_depuis": 2021,
-      "conditions_paiement": "30 jours fin de mois",
+      "conditions_paiement": "30 jours date de facture",
       "retards_par_mois": [
         { "mois": "Décembre", "jours": 12 },
         { "mois": "Janvier", "jours": 0 },
