@@ -1,5 +1,7 @@
 # Seuil, outil de décision de crédit
 
+**Démo en ligne : [app-seuil.louistdesign.me](https://app-seuil.louistdesign.me)**
+
 Outil de démonstration pour décider d'une commande en fonction du risque client : file des exceptions, fiche client, éditeur de règles et journal d'audit. Seuil est une entreprise fictive, conçue comme démonstration. Toutes les données sont fictives.
 
 Le site qui présente le produit est un projet à part : [seuil.louistdesign.me](https://seuil.louistdesign.me).
