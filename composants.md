@@ -115,6 +115,14 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Règle d'usage.** Seuls les écrans qui existent y figurent : pas d'Accueil ni d'Alertes, visibles sur les maquettes.
 - **Sections.** Tous les écrans.
 
+### Recherche de client
+- **Variantes.** « Rechercher dans la file » et « Rechercher un client ». Dans la barre du haut, sous le logo en dessous de 1024 px.
+- **États.** Défaut. Survol : bordure `--color-text-primary`. Focus : règle commune. Désactivé, erreur : sans objet. Liste ouverte (non dessinée) : 5 lignes et demie au plus, puis défilement. Option survolée : `--color-bg-subtle`. Option visée au clavier : même fond et contour de focus. Aucun résultat : pas de liste, l'état vide de l'écran le dit.
+- **Comportement.** Filtre la liste à la frappe, dès qu'un mot du nom commence par la saisie, sans tenir compte de la casse ni des accents. Une liste de suggestions s'ouvre sous le champ : les mêmes clients que la liste filtrée, par ordre alphabétique. Choisir un client ouvre sa fiche ou, dans la file, sa demande. Flèches pour la parcourir, Entrée pour choisir, Échap pour la fermer sans effacer la saisie. Sans choix, Entrée mène au premier client de la liste ou, dans la file, au titre de la demande ouverte.
+- **Règle d'usage.** Présente seulement si l'écran a une liste à filtrer : jamais sur une fiche client, les règles, le journal ou la page 404.
+- **Tokens.** `--color-bg-glass`, `--color-border-strong`, `--color-text-primary`, `--color-text-secondary`, `--radius-full`, `--space-200`, `--space-600`, `--text-md-*` (mobile), `--text-sm-*`. Suggestions : `--color-bg-surface`, `--color-bg-subtle`, `--color-focus-ring`, `--radius-md`, `--radius-sm`, `--shadow-lg`, `--size-row-static`, `--space-050`, `--space-100`, `--space-150`.
+- **Sections.** File des exceptions, liste des clients.
+
 ### Ligne de file
 - **Variantes.** Desktop : ligne de tableau sur 4 colonnes. Mobile : carte empilée, chaque valeur avec son libellé.
 - **États.** Défaut et sélectionnée (contour `--color-accent-default`, `aria-current="true"` sur le bouton) : dessinés. Survol : `--color-bg-subtle`. Focus : règle commune, autour de toute la ligne. Désactivé, erreur : sans objet.

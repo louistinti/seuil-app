@@ -11,7 +11,7 @@ const lignes = clients
 const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`);
 ---
 
-<App titre="Clients" description="Les clients, leur encours, leur limite et l'état de leur demande. Données fictives." ecran="clients">
+<App titre="Clients" description="Les clients, leur encours, leur limite et l'état de leur demande. Données fictives." ecran="clients" recherche="clients">
   <p slot="sous-titre" class="texte-secondaire">{lignes.length} clients, avec leur encours et l'état de leur demande.</p>
 
   <p class="sr-only" aria-live="polite" data-annonce></p>
@@ -73,9 +73,10 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
 
 <script>
   import { badge } from '../../lib/app/dom';
-  import { trouve } from '../../lib/app/file';
+  import { suggestions, trouve } from '../../lib/app/file';
   import { derniereDecision } from '../../lib/app/journal';
   import { suivre } from '../../lib/app/stockage';
+  import { brancherSuggestions } from '../../lib/app/suggestions';
 
   const $ = <T extends HTMLElement = HTMLElement>(s: string, dans: ParentNode = document) => dans.querySelector<T>(s)!;
   const lignes = [...document.querySelectorAll<HTMLElement>('[data-client]')];
@@ -96,6 +97,12 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
   };
 
   recherche.addEventListener('input', () => annoncerNombre(filtrer()));
+  brancherSuggestions(recherche, () =>
+    suggestions(
+      lignes.map((l) => ({ nom: l.dataset.client!, choisir: () => location.assign($<HTMLAnchorElement>('a', l).href) })),
+      recherche.value,
+    ),
+  );
   recherche.form!.addEventListener('submit', (e) => {
     e.preventDefault();
     const premier = lignes.find((l) => !l.hidden);

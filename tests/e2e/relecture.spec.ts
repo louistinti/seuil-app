@@ -165,7 +165,7 @@ test.describe('une demande, une décision', () => {
 
     await expect(message(page, 'Commande de Fonderie Brévanne refusée')).toBeVisible();
     await expect(panneau(page).getByRole('heading', { name: 'Scierie du Haut-Lauzet' })).toBeFocused();
-    await expect(page.getByRole('searchbox')).toHaveValue('');
+    await expect(page.getByRole('combobox')).toHaveValue('');
     await page.reload();
     await expect(page.locator('table').getByRole('button')).toHaveCount(2);
   });
@@ -335,13 +335,11 @@ test.describe('clients', () => {
     }
   });
 
-  test('la recherche trouve un client depuis tout écran, sans tenir compte des accents', async ({ page }) => {
-    await page.goto('/journal');
-    await page.getByRole('searchbox', { name: 'Rechercher un client' }).fill('trehault');
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/clients\?client=trehault$/);
+  test('la recherche trouve un client, sans tenir compte des accents', async ({ page }) => {
+    await page.goto('/clients');
+    await page.getByRole('combobox', { name: 'Rechercher un client' }).fill('trehault');
     await expect(page.locator('tbody').getByRole('link')).toHaveText(['Négoce Tréhault']);
-    await page.getByRole('searchbox').fill('inconnu');
+    await page.getByRole('combobox').fill('inconnu');
     await expect(page.getByRole('heading', { name: 'Aucun client ne correspond à « inconnu ».' })).toBeVisible();
     await page.getByRole('button', { name: 'Voir tous les clients' }).click();
     await expect(page.locator('tbody').getByRole('link')).toHaveCount(5);
@@ -349,7 +347,7 @@ test.describe('clients', () => {
 
   test('dans la file, un client sans demande en attente mène à sa fiche', async ({ page }) => {
     await page.goto('/exceptions');
-    await page.getByRole('searchbox').fill('Tréhault');
+    await page.getByRole('combobox').fill('Tréhault');
     await expect(page.getByText('Aucune demande en attente pour « Tréhault ».')).toBeVisible();
     await page.getByRole('link', { name: 'Voir la fiche de Négoce Tréhault' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Négoce Tréhault' })).toBeVisible();

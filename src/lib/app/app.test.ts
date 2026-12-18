@@ -6,7 +6,7 @@ import panneaux from '../../data/donnees-produit.json';
 import { affichageUsage, clients as clientsSimulateur, decider, type Client } from '../simulateur';
 import { clients, demandeParId, demandes, fiches } from './donnees';
 import { chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
-import { apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, tauxBoutEnBout, trouve } from './file';
+import { apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, suggestions, tauxBoutEnBout, trouve } from './file';
 import { annonceMotif, entreeDecision, entreeRegle, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
 import { ajouterCondition, blocsLecture, blocsRegle, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
 import { relire } from './stockage';
@@ -133,6 +133,22 @@ describe('file des exceptions', () => {
     expect(ids(file([]).filter((d) => correspond(d, 'groupes')))).toEqual(['orvelle']);
     expect(trouve('Fonderie Brévanne', ' brevanne')).toBe(true);
     expect(trouve('Fonderie Brévanne', 'orvelle')).toBe(false);
+  });
+
+  it('la recherche porte sur le début des mots, pas sur le milieu', () => {
+    expect(trouve('Groupe Orvelle', 'GR')).toBe(true);
+    expect(trouve('Négoce Tréhault', 'tre')).toBe(true);
+    expect(trouve('Scierie du Haut-Lauzet', 'lauzet')).toBe(true);
+    expect(trouve('Scierie du Haut-Lauzet', 'haut lau')).toBe(true);
+    expect(trouve("Ateliers d'Ambrève", 'ambr')).toBe(true);
+    expect(trouve('Menuiseries Valdorre', 'or')).toBe(false);
+    expect(trouve('Menuiseries Valdorre', '  ')).toBe(true);
+  });
+
+  it('suggestions : clients trouvés par ordre alphabétique, aucune sans saisie', () => {
+    const liste = ['Négoce Grandval', 'Groupe Naudel', 'Vigreux Métaux', 'Grémont Bois', 'Gralin', 'Grellic'].map((nom) => ({ nom }));
+    expect(suggestions(liste, 'gr').map((s) => s.nom)).toEqual(['Gralin', 'Grellic', 'Grémont Bois', 'Groupe Naudel', 'Négoce Grandval']);
+    expect(suggestions(liste, ' ')).toEqual([]);
   });
 
   it('taux de traitement de bout en bout : 2 demandes sur 5, puis 1 sur 5 après un renvoi à l’analyste', () => {

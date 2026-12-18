@@ -194,7 +194,7 @@ test.describe('file des exceptions', () => {
     await expect(page.getByRole('heading', { name: 'Groupe Orvelle' })).toBeVisible();
     await page.getByRole('button', { name: /^Toutes/ }).click();
 
-    const recherche = page.getByRole('searchbox', { name: 'Rechercher un client dans la file' });
+    const recherche = page.getByRole('combobox', { name: 'Rechercher un client dans la file' });
     await recherche.fill('brevanne');
     await expect(page.locator('[data-ligne]:visible')).toHaveCount(1);
     await recherche.fill('valdorre');

@@ -23,8 +23,10 @@ interface Props {
   /** Absent sur la page 404. */
   ecran?: EcranApp;
   chemin?: string;
+  /** La liste que la recherche du haut filtre, si l'écran en a une. */
+  recherche?: 'file' | 'clients';
 }
-const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)?.href } = Astro.props;
+const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle === ecran)?.href } = Astro.props;
 ---
 
 <!doctype html>
@@ -50,7 +52,7 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
   <body class="app" data-theme="produit">
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
     <div class="cadre">
-      <BarreApp file={ecran === 'exceptions'} />
+      <BarreApp recherche={recherche} />
       <div class="zone-nav"><NavigationApp courant={ecran} chemin={chemin} /></div>
       <main id="contenu" tabindex="-1">
         <div class="entete-app">

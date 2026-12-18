@@ -37,8 +37,15 @@ export function compteurs(enFile: Demande[]): Record<Filtre, number> {
 
 const sansAccent = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
-/** Recherche par nom de client, sans tenir compte de la casse ni des accents. */
-export const trouve = (nom: string, recherche: string) => sansAccent(nom).includes(sansAccent(recherche));
+/** Mots séparés par une espace, chacun précédé d'une espace : « Haut-Lauzet » compte deux mots. */
+const mots = (s: string) => ` ${sansAccent(s).replace(/[\s'’-]+/g, ' ')}`;
+
+/** Recherche par nom de client : un mot du nom commence par la saisie, sans tenir compte de la casse ni des accents. */
+export const trouve = (nom: string, recherche: string) => mots(nom).includes(mots(recherche));
+
+/** Clients à proposer sous la recherche, par ordre alphabétique. Aucun tant que rien n'est saisi. */
+export const suggestions = <T extends { nom: string }>(liste: T[], recherche: string): T[] =>
+  recherche.trim() ? liste.filter((c) => trouve(c.nom, recherche)).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')) : [];
 
 /** « 3 demandes que les règles n'ont pas tranchées », et celles renvoyées depuis une fiche client. */
 export function resumeFile(enFile: Demande[], journal: Entree[]): string {
