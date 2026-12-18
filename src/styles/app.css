@@ -146,14 +146,14 @@ html {
   color: var(--color-bg-page);
 }
 
-/* Message après une action : icône et texte, jamais la couleur seule. La zone role="status" existe toujours, pour être
+/* Message après une action : icône, titre et couleur du ton, jamais la couleur seule. La zone role="status" existe toujours, pour être
    annoncée. Il suit le défilement : la confirmation reste à l'écran quand le focus descend dans la page. */
 .message-app:has([data-message]:not(:empty)) {
   position: sticky;
   top: var(--space-200);
   z-index: 3;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-100);
   padding: 0 var(--space-050) 0 var(--space-200);
@@ -166,14 +166,78 @@ html {
 
 .message-app [data-message]:not(:empty) {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-100);
+  align-items: center;
+  gap: var(--space-150);
   padding: var(--space-150) 0;
 }
 
-.message-app svg {
+.message-app [data-message-icone] {
   flex: none;
-  margin-top: calc(var(--space-050) / 2);
+  display: inline-flex;
+}
+
+.message-app [data-message-titre],
+.message-app [data-message-detail] {
+  display: block;
+}
+
+.message-app [data-message-titre] {
+  font-size: var(--text-md-size);
+  line-height: var(--text-md-line);
+  font-weight: var(--title-sm-weight);
+}
+
+/* Réussite, échec, attention : bordure épaisse, fond teinté opaque (le message passe au-dessus des cartes), pastille pleine. */
+.message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']):has([data-message]:not(:empty)) {
+  border-width: calc(var(--space-050) / 2);
+}
+
+.message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']) [data-message-icone] {
+  align-items: center;
+  justify-content: center;
+  width: var(--space-500);
+  height: var(--space-500);
+  border-radius: var(--radius-full);
+  color: var(--color-bg-page);
+}
+
+.message-app[data-ton='reussite']:has([data-message]:not(:empty)) {
+  border-color: var(--color-state-success-text);
+  background: linear-gradient(var(--color-state-success-bg), var(--color-state-success-bg)), var(--color-bg-surface);
+}
+
+.message-app[data-ton='reussite'] [data-message-titre] {
+  color: var(--color-state-success-text);
+}
+
+.message-app[data-ton='reussite'] [data-message-icone] {
+  background: var(--color-state-success-text);
+}
+
+.message-app[data-ton='echec']:has([data-message]:not(:empty)) {
+  border-color: var(--color-state-danger-text);
+  background: linear-gradient(var(--color-state-danger-bg), var(--color-state-danger-bg)), var(--color-bg-surface);
+}
+
+.message-app[data-ton='echec'] [data-message-titre] {
+  color: var(--color-state-danger-text);
+}
+
+.message-app[data-ton='echec'] [data-message-icone] {
+  background: var(--color-state-danger-text);
+}
+
+.message-app[data-ton='attention']:has([data-message]:not(:empty)) {
+  border-color: var(--color-state-warning-text);
+  background: linear-gradient(var(--color-state-warning-bg), var(--color-state-warning-bg)), var(--color-bg-surface);
+}
+
+.message-app[data-ton='attention'] [data-message-titre] {
+  color: var(--color-state-warning-text);
+}
+
+.message-app[data-ton='attention'] [data-message-icone] {
+  background: var(--color-state-warning-text);
 }
 
 .message-app button {
@@ -190,17 +254,13 @@ html {
   cursor: pointer;
 }
 
-.message-app button svg {
-  margin: 0;
-}
-
 .message-app button:hover {
   background: var(--color-bg-subtle);
 }
 
 /* Ce qui prend le focus ne passe pas sous le message. */
 html:has([data-message]:not(:empty)) {
-  scroll-padding-top: var(--space-1600);
+  scroll-padding-top: calc(var(--space-1600) + var(--space-400));
 }
 
 /* État vide : phrase, précision et suite possible. */

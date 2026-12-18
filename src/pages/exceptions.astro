@@ -202,8 +202,9 @@ const filtres = [
   const apres = (entree: EntreeDecision) => {
     enchainer();
     annoncer(
-      `Commande de ${entree.client} ${entree.decision === 'Acceptée' ? 'acceptée' : 'refusée'}, décision inscrite au journal. Démonstration : rien n'est envoyé.`,
-      'coche',
+      'reussite',
+      `Commande de ${entree.client} ${entree.decision === 'Acceptée' ? 'acceptée' : 'refusée'}`,
+      "Décision inscrite au journal. Démonstration : rien n'est envoyé.",
     );
     viserTitre();
   };

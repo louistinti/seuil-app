@@ -130,10 +130,10 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** Liste des clients.
 
 ### Message
-- **Variantes.** Confirmation (coche), information, alerte. Non dessiné.
+- **Variantes.** Réussite (vert, coche) : l'action est faite, même si la décision est un refus. Échec (rouge, alerte) : l'action n'a pas abouti. Attention (orange, alerte) : quelque chose a changé dans un autre onglet. Information (neutre) : il n'y avait rien à faire. Titre en gras qui dit l'issue à lui seul, précision en dessous. Bordure de 2 px et icône sur une pastille de 40 px, sauf pour l'information.
 - **États.** Vide : la zone `role="status"` reste dans la page, sans place. Affiché : `position: sticky` en haut de la fenêtre, bouton « Fermer le message » de 44 px.
 - **Comportement.** Reste visible pendant le défilement, jusqu'à ce qu'on le ferme, qu'un autre le remplace ou qu'on ouvre une autre demande. Un message venu d'un autre onglet nomme ce qui a changé : le client de la demande décidée, ou la démo réinitialisée. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
-- **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--radius-md`, `--target-min`, `--text-sm-*`.
+- **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--color-state-success-*`, `--color-state-danger-*`, `--color-state-warning-*`, `--color-bg-page` (icône sur la pastille), `--radius-md`, `--radius-full`, `--space-500`, `--target-min`, `--text-md-*`, `--text-sm-*`.
 - **Sections.** Tous les écrans.
 
 ### Carte de décision
