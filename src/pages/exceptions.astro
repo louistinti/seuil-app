@@ -90,9 +90,10 @@ const filtres = [
   import { brancherDecision } from '../lib/app/decision-dom';
   import { demandeParId } from '../lib/app/donnees';
   import { annoncer, effacerMessage } from '../lib/app/dom';
-  import { compteurs, correspond, file, resumeFile, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
+  import { compteurs, correspond, file, resumeFile, suggestions, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
   import { derniereDecision, type EntreeDecision } from '../lib/app/journal';
   import { lireEtat, suivre } from '../lib/app/stockage';
+  import { brancherSuggestions } from '../lib/app/suggestions';
   import { euros } from '../lib/simulateur';
   import { nomRegle } from '../lib/simulateur-affichage';
 
@@ -182,6 +183,20 @@ const filtres = [
     const n = visibles().length;
     $('[data-annonce]').textContent = `${n} demande${n > 1 ? 's' : ''} affichée${n > 1 ? 's' : ''}.`;
   });
+  // Les mêmes demandes que la file affichée, par ordre alphabétique plutôt que par priorité.
+  brancherSuggestions(recherche, () =>
+    suggestions(
+      visibles().map((d) => ({
+        nom: d.client.nom,
+        detail: euros(d.montant),
+        choisir: () => {
+          recherche.value = d.client.nom;
+          ouvrir(d.id);
+        },
+      })),
+      recherche.value,
+    ),
+  );
   recherche.form!.addEventListener('submit', (e) => {
     e.preventDefault();
     viserTitre();

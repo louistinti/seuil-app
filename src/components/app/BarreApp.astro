@@ -20,7 +20,18 @@ const file = recherche === 'file';
       <form class="recherche" role="search" action={file ? '/exceptions' : '/clients'} method="get">
         <label class="sr-only" for="recherche-client">{file ? 'Rechercher un client dans la file' : 'Rechercher un client'}</label>
         <Icone nom="recherche" />
-        <input id="recherche-client" type="search" name="client" placeholder={file ? 'Rechercher dans la file' : 'Rechercher un client'} autocomplete="off" />
+        <input
+          id="recherche-client"
+          type="search"
+          name="client"
+          placeholder={file ? 'Rechercher dans la file' : 'Rechercher un client'}
+          autocomplete="off"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-controls="suggestions-client"
+        />
+        <ul id="suggestions-client" class="suggestions" role="listbox" aria-label="Clients trouvés" hidden />
       </form>
     )
   }
@@ -72,12 +83,16 @@ const file = recherche === 'file';
     pointer-events: none;
   }
 
+  .recherche input,
+  .suggestions {
+    border: 1px solid var(--color-border-strong);
+  }
+
   .recherche input {
     width: 100%;
     height: var(--space-600);
     padding: 0 var(--space-200) 0 var(--space-600);
     border-radius: var(--radius-full);
-    border: 1px solid var(--color-border-strong);
     background: var(--color-bg-glass);
     font-size: var(--text-sm-size);
     line-height: var(--text-sm-line);
@@ -90,6 +105,56 @@ const file = recherche === 'file';
 
   .recherche input:hover {
     border-color: var(--color-text-primary);
+  }
+
+  /* Par-dessus la page et le message, sous la navigation mobile. Cinq lignes et demie : la coupe montre que la liste défile. */
+  .suggestions {
+    position: absolute;
+    top: calc(100% + var(--space-100));
+    left: 0;
+    right: 0;
+    z-index: 4;
+    max-height: calc(var(--size-row-static) * 5.5);
+    margin: 0;
+    padding: var(--space-050);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-surface);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Les options sont créées par src/lib/app/suggestions.ts. */
+  .suggestions :global([role='option']) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-200);
+    min-height: var(--size-row-static);
+    padding: var(--space-100) var(--space-150);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-md-size);
+    line-height: var(--text-md-line);
+    cursor: pointer;
+  }
+
+  .suggestions :global([role='option']:hover) {
+    background: var(--color-bg-subtle);
+  }
+
+  /* Le focus reste dans le champ : l'option visée au clavier porte le même contour que lui. */
+  .suggestions :global([aria-selected='true']) {
+    background: var(--color-bg-subtle);
+    outline: calc(var(--space-050) / 2) solid var(--color-focus-ring);
+    outline-offset: calc(var(--space-050) / -2);
+  }
+
+  .suggestions :global(.detail) {
+    flex: none;
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm-size);
+    line-height: var(--text-sm-line);
   }
 
   .compte {

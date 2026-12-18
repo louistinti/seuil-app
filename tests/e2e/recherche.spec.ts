@@ -6,7 +6,7 @@ for (const [chemin, nom] of [['/exceptions', 'Rechercher un client dans la file'
     await page.goto(chemin);
     const noms = page.locator('main').getByText('Fonderie Brévanne').filter({ visible: true });
     await expect(noms.first()).toBeVisible();
-    await page.getByRole('searchbox', { name: nom, exact: true }).fill('inconnu');
+    await page.getByRole('combobox', { name: nom, exact: true }).fill('inconnu');
     await expect(noms).toHaveCount(0);
   });
 }
@@ -16,6 +16,6 @@ for (const chemin of ['/clients/trehault', '/regles', '/journal', '/page-absente
     await page.goto(chemin);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByRole('banner').getByText('Données fictives')).toBeVisible();
-    await expect(page.getByRole('searchbox')).toHaveCount(0);
+    await expect(page.getByRole('combobox')).toHaveCount(0);
   });
 }

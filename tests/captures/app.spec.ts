@@ -1,6 +1,7 @@
 // Références du produit : les écrans et les états qu'ils ne montrent pas au repos.
 // L'horloge est figée : une décision inscrit la date et l'heure au journal et sur la fiche client.
 import { expect, test, type Page } from '@playwright/test';
+import { clientsNombreux } from '../clients-nombreux';
 import { animationsFinies, ouvrir } from './outils';
 
 const MOTIF = 'Virement reçu ce matin, retard soldé.';
@@ -66,7 +67,7 @@ test.describe('file des exceptions', () => {
   });
 
   test('recherche sans résultat', async ({ page }) => {
-    await page.getByRole('searchbox', { name: 'Rechercher un client dans la file' }).fill('valdorre');
+    await page.getByRole('combobox', { name: 'Rechercher un client dans la file' }).fill('valdorre');
     await expect(page.getByText('Aucune demande en attente pour « valdorre ».')).toBeVisible();
     await capturer(page, 'exceptions-sans-resultat');
   });
@@ -150,3 +151,11 @@ for (const etat of ['chargement', 'erreur']) {
     await expect(page).toHaveScreenshot(`app-etat-${etat}.png`, { fullPage: true });
   });
 }
+
+test('suggestions de recherche : plusieurs clients, une option visée au clavier', async ({ page }) => {
+  await clientsNombreux(page);
+  await ouvrir(page, '/clients');
+  await page.getByRole('combobox', { name: 'Rechercher un client' }).fill('gr');
+  await page.keyboard.press('ArrowDown');
+  await capturer(page, 'clients-suggestions');
+});
