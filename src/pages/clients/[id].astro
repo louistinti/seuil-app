@@ -214,12 +214,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   if (carte.querySelector('[data-motif]')) {
     const viserDecision = () => $('[data-suite-texte]').focus();
     const apres = (entree: EntreeDecision) => {
-      annoncer(
-        entree.decision === "Envoyée à l'analyste"
-          ? "Demande ajoutée à la file des exceptions, motif inscrit au journal. Démonstration : rien n'est envoyé."
-          : "Décision inscrite au journal. Démonstration : rien n'est envoyé.",
-        'coche',
-      );
+      if (entree.decision === "Envoyée à l'analyste") annoncer('reussite', 'Demande ajoutée à la file des exceptions', "Motif inscrit au journal. Démonstration : rien n'est envoyé.");
+      else annoncer('reussite', 'Décision inscrite au journal', "Démonstration : rien n'est envoyé.");
       viserDecision();
     };
     brancherDecision(carte, id, apres, viserDecision);

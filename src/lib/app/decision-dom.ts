@@ -13,8 +13,7 @@ const CONFIRMER: Record<Resultat, string> = {
   "Envoyée à l'analyste": "Confirmer l'envoi à l'analyste",
 };
 
-const dejaDecidee = (id: string) =>
-  `La demande de ${demandeParId(id).client.nom} vient d'être décidée dans un autre onglet. Votre saisie n'a pas été inscrite.`;
+const dejaDecidee = (id: string) => `La demande de ${demandeParId(id).client.nom} vient d'être décidée dans un autre onglet.`;
 
 /** Pourquoi un motif est demandé : la phrase rappelle ce que la règle a établi, ou qu'aucune n'a tranché. */
 function aide(id: string, choix: Resultat): string {
@@ -54,7 +53,7 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
   const decider = (choix: Resultat, motif: string) => {
     if (!peutDecider(id, choix, lireEtat().journal)) {
       fermer();
-      annoncer(dejaDecidee(id), 'alerte');
+      annoncer('echec', 'Décision non inscrite', dejaDecidee(id));
       return;
     }
     const entree = entreeDecision(demandeParId(id), choix, motif, utilisateur.nom, new Date());
@@ -100,7 +99,7 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
     if (!decidee && !estVide(etat)) return;
     const focusPerdu = form.contains(document.activeElement);
     fermer();
-    if (decidee && !estVide(etat)) annoncer(dejaDecidee(id), 'alerte');
+    if (decidee && !estVide(etat)) annoncer('attention', 'Saisie interrompue', `${dejaDecidee(id)} Votre saisie n'a pas été inscrite.`);
     if (!focusPerdu) return;
     // Une fois l'écran à jour : le bouton d'origine s'il est encore là, sinon ce qui a pris sa place.
     queueMicrotask(() => {

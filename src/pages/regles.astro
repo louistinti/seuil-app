@@ -236,28 +236,24 @@ const definitions = textes.choix;
   });
   $('[data-enregistrer]').addEventListener('click', () => {
     edition = false;
-    if (identiques(regle, enregistree())) annoncer('Aucune modification à enregistrer.');
+    if (identiques(regle, enregistree())) annoncer('info', 'Aucune modification à enregistrer');
     else {
       const retour = identiques(regle, reglePubliee);
       garderBrouillon(retour ? null : regle);
       journaliser(retour ? 'Brouillon supprimé' : 'Brouillon enregistré');
-      annoncer(
-        retour
-          ? 'Brouillon supprimé : la règle 2 est de nouveau la règle publiée.'
-          : 'Brouillon enregistré dans ce navigateur. Les règles publiées continuent de décider.',
-        'coche',
-      );
+      if (retour) annoncer('reussite', 'Brouillon supprimé', 'La règle 2 est de nouveau la règle publiée.');
+      else annoncer('reussite', 'Brouillon enregistré dans ce navigateur', 'Les règles publiées continuent de décider.');
     }
     afficher();
     $('[data-modifier]').focus();
   });
   $('[data-publier]').addEventListener('click', () => {
-    if (edition && !identiques(regle, enregistree())) annoncer('Enregistrez ou annulez la modification avant de publier.', 'alerte');
-    else if (identiques(enregistree(), reglePubliee)) annoncer('Aucun brouillon à publier : modifiez la règle 2, puis enregistrez.');
-    else if (etatBrouillon(lireEtat().brouillon, lireEtat().journal) === 'validation_demandee') annoncer('La validation de ce brouillon est déjà demandée à la direction financière.');
+    if (edition && !identiques(regle, enregistree())) annoncer('echec', 'Publication impossible', 'Enregistrez ou annulez la modification avant de publier.');
+    else if (identiques(enregistree(), reglePubliee)) annoncer('info', 'Aucun brouillon à publier', 'Modifiez la règle 2, puis enregistrez.');
+    else if (etatBrouillon(lireEtat().brouillon, lireEtat().journal) === 'validation_demandee') annoncer('info', 'Validation déjà demandée', 'Ce brouillon attend la direction financière.');
     else {
       journaliser('Validation demandée');
-      annoncer("Validation demandée à la direction financière. Démonstration : rien n'est envoyé, la règle n'est pas publiée.", 'coche');
+      annoncer('reussite', 'Validation demandée à la direction financière', "Démonstration : rien n'est envoyé, la règle n'est pas publiée.");
     }
   });
 
@@ -271,7 +267,7 @@ const definitions = textes.choix;
     if (estVide(etat)) edition = false;
     else if (enCours) {
       afficherEtat();
-      if (change) annoncer('Le brouillon a changé dans un autre onglet. Enregistrer remplacera ce brouillon, Annuler le reprendra.', 'alerte');
+      if (change) annoncer('attention', 'Le brouillon a changé dans un autre onglet', 'Enregistrer remplacera ce brouillon, Annuler le reprendra.');
       return;
     }
     regle = nouvelle;

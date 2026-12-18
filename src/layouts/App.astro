@@ -83,7 +83,7 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
 
       document.querySelector('[data-reinitialiser]')?.addEventListener('click', () => {
         reinitialiser();
-        annoncer('Démo réinitialisée : décisions, journal et brouillon de règle sont effacés de ce navigateur.');
+        annoncer('reussite', 'Démo réinitialisée', 'Décisions, journal et brouillon de règle sont effacés de ce navigateur.');
         window.scrollTo({ top: 0 });
       });
 
@@ -92,7 +92,7 @@ const { titre, description, ecran, chemin = ENTREES.find((e) => e.cle === ecran)
       suivre((etat) => {
         const videAvant = vide;
         vide = estVide(etat);
-        if (vide && !videAvant) annoncer('Démo réinitialisée dans un autre onglet : décisions, journal, brouillon de règle et saisie en cours sont effacés.', 'alerte');
+        if (vide && !videAvant) annoncer('attention', 'Démo réinitialisée dans un autre onglet', 'Décisions, journal, brouillon de règle et saisie en cours sont effacés.');
       });
 
       // Le bouton disparaît avec le message : le focus va au contenu, sans faire défiler la page.
