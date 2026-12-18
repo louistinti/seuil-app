@@ -335,11 +335,9 @@ test.describe('clients', () => {
     }
   });
 
-  test('la recherche trouve un client depuis tout écran, sans tenir compte des accents', async ({ page }) => {
-    await page.goto('/journal');
+  test('la recherche trouve un client, sans tenir compte des accents', async ({ page }) => {
+    await page.goto('/clients');
     await page.getByRole('searchbox', { name: 'Rechercher un client' }).fill('trehault');
-    await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/clients\?client=trehault$/);
     await expect(page.locator('tbody').getByRole('link')).toHaveText(['Négoce Tréhault']);
     await page.getByRole('searchbox').fill('inconnu');
     await expect(page.getByRole('heading', { name: 'Aucun client ne correspond à « inconnu ».' })).toBeVisible();

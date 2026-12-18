@@ -1,25 +1,29 @@
 ---
-// Barre du haut : logo, recherche, « Données fictives » (toujours visible), personne connectée.
+// Barre du haut : logo, recherche sur les écrans qui ont une liste à filtrer, « Données fictives » (toujours visible), personne connectée.
 import Etiquette from '../Etiquette.astro';
 import Icone from '../Icone.astro';
 import { utilisateur } from '../../lib/app/donnees';
 
 interface Props {
-  /** Dans la file, la recherche filtre les demandes. Partout ailleurs, elle cherche dans la liste des clients. */
-  file?: boolean;
+  /** La liste que la recherche filtre. Absent : l'écran n'a rien à filtrer, pas de recherche. */
+  recherche?: 'file' | 'clients';
 }
-const { file = false } = Astro.props;
+const { recherche } = Astro.props;
+const file = recherche === 'file';
 ---
 
 <header class="barre">
   <a class="logo-app" href="/exceptions" aria-label="Seuil, file des exceptions"><span aria-hidden="true">S</span></a>
 
-  <!-- Dans la file et dans la liste des clients, la recherche filtre à la frappe. -->
-  <form class="recherche" role="search" action={file ? '/exceptions' : '/clients'} method="get">
-    <label class="sr-only" for="recherche-client">{file ? 'Rechercher un client dans la file' : 'Rechercher un client'}</label>
-    <Icone nom="recherche" />
-    <input id="recherche-client" type="search" name="client" placeholder={file ? 'Rechercher dans la file' : 'Rechercher un client'} autocomplete="off" />
-  </form>
+  {
+    recherche && (
+      <form class="recherche" role="search" action={file ? '/exceptions' : '/clients'} method="get">
+        <label class="sr-only" for="recherche-client">{file ? 'Rechercher un client dans la file' : 'Rechercher un client'}</label>
+        <Icone nom="recherche" />
+        <input id="recherche-client" type="search" name="client" placeholder={file ? 'Rechercher dans la file' : 'Rechercher un client'} autocomplete="off" />
+      </form>
+    )
+  }
 
   <div class="compte">
     <Etiquette>Données fictives</Etiquette>
