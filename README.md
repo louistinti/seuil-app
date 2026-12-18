@@ -18,7 +18,7 @@ Le site qui présente le produit est un projet à part : [seuil.louistdesign.me]
 
 ## Limites
 
-- Pas de compte ni de serveur : les décisions sont gardées dans le navigateur. « Réinitialiser la démo » les efface.
+- Pas de compte ni de serveur : les décisions sont gardées dans le navigateur. « Réinitialiser la démo » les efface, après confirmation.
 - Seule la règle 2 se modifie, et un brouillon ne change aucune décision.
 - Cinq clients, une demande chacun.
 

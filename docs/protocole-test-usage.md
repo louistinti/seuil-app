@@ -20,7 +20,7 @@ Avec 3 à 5 personnes, le test montre des problèmes, il ne mesure pas une popul
 ## Matériel
 
 - Un ordinateur, fenêtre de 1440 px de large, sur `/exceptions`.
-- Avant chaque passage : « Réinitialiser la démo » en pied de page. Vérifier que la file montre 3 demandes.
+- Avant chaque passage : « Réinitialiser la démo » en pied de page, puis confirmer. Vérifier que la file montre 3 demandes.
 - Enregistrement de l'écran et de la voix, avec accord écrit. Sans accord : notes seulement.
 - Durée : 30 minutes par personne.
 
