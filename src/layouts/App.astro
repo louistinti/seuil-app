@@ -49,6 +49,21 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
         if (etat === 'chargement' || etat === 'erreur') document.documentElement.dataset.etatDemo = etat;
       })();
     </script>
+    <!-- Connexion lente : un bouton touché avant l'arrivée des scripts répond dès qu'ils sont là. Le dernier touché compte, une fois.
+         DOMContentLoaded attend les scripts de la page. Un bouton qu'ils ont retiré entre-temps (demande déjà décidée) ne répond pas. -->
+    <script is:inline>
+      (function () {
+        var touche = null;
+        function retenir(e) {
+          touche = e.target.closest('button[type="button"]') || touche;
+        }
+        document.addEventListener('click', retenir);
+        document.addEventListener('DOMContentLoaded', function () {
+          document.removeEventListener('click', retenir);
+          if (touche && touche.offsetParent !== null) touche.click();
+        });
+      })();
+    </script>
   </head>
   <body class="app" data-theme="produit">
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
