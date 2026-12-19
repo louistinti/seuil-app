@@ -42,7 +42,7 @@ const filtres = [
       {
         filtres.map((f, i) => (
           <button type="button" class="chip-app" data-filtre={f.cle} aria-pressed={i === 0 ? 'true' : 'false'}>
-            {f.libelle}
+            <span data-filtre-nom>{f.libelle}</span>
             <span class="chiffres nombre" data-nombre={f.cle}>{f.nombre}</span>
           </button>
         ))
@@ -75,6 +75,7 @@ const filtres = [
 
   <div class="vide-app" data-sans-resultat hidden>
     <h2 class="titre-app" tabindex="-1" data-focus data-sans-resultat-texte></h2>
+    {toutes.map((d) => <button type="button" class="bouton bouton--secondaire" data-hors-filtre={d.id} hidden>Ouvrir la demande de {d.client.nom}</button>)}
     {clients.map((c) => <a class="lien-app" href={`/clients/${c.id}`} data-fiche={c.nom} hidden>Voir la fiche de {c.nom}</a>)}
     <button type="button" class="bouton bouton--secondaire" data-tout-voir>Voir toute la file</button>
   </div>
@@ -152,15 +153,29 @@ const filtres = [
     $('[data-vide]').hidden = enFile.length > 0;
     $('[data-file]').hidden = montrees.length === 0;
     $('[data-sans-resultat]').hidden = enFile.length === 0 || montrees.length > 0;
-    $('[data-sans-resultat-texte]').textContent = saisie
-      ? `Aucune demande en attente pour « ${saisie} ».`
-      : 'Aucune demande ne correspond à ce filtre.';
+    // Le client cherché attend peut-être une décision, mais le filtre le cache : le dire, et ouvrir sa demande.
+    const horsFiltre = saisie && montrees.length === 0 ? enFile.filter((d) => trouve(d.client.nom, saisie)) : [];
+    const nomFiltre = chips.find((c) => c.dataset.filtre === filtre)!.querySelector('[data-filtre-nom]')!.textContent;
+    $('[data-sans-resultat-texte]').textContent = horsFiltre.length > 0
+      ? `Aucune demande pour « ${saisie} » avec le filtre « ${nomFiltre} ».`
+      : saisie
+        ? `Aucune demande en attente pour « ${saisie} ».`
+        : 'Aucune demande ne correspond à ce filtre.';
+    for (const b of tous('[data-hors-filtre]')) b.hidden = !horsFiltre.some((d) => d.id === b.dataset.horsFiltre);
     for (const lien of tous('[data-fiche]')) lien.hidden = !saisie || !trouve(lien.dataset.fiche!, saisie);
     terminer();
   };
 
   /** Titre de ce qui est affiché : le panneau, ou l'état vide. Le focus y va après une action. */
   const viserTitre = () => tous('[data-focus]').find((t) => t.offsetParent !== null)?.focus();
+
+  const annoncerNombre = () => {
+    const n = visibles().length;
+    // « 0 demande affichée » laisserait croire que le client n'en a pas.
+    $('[data-annonce]').textContent = tous('[data-hors-filtre]').some((b) => !b.hidden)
+      ? $('[data-sans-resultat-texte]').textContent
+      : `${n} demande${n > 1 ? 's' : ''} affichée${n > 1 ? 's' : ''}.`;
+  };
 
   const ouvrir = (id: string) => {
     effacerMessage();
@@ -172,10 +187,15 @@ const filtres = [
   };
 
   document.addEventListener('click', (e) => {
-    const cible = (e.target as HTMLElement).closest<HTMLElement>('[data-ouvrir], [data-filtre], [data-tout-voir]');
+    const cible = (e.target as HTMLElement).closest<HTMLElement>('[data-ouvrir], [data-hors-filtre], [data-filtre], [data-tout-voir]');
     if (!cible) return;
     if (cible.dataset.ouvrir) {
       ouvrir(cible.dataset.ouvrir);
+      return;
+    }
+    if (cible.dataset.horsFiltre) {
+      filtre = 'toutes';
+      ouvrir(cible.dataset.horsFiltre);
       return;
     }
     if (cible.dataset.filtre) filtre = cible.dataset.filtre as Filtre;
@@ -184,15 +204,13 @@ const filtres = [
       recherche.value = '';
     }
     afficher();
-    const n = visibles().length;
-    $('[data-annonce]').textContent = `${n} demande${n > 1 ? 's' : ''} affichée${n > 1 ? 's' : ''}.`;
+    annoncerNombre();
     if ('toutVoir' in cible.dataset) chips[0].focus();
   });
 
   recherche.addEventListener('input', () => {
     afficher();
-    const n = visibles().length;
-    $('[data-annonce]').textContent = `${n} demande${n > 1 ? 's' : ''} affichée${n > 1 ? 's' : ''}.`;
+    annoncerNombre();
   });
   // Les mêmes demandes que la file affichée, par ordre alphabétique plutôt que par priorité.
   brancherSuggestions(recherche, () =>

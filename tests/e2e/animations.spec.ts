@@ -64,6 +64,23 @@ test.describe('ligne traitée', () => {
     await expect(page.locator('tbody [inert]')).toHaveCount(0);
   });
 
+  for (const width of [390, 800]) {
+    test(`sur une colonne de ${width} px, aucune ligne ne passe sur le panneau`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await preparerRefus(page);
+      expect(await cliquerEtArreter(page, CONFIRMER)).toBeGreaterThan(0);
+      // Au départ du mouvement, les lignes sont au plus bas. Ce qui est peint à un endroit est ce qu'un clic y trouverait.
+      const couvert = await page.evaluate(() => {
+        const panneau = [...document.querySelectorAll<HTMLElement>('[data-panneau]')].find((p) => p.checkVisibility())!;
+        panneau.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const { top, left, width } = panneau.getBoundingClientRect();
+        const points = Array.from({ length: 15 }, (_, i) => top + 5 + i * 10);
+        return points.filter((y) => document.elementsFromPoint(left + width / 4, y).some((e) => e.closest('[data-ligne]'))).length;
+      });
+      expect(couvert).toBe(0);
+    });
+  }
+
   test('une ligne du milieu se referme à sa place, sur toute sa largeur', async ({ page }) => {
     await preparerRefus(page, 'Scierie du Haut-Lauzet');
     const boite = (selecteur: string) =>

@@ -1,4 +1,5 @@
 // La recherche n'est là que si elle filtre la liste affichée. Ailleurs, elle ne réagissait pas à la frappe et faisait quitter l'écran.
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 for (const [chemin, nom] of [['/exceptions', 'Rechercher un client dans la file'], ['/clients', 'Rechercher un client']]) {
@@ -19,3 +20,29 @@ for (const chemin of ['/clients/trehault', '/regles', '/journal', '/page-absente
     await expect(page.getByRole('combobox')).toHaveCount(0);
   });
 }
+
+test.describe('un client cherché est dans la file, mais hors du filtre', () => {
+  test('l’écran le dit et ouvre sa demande', async ({ page }) => {
+    await page.goto('/exceptions');
+    await page.getByRole('button', { name: 'Priorité haute' }).click();
+    await page.getByRole('combobox').fill('orvelle');
+    await expect(page.getByRole('heading', { name: 'Aucune demande pour « orvelle » avec le filtre « Priorité haute ».' })).toBeVisible();
+    await expect(page.getByText('Aucune demande en attente')).toHaveCount(0);
+    await expect(page.locator('[data-annonce]')).toContainText('avec le filtre « Priorité haute »');
+    const ouvrir = page.getByRole('button', { name: /^Ouvrir la demande/ });
+    await expect(ouvrir).toHaveText(['Ouvrir la demande de Groupe Orvelle']);
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+    await ouvrir.click();
+    await expect(page.locator('[data-panneau]:visible').getByRole('heading', { name: 'Groupe Orvelle' })).toBeFocused();
+    await expect(page.getByRole('button', { name: /^Toutes/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('un client sans demande : la phrase ne change pas, rien à ouvrir', async ({ page }) => {
+    await page.goto('/exceptions');
+    await page.getByRole('button', { name: 'Priorité haute' }).click();
+    await page.getByRole('combobox').fill('valdorre');
+    await expect(page.getByRole('heading', { name: 'Aucune demande en attente pour « valdorre ».' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Ouvrir la demande/ })).toHaveCount(0);
+  });
+});

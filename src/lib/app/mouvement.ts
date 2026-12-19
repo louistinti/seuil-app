@@ -51,10 +51,15 @@ export function refermer(cadre: HTMLElement, lignes: HTMLElement[], sorties: HTM
       const ecart = ligne.hidden ? 0 : depart - place(ligne);
       if (ecart) ligne.animate([{ transform: `translateY(${ecart}px)` }, { transform: 'none' }], MOUVEMENT);
     }
-    // Sur deux colonnes, le bas de la carte suit les lignes. Sur une seule, il déplacerait le panneau placé dessous.
-    if (matchMedia('(min-width: 1024px)').matches) {
-      cadre.animate([{ height: `${hauteur}px` }, { height: `${cadre.getBoundingClientRect().height}px` }], MOUVEMENT);
-    }
+    // Sur deux colonnes, le bas de la carte suit les lignes. Sur une seule, il déplacerait le panneau placé dessous :
+    // la carte prend sa hauteur finale, et coupe ce qui dépasse pour que les lignes ne passent pas sur le panneau.
+    const deuxColonnes = matchMedia('(min-width: 1024px)').matches;
+    cadre.animate(
+      deuxColonnes
+        ? [{ height: `${hauteur}px` }, { height: `${cadre.getBoundingClientRect().height}px` }]
+        : [{ clipPath: 'inset(0)' }, { clipPath: 'inset(0)' }],
+      MOUVEMENT,
+    );
     for (const { copie, parent } of copies) {
       // En premier : les lignes qui remontent passent devant.
       parent.prepend(copie);

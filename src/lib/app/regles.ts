@@ -44,9 +44,12 @@ export function blocsRegle(r: RegleBrouillon): Bloc[] {
     });
 }
 
+/** « Si encours + commande…, alors Acceptée. » */
+export const texteConditions = (r: RegleBrouillon) =>
+  `${blocsRegle(r).map((b) => (b.type === 'bloc' ? b.libelle : b.texte)).join(' ')}, alors ${r.resultat}.`;
+
 /** La règle en toutes lettres, pour le journal. */
-export const texteRegle = (r: RegleBrouillon) =>
-  `Règle ${ORDRE_BROUILLON} : ${blocsRegle(r).map((b) => (b.type === 'bloc' ? b.libelle : b.texte)).join(' ')}, alors ${r.resultat}.`;
+export const texteRegle = (r: RegleBrouillon) => `Règle ${ORDRE_BROUILLON} : ${texteConditions(r)}`;
 
 export type EtatBrouillon = 'aucun' | 'non_publie' | 'validation_demandee';
 

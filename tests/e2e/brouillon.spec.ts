@@ -1,0 +1,57 @@
+// Un brouillon enregistré ne cache pas la règle publiée : elle reste écrite, et un bouton y ramène.
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+
+const bouton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
+const publiee = (page: Page) => page.locator('[data-publiee]');
+const revenir = (page: Page) => bouton(page, 'Revenir à la règle publiée');
+
+async function enregistrerBrouillon(page: Page) {
+  await page.goto('/regles');
+  await bouton(page, 'Modifier').click();
+  await page.getByRole('combobox', { name: 'Seuil, condition 3' }).selectOption({ label: '60 jours' });
+  await bouton(page, 'Enregistrer').click();
+  await page.reload();
+}
+
+test('sans brouillon, la carte montre la règle publiée : rien à rappeler', async ({ page }) => {
+  await page.goto('/regles');
+  await expect(bouton(page, 'Modifier')).toBeVisible();
+  await expect(publiee(page)).toBeHidden();
+  await expect(revenir(page)).toBeHidden();
+});
+
+test('avec un brouillon, la règle qui décide reste écrite, en lecture comme en modification', async ({ page }) => {
+  await enregistrerBrouillon(page);
+  await expect(page.locator('[data-blocs]')).toContainText('60 jours');
+  await expect(publiee(page)).toContainText(/Règle publiée, celle qui décide\s: si .*30\sjours, alors Acceptée\./);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  if (page.viewportSize()!.width < 768) expect((await revenir(page).boundingBox())!.height).toBeGreaterThanOrEqual(44);
+
+  await bouton(page, 'Modifier').click();
+  await expect(publiee(page)).toBeVisible();
+  await expect(revenir(page)).toBeHidden();
+});
+
+test('revenir à la règle publiée demande d’abord : « Garder le brouillon » ne change rien', async ({ page }) => {
+  await enregistrerBrouillon(page);
+  await revenir(page).click();
+  await expect(page.getByRole('dialog')).toHaveAccessibleName(/^Revenir à la règle publiée\s\?$/);
+  await bouton(page, 'Garder le brouillon').click();
+  await expect(revenir(page)).toBeFocused();
+  await expect(page.locator('[data-blocs]')).toContainText('60 jours');
+});
+
+test('le brouillon supprimé, la règle publiée reprend sa place et le journal le dit', async ({ page }) => {
+  await enregistrerBrouillon(page);
+  await revenir(page).click();
+  await bouton(page, 'Supprimer le brouillon').click();
+  await expect(page.getByRole('status')).toContainText('Brouillon supprimé');
+  await expect(page.locator('[data-blocs]')).toContainText(/30\sjours/);
+  await expect(publiee(page)).toBeHidden();
+  await expect(bouton(page, 'Modifier')).toBeFocused();
+  await page.goto('/journal?filtre=regles');
+  await expect(page.locator('[data-entrees] > li')).toHaveCount(2);
+  await expect(page.locator('[data-entrees] > li').first()).toContainText('Brouillon supprimé');
+});
