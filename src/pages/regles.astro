@@ -104,6 +104,7 @@ const definitions = textes.choix;
 </App>
 
 <script>
+  import { demanderConfirmation } from '../lib/app/confirmation';
   import { utilisateur } from '../lib/app/donnees';
   import { annoncer, badge } from '../lib/app/dom';
   import { entreeRegle, type EntreeRegle } from '../lib/app/journal';
@@ -182,7 +183,15 @@ const definitions = textes.choix;
     if ($('[data-resume-test]').textContent !== resume) $('[data-resume-test]').textContent = resume;
   };
 
+  const nonEnregistree = () => edition && !identiques(regle, enregistree());
+
+  /** Fermeture, rechargement, bouton Retour : la question est celle du navigateur, son texte ne se choisit pas. */
+  const retenir = (e: BeforeUnloadEvent) => e.preventDefault();
+
   const afficherEtat = () => {
+    // Posé seulement quand il y a quelque chose à perdre : sinon, il empêche le navigateur de garder la page pour un retour immédiat.
+    if (nonEnregistree()) window.addEventListener('beforeunload', retenir);
+    else window.removeEventListener('beforeunload', retenir);
     const { brouillon, journal } = lireEtat();
     const etat = etatBrouillon(brouillon, journal);
     $('[data-etat-brouillon]').hidden = etat === 'aucun';
@@ -248,13 +257,34 @@ const definitions = textes.choix;
     $('[data-modifier]').focus();
   });
   $('[data-publier]').addEventListener('click', () => {
-    if (edition && !identiques(regle, enregistree())) annoncer('echec', 'Publication impossible', 'Enregistrez ou annulez la modification avant de publier.');
+    if (nonEnregistree()) annoncer('echec', 'Publication impossible', 'Enregistrez ou annulez la modification avant de publier.');
     else if (identiques(enregistree(), reglePubliee)) annoncer('info', 'Aucun brouillon à publier', 'Modifiez la règle 2, puis enregistrez.');
     else if (etatBrouillon(lireEtat().brouillon, lireEtat().journal) === 'validation_demandee') annoncer('info', 'Validation déjà demandée', 'Ce brouillon attend la direction financière.');
     else {
       journaliser('Validation demandée');
       annoncer('reussite', 'Validation demandée à la direction financière', "Démonstration : rien n'est envoyé, la règle n'est pas publiée.");
     }
+  });
+
+  // Lien suivi avec une modification non enregistrée : la question dit ce qui serait perdu.
+  document.addEventListener('click', async (e) => {
+    const lien = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+    if (!lien || !nonEnregistree() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    // « Aller au contenu » reste sur la page.
+    if (lien.getAttribute('href')!.startsWith('#')) return;
+    e.preventDefault();
+    const quitter = await demanderConfirmation({
+      titre: 'Quitter sans enregistrer ?',
+      texte: "Votre modification de la règle 2 n'est pas enregistrée. Si vous quittez cette page, elle sera perdue.",
+      confirmer: 'Quitter sans enregistrer',
+      annuler: 'Rester sur la page',
+    });
+    if (!quitter) return;
+    // La modification est abandonnée avant de partir : le navigateur ne repose pas la question.
+    edition = false;
+    regle = enregistree();
+    afficher();
+    location.assign(lien.href);
   });
 
   // Changement venu d'ailleurs : réinitialisation, ou brouillon enregistré dans un autre onglet.

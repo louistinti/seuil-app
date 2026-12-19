@@ -144,6 +144,14 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--color-state-success-*`, `--color-state-danger-*`, `--color-state-warning-*`, `--color-bg-page` (icône sur la pastille), `--radius-md`, `--radius-full`, `--space-500`, `--target-min`, `--text-md-*`, `--text-sm-*`.
 - **Sections.** Tous les écrans.
 
+### Confirmation
+- **Variantes.** Une seule : question en titre, ce qui serait perdu, bouton qui nomme l'action (« Réinitialiser », « Quitter sans enregistrer »), bouton qui ne perd rien. Les deux ont le même poids : le choix qui efface n'est pas mis en avant. Non dessinée, dérivée de Saisie de motif pour les boutons et de Message pour le fond.
+- **États.** Fermée, ouverte. Survol, focus : ceux du Bouton. Désactivé, erreur : sans objet.
+- **Règle d'usage.** Avant d'effacer du travail seulement. Dans l'éditeur, jamais quand la règle est inchangée, annulée ou enregistrée.
+- **Comportement.** `<dialog>` natif : le reste de la page est inactif. Le focus va au bouton qui ne perd rien. Échap annule, et le focus revient au bouton ou au lien d'origine. Fermer l'onglet, recharger ou revenir en arrière avec une règle non enregistrée : la question est celle du navigateur, son texte ne se choisit pas.
+- **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--color-bg-glass` et `--blur-glass` (voile), `--color-text-primary`, `--color-text-secondary`, `--radius-xl`, `--shadow-lg`, `--title-sm-*`, `--space-050`, `--space-100`, `--space-200`, `--space-300`, `--space-1600`, `--grid-mobile-margin`.
+- **Sections.** Tous les écrans pour la réinitialisation, éditeur de règles pour le départ sans enregistrer.
+
 ### Carte de décision
 - **Variantes.** Les règles ont tranché : « Confirmer » et « Envoyer à l'analyste ». Elles n'ont pas tranché : lien « Décider dans la file ».
 - **États.** À décider : dessiné. Décidée (à dériver) : badge et titre disent la décision prise, puis qui, quand et le motif. Le titre distingue la recommandation (« passe », « ne passe pas ») de la décision (« est acceptée », « est refusée »). La recommandation des règles passe en rappel, sous un filet.

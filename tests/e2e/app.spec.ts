@@ -1,6 +1,7 @@
 // Parcours du produit : décider au clavier, motif obligatoire, journal, états vides, chargement et erreur.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { reinitialiser } from './outils';
 
 const axe = async (page: Page) => {
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -144,7 +145,7 @@ test.describe('file des exceptions', () => {
     // Les décisions survivent à un rechargement, jusqu'à la réinitialisation.
     await page.reload();
     await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeVisible();
-    await page.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+    await reinitialiser(page);
     await expect(page.getByRole('status').filter({ hasText: 'Démo réinitialisée' })).toBeVisible();
     expect(await compteurs(page)).toEqual(['3', '2', '1']);
   });

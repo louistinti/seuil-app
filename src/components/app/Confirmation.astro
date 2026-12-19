@@ -1,0 +1,53 @@
+---
+// Question posée avant d'effacer du travail. Une seule par page, remplie par demanderConfirmation (src/lib/app/confirmation.ts).
+// <dialog> natif : le reste de la page est inactif, Échap annule, le focus revient au bouton ou au lien d'origine.
+// Les deux boutons ont le même poids : le choix qui efface n'est pas mis en avant.
+---
+
+<dialog class="confirmation" aria-labelledby="confirmation-titre" aria-describedby="confirmation-texte" data-confirmation>
+  <form method="dialog">
+    <h2 id="confirmation-titre" data-confirmation-titre></h2>
+    <p class="texte-secondaire" id="confirmation-texte" data-confirmation-texte></p>
+    <div class="actions-app">
+      <button class="bouton bouton--verre" value="oui" data-confirmation-oui></button>
+      <button class="bouton bouton--verre" value="non" autofocus data-confirmation-non></button>
+    </div>
+  </form>
+</dialog>
+
+<style>
+  .confirmation {
+    width: calc(100% - 2 * var(--grid-mobile-margin));
+    max-width: calc(4 * var(--space-1600));
+    padding: var(--space-300);
+    border-radius: var(--radius-xl);
+    /* 1 px. */
+    border: calc(var(--space-050) / 4) solid var(--color-border-strong);
+    background: var(--color-bg-surface);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .confirmation::backdrop {
+    background: var(--color-bg-glass);
+    backdrop-filter: blur(var(--blur-glass));
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+  }
+
+  h2 {
+    font-family: var(--title-sm-family);
+    font-size: var(--title-sm-size);
+    line-height: var(--title-sm-line);
+    font-weight: var(--title-sm-weight);
+    letter-spacing: var(--title-sm-tracking);
+  }
+
+  .actions-app {
+    margin-top: var(--space-200);
+  }
+</style>

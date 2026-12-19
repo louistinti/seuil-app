@@ -1,6 +1,7 @@
 // Messages après une action : la couleur, l'icône et le titre disent si elle a réussi, échoué, ou si rien n'a changé.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { reinitialiser } from './outils';
 
 const message = (page: Page) => page.locator('.message-app');
 const titre = (page: Page) => message(page).locator('[data-message-titre]');
@@ -41,7 +42,7 @@ test('réussite : une décision inscrite est en vert, même quand elle refuse la
 
 test('réussite : la démo réinitialisée est en vert', async ({ page }) => {
   await page.goto('/journal');
-  await page.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+  await reinitialiser(page);
   await expect(titre(page)).toHaveText('Démo réinitialisée');
   await verifierTon(page, 'success');
 });
@@ -72,14 +73,14 @@ test('attention : un changement fait dans un autre onglet est en orange', async 
   await autre.goto('/clients/trehault');
   await autre.getByRole('button', { name: 'Confirmer', exact: true }).click();
   await page.goto('/journal');
-  await autre.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+  await reinitialiser(autre);
   await expect(titre(page)).toHaveText('Démo réinitialisée dans un autre onglet');
   await verifierTon(page, 'warning');
 });
 
 test('information : sans rien à faire, le message redevient neutre après une réussite', async ({ page }) => {
   await page.goto('/regles');
-  await page.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+  await reinitialiser(page);
   await verifierTon(page, 'success');
   await page.getByRole('button', { name: 'Modifier' }).click();
   await page.getByRole('button', { name: 'Publier' }).click();

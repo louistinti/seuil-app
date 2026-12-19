@@ -139,6 +139,23 @@ test('éditeur de règles : au repos, seuil modifié, brouillon enregistré, his
   await capturer(page, 'journal-regle');
 });
 
+test('confirmations : quitter une règle modifiée, réinitialiser', async ({ page }) => {
+  // La fenêtre du navigateur, pas la page entière : c'est elle que le voile couvre.
+  const capturerFenetre = async (nom: string) => {
+    await page.mouse.move(0, 0);
+    await animationsFinies(page);
+    await expect(page).toHaveScreenshot(`app-${nom}.png`);
+  };
+  await ouvrir(page, '/regles');
+  await page.getByRole('button', { name: 'Modifier' }).click();
+  await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
+  await page.getByRole('link', { name: "Voir l'historique" }).click();
+  await capturerFenetre('confirmation-quitter');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+  await capturerFenetre('confirmation-reinitialiser');
+});
+
 test('journal vide', async ({ page }) => {
   await ouvrir(page, '/journal');
   await capturer(page, 'journal-vide');

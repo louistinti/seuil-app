@@ -1,6 +1,7 @@
 // Défauts trouvés par les deux relectures du 17 décembre 2026 : un parcours par défaut, pour qu'aucun ne revienne.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { reinitialiser } from './outils';
 
 const MOTIF = 'Litige confirmé, commande bloquée.';
 const panneau = (page: Page) => page.locator('[data-panneau]:visible');
@@ -56,7 +57,7 @@ test.describe('message après une action', () => {
     await page.getByRole('button', { name: 'Fermer le message' }).click();
     await expect(page.locator('.message-app')).toHaveText('');
     await expect(page.getByRole('button', { name: 'Fermer le message' })).toBeHidden();
-    await page.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+    await reinitialiser(page);
     await expect(message(page, 'Démo réinitialisée')).toBeInViewport();
     await ouvrir(page, 'Scierie du Haut-Lauzet');
     await expect(page.locator('.message-app')).toHaveText('');
@@ -90,7 +91,7 @@ test.describe('une demande, une décision', () => {
     await expect(decision.locator('[data-rappel]')).toHaveText(/Les règles recommandaient :\s*Acceptée/);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
-    await page.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+    await reinitialiser(page);
     await expect(decision.getByRole('heading', { name: /passe\.$/ })).toBeVisible();
     await expect(decision.locator('.badge').first()).toHaveText('Acceptée');
     await expect(decision.locator('[data-rappel]')).toBeHidden();
@@ -132,7 +133,7 @@ test.describe('une demande, une décision', () => {
     const refuser = panneau(page).getByRole('button', { name: 'Refuser' });
     await refuser.click();
     await page.getByLabel('Motif de votre décision').locator('visible=true').fill(MOTIF);
-    await autre.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+    await reinitialiser(autre);
 
     await expect(message(page, 'Démo réinitialisée dans un autre onglet')).toBeInViewport();
     await expect(refuser).toBeFocused();
@@ -173,7 +174,7 @@ test.describe('une demande, une décision', () => {
   test('réinitialiser pendant la saisie d’un motif referme le formulaire', async ({ page }) => {
     await page.goto('/clients/valdorre');
     await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
-    await page.getByRole('button', { name: 'Réinitialiser la démo' }).click();
+    await reinitialiser(page);
     await expect(page.getByLabel('Motif de votre décision')).toBeHidden();
     await expect(page.locator('[data-decision] button:visible')).toHaveText(['Confirmer', "Envoyer à l'analyste"]);
   });

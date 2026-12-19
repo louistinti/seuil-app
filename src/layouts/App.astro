@@ -11,6 +11,7 @@ import '../styles/app.css';
 import '../components/Bouton.astro';
 import Icone from '../components/Icone.astro';
 import BarreApp from '../components/app/BarreApp.astro';
+import Confirmation from '../components/app/Confirmation.astro';
 import EtatErreur from '../components/app/EtatErreur.astro';
 import NavigationApp from '../components/app/NavigationApp.astro';
 import Squelette from '../components/app/Squelette.astro';
@@ -78,12 +79,21 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
         </div>
       </footer>
     </div>
+    <Confirmation />
 
     <script>
+      import { demanderConfirmation } from '../lib/app/confirmation';
       import { annoncer, effacerMessage } from '../lib/app/dom';
       import { estVide, lireEtat, reinitialiser, suivre } from '../lib/app/stockage';
 
-      document.querySelector('[data-reinitialiser]')?.addEventListener('click', () => {
+      document.querySelector('[data-reinitialiser]')?.addEventListener('click', async () => {
+        const confirme = await demanderConfirmation({
+          titre: 'Réinitialiser la démo ?',
+          texte: 'Décisions, journal, brouillon de règle et saisie en cours seront effacés de ce navigateur, sans retour possible.',
+          confirmer: 'Réinitialiser',
+          annuler: 'Annuler',
+        });
+        if (!confirme) return;
         reinitialiser();
         annoncer('reussite', 'Démo réinitialisée', 'Décisions, journal et brouillon de règle sont effacés de ce navigateur.');
         window.scrollTo({ top: 0 });
