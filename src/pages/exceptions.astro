@@ -92,6 +92,7 @@ const filtres = [
   import { annoncer, effacerMessage } from '../lib/app/dom';
   import { compteurs, correspond, file, resumeFile, suggestions, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
   import { derniereDecision, type EntreeDecision } from '../lib/app/journal';
+  import { refermer } from '../lib/app/mouvement';
   import { lireEtat, suivre } from '../lib/app/stockage';
   import { brancherSuggestions } from '../lib/app/suggestions';
   import { euros } from '../lib/simulateur';
@@ -115,7 +116,11 @@ const filtres = [
     const montrees = visibles();
     if (!montrees.some((d) => d.id === selection)) selection = montrees[0]?.id ?? selection;
 
-    for (const ligne of tous('[data-ligne]')) {
+    // Une ligne traitée se referme. Une ligne filtrée disparaît d'un coup : rien ne lui est arrivé.
+    const lignes = tous('[data-ligne]');
+    const terminer = refermer($('[data-liste]'), lignes, lignes.filter((l) => !l.hidden && !enFile.some((d) => d.id === l.dataset.ligne)));
+
+    for (const ligne of lignes) {
       const id = ligne.dataset.ligne!;
       ligne.hidden = !montrees.some((d) => d.id === id);
       const bouton = ligne.querySelector('button')!;
@@ -146,6 +151,7 @@ const filtres = [
       ? `Aucune demande en attente pour « ${saisie} ».`
       : 'Aucune demande ne correspond à ce filtre.';
     for (const lien of tous('[data-fiche]')) lien.hidden = !saisie || !trouve(lien.dataset.fiche!, saisie);
+    terminer();
   };
 
   /** Titre de ce qui est affiché : le panneau, ou l'état vide. Le focus y va après une action. */

@@ -161,6 +161,8 @@ test.describe('une demande, une décision', () => {
   test('décider depuis une fiche mène à la demande suivante de la file', async ({ page }) => {
     await page.goto('/clients/brevanne');
     await page.getByRole('link', { name: 'Décider dans la file' }).click();
+    // Page chargée, script compris : un clic plus tôt serait perdu.
+    await page.waitForURL(/\/exceptions/);
     await panneau(page).getByRole('button', { name: 'Refuser' }).click();
     await saisirMotif(page, MOTIF, 'Confirmer le refus');
 

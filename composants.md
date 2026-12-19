@@ -127,6 +127,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Variantes.** Desktop : ligne de tableau sur 4 colonnes. Mobile : carte empilée, chaque valeur avec son libellé.
 - **États.** Défaut et sélectionnée (contour `--color-accent-default`, `aria-current="true"` sur le bouton) : dessinés. Survol : `--color-bg-subtle`. Focus : règle commune, autour de toute la ligne. Désactivé, erreur : sans objet.
 - **Contenu.** Nom du client (bouton qui couvre la ligne), Badge de priorité, règle et motif, commande, après commande / limite, usage ou dépassement, échéance. Au-delà de la limite : « Dépasse la limite de X € », jamais de pourcentage.
+- **Mouvement.** Une demande traitée se referme en 250 ms et les suivantes prennent sa place. La mise en page est finale tout de suite : seul le rendu glisse. Rien ne bouge quand on filtre, ni si l'appareil demande moins d'animations.
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-accent-default`, `--color-text-primary`, `--color-text-secondary`, `--radius-lg`, `--text-md-*`, `--text-sm-*`, `--text-xs-*`, `--figure-sm-weight`, `--space-200`.
 - **Sections.** File des exceptions.
 
@@ -141,6 +142,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Variantes.** Réussite (vert, coche) : l'action est faite, même si la décision est un refus. Échec (rouge, alerte) : l'action n'a pas abouti. Attention (orange, alerte) : quelque chose a changé dans un autre onglet. Information (neutre) : il n'y avait rien à faire. Titre en gras qui dit l'issue à lui seul, précision en dessous. Bordure de 2 px et icône sur une pastille de 40 px, sauf pour l'information.
 - **États.** Vide : la zone `role="status"` reste dans la page, sans place. Affiché : `position: sticky` en haut de la fenêtre, bouton « Fermer le message » de 44 px.
 - **Comportement.** Reste visible pendant le défilement, jusqu'à ce qu'on le ferme, qu'un autre le remplace ou qu'on ouvre une autre demande. Un message venu d'un autre onglet nomme ce qui a changé : le client de la demande décidée, ou la démo réinitialisée. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
+- **Mouvement.** Réussite seulement : la coche se dessine en 250 ms, 150 ms après l'affichage. Aucun si l'appareil demande moins d'animations.
 - **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--color-state-success-*`, `--color-state-danger-*`, `--color-state-warning-*`, `--color-bg-page` (icône sur la pastille), `--radius-md`, `--radius-full`, `--space-500`, `--target-min`, `--text-md-*`, `--text-sm-*`.
 - **Sections.** Tous les écrans.
 
