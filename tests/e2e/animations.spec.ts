@@ -95,6 +95,25 @@ test.describe('ligne traitée', () => {
     await expect.poll(async () => (await titre.boundingBox())!.y - (await bas())).toBeGreaterThanOrEqual(0);
   });
 
+  test('revenir sur la file ne rejoue rien : la demande est traitée depuis longtemps', async ({ page }) => {
+    await preparerRefus(page);
+    await page.locator(`${CONFIRMER}:visible`).click();
+    await expect(page.getByRole('status')).toContainText('refusée');
+    // Compte les mouvements dès le premier script de la page : après le chargement, ils seraient déjà finis.
+    await page.addInitScript(() => {
+      const compte = window as unknown as { mouvements: number };
+      compte.mouvements = 0;
+      const animer = Element.prototype.animate;
+      Element.prototype.animate = function (...a) {
+        compte.mouvements++;
+        return animer.apply(this, a);
+      };
+    });
+    await page.reload();
+    await expect(page.locator('table').getByRole('button')).toHaveText(['Scierie du Haut-Lauzet', 'Groupe Orvelle']);
+    expect(await page.evaluate(() => (window as unknown as { mouvements: number }).mouvements)).toBe(0);
+  });
+
   test('filtrer la file ne lance aucun mouvement', async ({ page }) => {
     await page.goto('/exceptions');
     expect(await cliquerEtArreter(page, '[data-filtre="groupes"]')).toBe(0);
