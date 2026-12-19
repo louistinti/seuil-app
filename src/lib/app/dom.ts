@@ -2,6 +2,7 @@
 import { svgIcone, type NomIcone } from '../icones';
 import type { Resultat } from '../simulateur';
 import { typo } from '../typo';
+import { dessinerTrait } from './mouvement';
 
 const zoneMessage = () => document.querySelector<HTMLElement>('[data-message]');
 const boutonFermer = () => document.querySelector<HTMLElement>('[data-message-fermer]');
@@ -35,6 +36,7 @@ export function annoncer(ton: Ton, titre: string, detail?: string) {
   zone.closest<HTMLElement>('.message-app')!.dataset.ton = ton;
   zone.replaceChildren(icone, textes);
   boutonFermer()!.hidden = false;
+  if (ton === 'reussite') dessinerTrait(icone);
 }
 
 /** Retire le message : à la demande, ou quand la personne passe à autre chose. */
