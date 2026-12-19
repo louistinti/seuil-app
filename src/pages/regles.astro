@@ -8,12 +8,13 @@ import CarteRegle from '../components/app/CarteRegle.astro';
 import ListeFaits from '../components/app/ListeFaits.astro';
 import Badge from '../components/Badge.astro';
 import { gouvernance } from '../lib/app/donnees';
-import { ORDRE_BROUILLON, reglePubliee, resumeTest, testerBrouillon } from '../lib/app/regles';
+import { ORDRE_BROUILLON, reglePubliee, resumeTest, testerBrouillon, texteConditions } from '../lib/app/regles';
 import { textes } from '../lib/regle-langage-naturel';
 import { regles } from '../lib/simulateur';
 
 const lignes = testerBrouillon(reglePubliee);
 const definitions = textes.choix;
+const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 ---
 
 <App titre="Règles de décision" description="Les 4 règles de la politique de crédit, en blocs modifiables, testées avant publication. Données fictives." ecran="regles">
@@ -30,6 +31,9 @@ const definitions = textes.choix;
         regles.map((r) =>
           r.ordre === ORDRE_BROUILLON ? (
             <CarteRegle regle={r} modifiable>
+              <p class="texte-secondaire petit chiffres" data-publiee hidden>
+                <strong>Règle publiée, celle qui décide :</strong> {minuscule(texteConditions(reglePubliee))}
+              </p>
               <div class="pied-regle" data-pied-edition hidden>
                 <button type="button" class="lien-app" data-ajouter>
                   Ajouter une condition
@@ -47,6 +51,9 @@ const definitions = textes.choix;
               <div class="actions-app" data-pied-lecture>
                 <button type="button" class="bouton bouton--verre bouton--compact" data-modifier>
                   Modifier
+                </button>
+                <button type="button" class="bouton bouton--verre bouton--compact" data-revenir hidden>
+                  Revenir à la règle publiée
                 </button>
               </div>
             </CarteRegle>
@@ -104,7 +111,7 @@ const definitions = textes.choix;
 </App>
 
 <script>
-  import { demanderConfirmation } from '../lib/app/confirmation';
+  import { demanderConfirmation, protegerDepart } from '../lib/app/confirmation';
   import { utilisateur } from '../lib/app/donnees';
   import { annoncer, badge } from '../lib/app/dom';
   import { entreeRegle, type EntreeRegle } from '../lib/app/journal';
@@ -185,16 +192,31 @@ const definitions = textes.choix;
 
   const nonEnregistree = () => edition && !identiques(regle, enregistree());
 
-  /** Fermeture, rechargement, bouton Retour : la question est celle du navigateur, son texte ne se choisit pas. */
-  const retenir = (e: BeforeUnloadEvent) => e.preventDefault();
+  const reprendreEnregistree = () => {
+    edition = false;
+    regle = enregistree();
+    afficher();
+  };
+
+  const actualiserDepart = protegerDepart({
+    aPerdre: nonEnregistree,
+    question: {
+      titre: 'Quitter sans enregistrer ?',
+      texte: "Votre modification de la règle 2 n'est pas enregistrée. Si vous quittez cette page, elle sera perdue.",
+      confirmer: 'Quitter sans enregistrer',
+      annuler: 'Rester sur la page',
+    },
+    abandonner: reprendreEnregistree,
+  });
 
   const afficherEtat = () => {
-    // Posé seulement quand il y a quelque chose à perdre : sinon, il empêche le navigateur de garder la page pour un retour immédiat.
-    if (nonEnregistree()) window.addEventListener('beforeunload', retenir);
-    else window.removeEventListener('beforeunload', retenir);
+    actualiserDepart();
     const { brouillon, journal } = lireEtat();
     const etat = etatBrouillon(brouillon, journal);
     $('[data-etat-brouillon]').hidden = etat === 'aucun';
+    // La règle qui décide reste écrite, même quand la carte montre le brouillon.
+    $('[data-publiee]').hidden = etat === 'aucun';
+    $('[data-revenir]').hidden = etat === 'aucun';
     // Rien à publier tant que rien n'est modifié.
     $('[data-publier]').hidden = etat === 'aucun' && !edition;
     $('[data-etat-brouillon-texte]').textContent = etat === 'validation_demandee' ? 'Validation demandée' : 'Brouillon non publié';
@@ -233,9 +255,7 @@ const definitions = textes.choix;
     conteneur.querySelector<HTMLElement>(`select[data-index="${regle.conditions.length - 1}"]`)?.focus();
   });
   $('[data-annuler]').addEventListener('click', () => {
-    edition = false;
-    regle = enregistree();
-    afficher();
+    reprendreEnregistree();
     $('[data-modifier]').focus();
   });
   $('[data-modifier]').addEventListener('click', () => {
@@ -243,15 +263,30 @@ const definitions = textes.choix;
     afficher();
     conteneur.querySelector<HTMLElement>('select')?.focus();
   });
+  const supprimerBrouillon = () => {
+    garderBrouillon(null);
+    journaliser('Brouillon supprimé');
+    annoncer('reussite', 'Brouillon supprimé', 'La règle 2 est de nouveau la règle publiée.');
+  };
+  $('[data-revenir]').addEventListener('click', async () => {
+    const confirme = await demanderConfirmation({
+      titre: 'Revenir à la règle publiée ?',
+      texte: "Votre brouillon de la règle 2 sera supprimé. Son texte reste au journal d'audit.",
+      confirmer: 'Supprimer le brouillon',
+      annuler: 'Garder le brouillon',
+    });
+    if (!confirme) return;
+    supprimerBrouillon();
+    $('[data-modifier]').focus();
+  });
   $('[data-enregistrer]').addEventListener('click', () => {
     edition = false;
     if (identiques(regle, enregistree())) annoncer('info', 'Aucune modification à enregistrer');
+    else if (identiques(regle, reglePubliee)) supprimerBrouillon();
     else {
-      const retour = identiques(regle, reglePubliee);
-      garderBrouillon(retour ? null : regle);
-      journaliser(retour ? 'Brouillon supprimé' : 'Brouillon enregistré');
-      if (retour) annoncer('reussite', 'Brouillon supprimé', 'La règle 2 est de nouveau la règle publiée.');
-      else annoncer('reussite', 'Brouillon enregistré dans ce navigateur', 'Les règles publiées continuent de décider.');
+      garderBrouillon(regle);
+      journaliser('Brouillon enregistré');
+      annoncer('reussite', 'Brouillon enregistré dans ce navigateur', 'Les règles publiées continuent de décider.');
     }
     afficher();
     $('[data-modifier]').focus();
@@ -264,27 +299,6 @@ const definitions = textes.choix;
       journaliser('Validation demandée');
       annoncer('reussite', 'Validation demandée à la direction financière', "Démonstration : rien n'est envoyé, la règle n'est pas publiée.");
     }
-  });
-
-  // Lien suivi avec une modification non enregistrée : la question dit ce qui serait perdu.
-  document.addEventListener('click', async (e) => {
-    const lien = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
-    if (!lien || !nonEnregistree() || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    // « Aller au contenu » reste sur la page.
-    if (lien.getAttribute('href')!.startsWith('#')) return;
-    e.preventDefault();
-    const quitter = await demanderConfirmation({
-      titre: 'Quitter sans enregistrer ?',
-      texte: "Votre modification de la règle 2 n'est pas enregistrée. Si vous quittez cette page, elle sera perdue.",
-      confirmer: 'Quitter sans enregistrer',
-      annuler: 'Rester sur la page',
-    });
-    if (!quitter) return;
-    // La modification est abandonnée avant de partir : le navigateur ne repose pas la question.
-    edition = false;
-    regle = enregistree();
-    afficher();
-    location.assign(lien.href);
   });
 
   // Changement venu d'ailleurs : réinitialisation, ou brouillon enregistré dans un autre onglet.

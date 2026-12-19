@@ -50,12 +50,13 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
       })();
     </script>
     <!-- Connexion lente : un bouton touché avant l'arrivée des scripts répond dès qu'ils sont là. Le dernier touché compte, une fois.
-         DOMContentLoaded attend les scripts de la page. Un bouton qu'ils ont retiré entre-temps (demande déjà décidée) ne répond pas. -->
+         DOMContentLoaded attend les scripts de la page. Le script commun arrive avant celui de l'écran : un bouton auquel il a déjà répondu
+         (preventDefault) ne répond pas deux fois. Un bouton qu'ils ont retiré entre-temps (demande déjà décidée) ne répond pas. -->
     <script is:inline>
       (function () {
         var touche = null;
         function retenir(e) {
-          touche = e.target.closest('button[type="button"]') || touche;
+          touche = e.defaultPrevented ? null : e.target.closest('button[type="button"]') || touche;
         }
         document.addEventListener('click', retenir);
         document.addEventListener('DOMContentLoaded', function () {
@@ -101,7 +102,9 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
       import { annoncer, effacerMessage } from '../lib/app/dom';
       import { estVide, lireEtat, reinitialiser, suivre } from '../lib/app/stockage';
 
-      document.querySelector('[data-reinitialiser]')?.addEventListener('click', async () => {
+      document.querySelector('[data-reinitialiser]')?.addEventListener('click', async (e) => {
+        // Répondu : le script de l'en-tête ne rejoue pas ce clic.
+        e.preventDefault();
         const confirme = await demanderConfirmation({
           titre: 'Réinitialiser la démo ?',
           texte: 'Décisions, journal, brouillon de règle et saisie en cours seront effacés de ce navigateur, sans retour possible.',

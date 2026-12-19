@@ -2,6 +2,7 @@
 // Partagé par la file des exceptions et la fiche client.
 import type { Resultat } from '../simulateur';
 import { typo } from '../typo';
+import { protegerDepart } from './confirmation';
 import { demandeParId, utilisateur } from './donnees';
 import { annoncer, effacerMessage } from './dom';
 import { derniereDecision, entreeDecision, lireMotif, motifRequis, peutDecider, type EntreeDecision } from './journal';
@@ -24,6 +25,20 @@ function aide(id: string, choix: Resultat): string {
   return `Vous contredisez la règle ${d.regle}, qui donne « ${d.resultat} » et non « ${choix} ». ${fin}`;
 }
 
+/** Motifs commencés dans une saisie ouverte, dans tous les panneaux de la page : la question de départ n'est posée qu'une fois. */
+const motifsEnCours = () =>
+  [...document.querySelectorAll<HTMLTextAreaElement>('[data-motif]:not([hidden]) textarea')].filter((champ) => champ.value.trim());
+const actualiserDepart = protegerDepart({
+  aPerdre: () => motifsEnCours().length > 0,
+  question: {
+    titre: 'Quitter sans décider ?',
+    texte: "Votre motif n'est pas inscrit au journal. Si vous quittez cette page, il sera perdu.",
+    confirmer: 'Quitter sans décider',
+    annuler: 'Rester sur la page',
+  },
+  abandonner: () => motifsEnCours().forEach((champ) => (champ.value = '')),
+});
+
 /**
  * Branche les boutons `data-choix` d'un panneau. `apres` reçoit l'entrée une fois la décision inscrite au journal.
  * `viser` donne le focus à ce qui remplace le panneau, quand une décision prise ailleurs interrompt la saisie.
@@ -34,8 +49,9 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
   const champ = form.querySelector('textarea')!;
   const erreur = form.querySelector<HTMLElement>('[data-motif-erreur]')!;
   let origine: HTMLButtonElement | null = null;
-  /** Dernière décision connue quand la saisie du motif a commencé. */
-  let decisionAvant: string | undefined;
+  const derniere = () => derniereDecision(lireEtat().journal, id)?.id;
+  /** Dernière décision connue : quand elle change, le motif commencé n'a plus d'objet. */
+  let decisionAvant = derniere();
 
   const signaler = (enErreur: boolean) => {
     erreur.hidden = !enErreur;
@@ -43,11 +59,12 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
     if (enErreur) champ.setAttribute('aria-invalid', 'true');
   };
 
+  /** Le texte reste dans le champ : il revient si la personne rouvre la saisie. */
   const fermer = () => {
     form.hidden = true;
     zone.hidden = false;
-    champ.value = '';
     signaler(false);
+    actualiserDepart();
   };
 
   const decider = (choix: Resultat, motif: string) => {
@@ -71,7 +88,6 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
       return;
     }
     origine = bouton;
-    decisionAvant = derniereDecision(lireEtat().journal, id)?.id;
     effacerMessage();
     form.dataset.pour = choix;
     form.querySelector('[data-motif-aide]')!.textContent = typo(aide(id, choix));
@@ -79,6 +95,7 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
     zone.hidden = true;
     form.hidden = false;
     champ.focus();
+    actualiserDepart();
   });
 
   form.addEventListener('submit', (e) => {
@@ -91,12 +108,17 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
     decider(form.dataset.pour as Resultat, champ.value);
   });
 
-  // Saisie en cours : elle n'a plus d'objet si la démo est réinitialisée ou si la demande est décidée ailleurs.
+  // Motif commencé, saisie ouverte ou refermée : il n'a plus d'objet si la démo est réinitialisée ou si la demande est décidée ailleurs.
   // La réinitialisation est annoncée par le cadre (App.astro), sur tous les écrans.
+  let branche = false;
   suivre((etat) => {
-    if (form.hidden) return;
-    const decidee = derniereDecision(etat.journal, id)?.id !== decisionAvant;
+    // Premier appel : rien ne vient de changer.
+    if (!branche) return;
+    const decidee = derniere() !== decisionAvant;
     if (!decidee && !estVide(etat)) return;
+    decisionAvant = derniere();
+    champ.value = '';
+    if (form.hidden) return;
     const focusPerdu = form.contains(document.activeElement);
     fermer();
     if (decidee && !estVide(etat)) annoncer('attention', 'Saisie interrompue', `${dejaDecidee(id)} Votre saisie n'a pas été inscrite.`);
@@ -108,7 +130,10 @@ export function brancherDecision(panneau: HTMLElement, id: string, apres: (entre
     });
   });
 
+  branche = true;
+
   champ.addEventListener('input', () => {
+    actualiserDepart();
     if (!erreur.hidden && lireMotif(champ.value) !== null) signaler(false);
   });
 

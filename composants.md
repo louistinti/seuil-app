@@ -127,7 +127,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Variantes.** Desktop : ligne de tableau sur 4 colonnes. Mobile : carte empilée, chaque valeur avec son libellé.
 - **États.** Défaut et sélectionnée (contour `--color-accent-default`, `aria-current="true"` sur le bouton) : dessinés. Survol : `--color-bg-subtle`. Focus : règle commune, autour de toute la ligne. Désactivé, erreur : sans objet.
 - **Contenu.** Nom du client (bouton qui couvre la ligne), Badge de priorité, règle et motif, commande, après commande / limite, usage ou dépassement, échéance. Au-delà de la limite : « Dépasse la limite de X € », jamais de pourcentage.
-- **Mouvement.** Une demande traitée se referme en 250 ms et les suivantes prennent sa place. La mise en page est finale tout de suite : seul le rendu glisse. Rien ne bouge quand on filtre, ni si l'appareil demande moins d'animations.
+- **Mouvement.** Une demande traitée se referme en 250 ms et les suivantes prennent sa place. La mise en page est finale tout de suite : seul le rendu glisse. Sur une colonne, les lignes sont coupées au bas de la liste : elles ne passent pas sur le panneau. Rien ne bouge quand on filtre, ni si l'appareil demande moins d'animations.
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-accent-default`, `--color-text-primary`, `--color-text-secondary`, `--radius-lg`, `--text-md-*`, `--text-sm-*`, `--text-xs-*`, `--figure-sm-weight`, `--space-200`.
 - **Sections.** File des exceptions.
 
@@ -147,12 +147,12 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** Tous les écrans.
 
 ### Confirmation
-- **Variantes.** Une seule : question en titre, ce qui serait perdu, bouton qui nomme l'action (« Réinitialiser », « Quitter sans enregistrer »), bouton qui ne perd rien. Les deux ont le même poids : le choix qui efface n'est pas mis en avant. Non dessinée, dérivée de Saisie de motif pour les boutons et de Message pour le fond.
+- **Variantes.** Une seule : question en titre, ce qui serait perdu, bouton qui nomme l'action (« Réinitialiser », « Quitter sans enregistrer », « Quitter sans décider », « Supprimer le brouillon »), bouton qui ne perd rien. Les deux ont le même poids : le choix qui efface n'est pas mis en avant. Non dessinée, dérivée de Saisie de motif pour les boutons et de Message pour le fond.
 - **États.** Fermée, ouverte. Survol, focus : ceux du Bouton. Désactivé, erreur : sans objet.
-- **Règle d'usage.** Avant d'effacer du travail seulement. Dans l'éditeur, jamais quand la règle est inchangée, annulée ou enregistrée.
-- **Comportement.** `<dialog>` natif : le reste de la page est inactif. Le focus va au bouton qui ne perd rien. Échap annule, et le focus revient au bouton ou au lien d'origine. Fermer l'onglet, recharger ou revenir en arrière avec une règle non enregistrée : la question est celle du navigateur, son texte ne se choisit pas.
+- **Règle d'usage.** Avant d'effacer du travail seulement. Dans l'éditeur, jamais quand la règle est inchangée, annulée ou enregistrée. Dans la saisie de motif, jamais quand le champ est vide ou la saisie annulée.
+- **Comportement.** `<dialog>` natif : le reste de la page est inactif. Le focus va au bouton qui ne perd rien. Échap annule, et le focus revient au bouton ou au lien d'origine. Fermer l'onglet, recharger ou revenir en arrière avec une règle non enregistrée ou un motif commencé : la question est celle du navigateur, son texte ne se choisit pas.
 - **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--color-bg-glass` et `--blur-glass` (voile), `--color-text-primary`, `--color-text-secondary`, `--radius-xl`, `--shadow-lg`, `--title-sm-*`, `--space-050`, `--space-100`, `--space-200`, `--space-300`, `--space-1600`, `--grid-mobile-margin`.
-- **Sections.** Tous les écrans pour la réinitialisation, éditeur de règles pour le départ sans enregistrer.
+- **Sections.** Tous les écrans pour la réinitialisation, éditeur de règles pour le départ sans enregistrer et la suppression du brouillon, file et fiche client pour le départ avec un motif commencé.
 
 ### Carte de décision
 - **Variantes.** Les règles ont tranché : « Confirmer » et « Envoyer à l'analyste ». Elles n'ont pas tranché : lien « Décider dans la file ».
@@ -164,14 +164,14 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Variantes.** Client seul, groupe (encours par entité), demande renvoyée depuis la fiche client (résultat des règles et motif du renvoi).
 - **États.** Défaut : dessiné. Saisie du motif : à dériver (voir Saisie de motif). Masqué quand une autre demande est sélectionnée.
 - **Règle d'usage.** Les faits et la règle précèdent les boutons. « Accepter la commande » est en accent seulement si ce choix ne demande pas de motif. En règle 4, les règles n'ont rien recommandé : les deux boutons ont le même poids. Une phrase reliée aux boutons annonce, avant le clic, quand un motif sera demandé.
-- **Comportement.** À la sélection, le focus va sur le titre et une zone `aria-live="polite"` annonce la demande. Après une décision, il va sur la demande suivante, ou sur l'état vide. Si la recherche ou le filtre ne montre plus rien alors que la file n'est pas vide, ils sont effacés.
+- **Comportement.** À la sélection, le focus va sur le titre et une zone `aria-live="polite"` annonce la demande. Après une décision, il va sur la demande suivante, ou sur l'état vide. Si la recherche ou le filtre ne montre plus rien alors que la file n'est pas vide, ils sont effacés. Si le client cherché est dans la file mais caché par le filtre, l'écran le dit et propose « Ouvrir la demande de X » (à dériver : Bouton secondaire).
 - **Tokens.** Ceux de Carte de chiffre, Bloc règle et Bouton, `--title-md-*`, `--space-250`.
 - **Sections.** File des exceptions.
 
 ### Saisie de motif
 - **Variantes.** Une seule : phrase qui rappelle ce que la règle a établi, champ de 3 lignes, bouton de confirmation et « Annuler ».
 - **États.** Défaut, focus, erreur : ceux du Champ texte. Erreur : « Écrivez un motif d'au moins 10 caractères. », `role="alert"`, focus rendu au champ. Désactivé : sans objet, le bouton reste actif et l'erreur explique.
-- **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règle 4. Échap ou « Annuler » rend le focus au bouton d'origine. Une décision ou une réinitialisation faite dans un autre onglet referme la saisie : le focus va au bouton d'origine, ou à ce qui l'a remplacé.
+- **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règle 4. Échap ou « Annuler » rend le focus au bouton d'origine et garde le texte, qui revient à la réouverture. Quitter la page avec un motif commencé demande une confirmation. Une décision ou une réinitialisation faite dans un autre onglet referme la saisie et efface le texte : le focus va au bouton d'origine, ou à ce qui l'a remplacé.
 - **Tokens.** `--color-bg-subtle`, `--color-border-strong`, `--color-text-primary`, `--color-state-danger-text`, `--radius-md`, `--text-sm-*`, `--text-xs-*`, `--space-100`, `--space-150`, `--space-200`.
 - **Sections.** File des exceptions, fiche client.
 
@@ -184,7 +184,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 
 ### Carte de règle
 - **Variantes.** Lecture seule (règles 1, 3 et 4), modifiable (règle 2).
-- **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle publiée : à dériver (étiquette et bouton « Modifier »). Survol et focus des blocs : ceux du Rédacteur de règle.
+- **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle publiée : à dériver (étiquette et bouton « Modifier »). Avec un brouillon, la règle publiée reste écrite sous les blocs, et « Revenir à la règle publiée » supprime le brouillon après confirmation. Survol et focus des blocs : ceux du Rédacteur de règle.
 - **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles, sur la demande de chaque client. L'écran s'ouvre en lecture. « Brouillon non publié », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Publier » qu'avec un brouillon ou une modification.
 - **Tokens.** Ceux des blocs du Rédacteur de règle, `--color-accent-default`, `--radius-sm`, `--radius-full`, `--space-400`.
 - **Sections.** Éditeur de règles.

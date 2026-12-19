@@ -135,3 +135,116 @@ test.describe('quitter une règle modifiée', () => {
     await expect(seuilRetard(page).locator('option:checked')).toHaveText('60 jours');
   });
 });
+
+test.describe('motif en cours de saisie', () => {
+  const MOTIF = 'Virement reçu ce matin, retard soldé.';
+  const champ = (page: Page) => page.locator('[data-motif]:visible').getByLabel('Motif de votre décision');
+  const choisir = (page: Page, name: string) => page.locator('[data-panneau]:visible').getByRole('button', { name, exact: true }).click();
+  const versFiche = (page: Page) => page.locator('[data-panneau]:visible').getByRole('link', { name: 'Voir la fiche client' });
+
+  async function ecrireMotif(page: Page) {
+    await page.goto('/exceptions');
+    await choisir(page, 'Refuser');
+    await champ(page).fill(MOTIF);
+  }
+
+  for (const [geste, fermer] of [
+    ['« Annuler »', (page: Page) => bouton(page, 'Annuler').click()],
+    ['Échap', (page: Page) => champ(page).press('Escape')],
+  ] as const) {
+    test(`${geste} referme la saisie et garde le texte`, async ({ page }) => {
+      await ecrireMotif(page);
+      await fermer(page);
+      await expect(champ(page)).toHaveCount(0);
+      await choisir(page, 'Refuser');
+      await expect(champ(page)).toHaveValue(MOTIF);
+    });
+  }
+
+  test('le texte gardé ne passe pas à une autre demande, et une réinitialisation l’efface', async ({ page }) => {
+    await ecrireMotif(page);
+    await champ(page).press('Escape');
+    await page.locator('table').getByRole('button', { name: 'Groupe Orvelle' }).click();
+    await choisir(page, 'Refuser');
+    await expect(champ(page)).toHaveValue('');
+    // Une décision, pour que la réinitialisation ait quelque chose à effacer.
+    await champ(page).fill('Limite du groupe dépassée.');
+    await bouton(page, 'Confirmer le refus').click();
+
+    await bouton(page, 'Réinitialiser la démo').click();
+    await bouton(page, 'Réinitialiser').click();
+    await page.locator('table').getByRole('button', { name: 'Fonderie Brévanne' }).click();
+    await choisir(page, 'Refuser');
+    await expect(champ(page)).toHaveValue('');
+  });
+
+  test('une réinitialisation efface le texte gardé même si rien n’a été décidé', async ({ page }) => {
+    await ecrireMotif(page);
+    await champ(page).press('Escape');
+    await bouton(page, 'Réinitialiser la démo').click();
+    await bouton(page, 'Réinitialiser').click();
+    await choisir(page, 'Refuser');
+    await expect(champ(page)).toHaveValue('');
+  });
+
+  test('un lien demande d’abord, et « Rester sur la page » garde le texte', async ({ page }) => {
+    await ecrireMotif(page);
+    await versFiche(page).click();
+    await expect(confirmation(page)).toHaveAccessibleName(/^Quitter sans décider\s\?$/);
+    await bouton(page, 'Rester sur la page').click();
+    await expect(page).toHaveURL(/\/exceptions$/);
+    await expect(champ(page)).toHaveValue(MOTIF);
+    await expect(versFiche(page)).toBeFocused();
+  });
+
+  test('deux motifs commencés : une seule question, puis la page demandée', async ({ page }) => {
+    const natifs = avertissements(page);
+    await ecrireMotif(page);
+    await page.locator('table').getByRole('button', { name: 'Groupe Orvelle' }).click();
+    await choisir(page, 'Refuser');
+    await champ(page).fill(MOTIF);
+    await versFiche(page).click();
+    await bouton(page, 'Quitter sans décider').click();
+    await expect(page).toHaveURL(/\/clients\/orvelle$/);
+    expect(natifs).toEqual([]);
+  });
+
+  test('la fiche client pose la même question', async ({ page }) => {
+    await page.goto('/clients/trehault');
+    await bouton(page, "Envoyer à l'analyste").click();
+    await champ(page).fill(MOTIF);
+    await page.getByRole('navigation').getByRole('link', { name: 'Journal' }).click();
+    await expect(confirmation(page)).toHaveAccessibleName(/^Quitter sans décider\s\?$/);
+  });
+
+  test('recharger la page : le navigateur avertit, puis se tait une fois la décision inscrite', async ({ page }) => {
+    const natifs = avertissements(page);
+    await ecrireMotif(page);
+    await page.evaluate(() => location.reload());
+    await expect.poll(() => natifs).toEqual(['beforeunload']);
+    await expect(champ(page)).toHaveValue(MOTIF);
+    await bouton(page, 'Confirmer le refus').click();
+    await page.reload();
+    await expect(page.locator('table').getByRole('button')).toHaveCount(2);
+    expect(natifs).toEqual(['beforeunload']);
+  });
+
+  for (const [cas, agir] of [
+    ['rien n’est écrit', async (page: Page) => {
+      await page.goto('/exceptions');
+      await choisir(page, 'Refuser');
+    }],
+    ['la saisie est annulée', async (page: Page) => {
+      await ecrireMotif(page);
+      await bouton(page, 'Annuler').click();
+    }],
+  ] as const) {
+    test(`aucune question quand ${cas}`, async ({ page }) => {
+      const natifs = avertissements(page);
+      await agir(page);
+      await versFiche(page).click();
+      await expect(page).toHaveURL(/\/clients\/brevanne$/);
+      expect(natifs).toEqual([]);
+    });
+  }
+});
