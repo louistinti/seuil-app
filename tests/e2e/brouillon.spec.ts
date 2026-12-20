@@ -1,10 +1,10 @@
-// Un brouillon enregistré ne cache pas la règle publiée : elle reste écrite, et un bouton y ramène.
+// Un brouillon enregistré ne cache pas la règle en place : elle reste écrite, et un bouton y ramène.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const bouton = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const publiee = (page: Page) => page.locator('[data-publiee]');
-const revenir = (page: Page) => bouton(page, 'Revenir à la règle publiée');
+const revenir = (page: Page) => bouton(page, 'Revenir à la règle en place');
 
 async function enregistrerBrouillon(page: Page) {
   await page.goto('/regles');
@@ -14,7 +14,7 @@ async function enregistrerBrouillon(page: Page) {
   await page.reload();
 }
 
-test('sans brouillon, la carte montre la règle publiée : rien à rappeler', async ({ page }) => {
+test('sans brouillon, la carte montre la règle en place : rien à rappeler', async ({ page }) => {
   await page.goto('/regles');
   await expect(bouton(page, 'Modifier')).toBeVisible();
   await expect(publiee(page)).toBeHidden();
@@ -24,7 +24,7 @@ test('sans brouillon, la carte montre la règle publiée : rien à rappeler', as
 test('avec un brouillon, la règle qui décide reste écrite, en lecture comme en modification', async ({ page }) => {
   await enregistrerBrouillon(page);
   await expect(page.locator('[data-blocs]')).toContainText('60 jours');
-  await expect(publiee(page)).toContainText(/Règle publiée, celle qui décide\s: si .*30\sjours, alors Acceptée\./);
+  await expect(publiee(page)).toContainText(/Règle en place, celle qui décide\s: si .*30\sjours, alors Acceptée\./);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   if (page.viewportSize()!.width < 768) expect((await revenir(page).boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -34,16 +34,16 @@ test('avec un brouillon, la règle qui décide reste écrite, en lecture comme e
   await expect(revenir(page)).toBeHidden();
 });
 
-test('revenir à la règle publiée demande d’abord : « Garder le brouillon » ne change rien', async ({ page }) => {
+test('revenir à la règle en place demande d’abord : « Garder le brouillon » ne change rien', async ({ page }) => {
   await enregistrerBrouillon(page);
   await revenir(page).click();
-  await expect(page.getByRole('dialog')).toHaveAccessibleName(/^Revenir à la règle publiée\s\?$/);
+  await expect(page.getByRole('dialog')).toHaveAccessibleName(/^Revenir à la règle en place\s\?$/);
   await bouton(page, 'Garder le brouillon').click();
   await expect(revenir(page)).toBeFocused();
   await expect(page.locator('[data-blocs]')).toContainText('60 jours');
 });
 
-test('le brouillon supprimé, la règle publiée reprend sa place et le journal le dit', async ({ page }) => {
+test('le brouillon supprimé, la règle en place reprend sa place et le journal le dit', async ({ page }) => {
   await enregistrerBrouillon(page);
   await revenir(page).click();
   await bouton(page, 'Supprimer le brouillon').click();
@@ -66,9 +66,9 @@ test('en modification, sur une colonne, l’effet se lit dans la carte, sans dé
     await expect(resume).toBeHidden();
     return;
   }
-  await expect(resume).toHaveText('Aucune décision ne change par rapport aux règles publiées.');
+  await expect(resume).toHaveText('Aucune décision ne change par rapport aux règles en place.');
   await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
-  await expect(resume).toHaveText('1 décision sur 5 change par rapport aux règles publiées.');
+  await expect(resume).toHaveText('1 décision sur 5 change par rapport aux règles en place.');
   await expect(resume).toBeInViewport({ ratio: 1 });
   await bouton(page, 'Annuler').click();
   await expect(resume).toBeHidden();
@@ -89,7 +89,7 @@ test('la phrase qui annonce un changement passe en orange, et redevient neutre s
   const seuil = page.getByRole('combobox', { name: 'Seuil, condition 1' });
   const publie = await seuil.inputValue();
   await seuil.selectOption('limite_110');
-  await expect(phrase).toHaveText('1 décision sur 5 change par rapport aux règles publiées.');
+  await expect(phrase).toHaveText('1 décision sur 5 change par rapport aux règles en place.');
   await expect(phrase).toHaveCSS('color', orange);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await seuil.selectOption(publie);

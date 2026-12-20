@@ -67,8 +67,6 @@ En règle 4, il n'y a pas de recommandation : l'écran ne met aucun choix en ava
 
 La table est définie à un seul endroit, `politique.motif_requis` dans `src/data/app.json`. La ligne de la règle 3 est une proposition, à confirmer.
 
-Une décision peut être annulée juste après, depuis le message qui la confirme. L'entrée d'origine reste au journal, une nouvelle entrée dit qu'elle est annulée, et la demande revient à son état d'avant.
-
 ## Taux de traitement de bout en bout
 
 Part des demandes reçues qui sont tranchées par les règles 1 et 2, sans renvoi à l'analyste.

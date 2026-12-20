@@ -259,17 +259,17 @@ test.describe('éditeur de règles', () => {
     await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
     await expect(page.getByRole('combobox', { name: 'Seuil, condition 1' })).toBeFocused();
     await expect(orvelle).toContainText('Acceptée');
-    await expect(orvelle).toContainText("Avec les règles publiées : envoyée à l'analyste, règle 3.");
+    await expect(orvelle).toContainText("Avec les règles en place : envoyée à l'analyste, règle 3.");
     await expect(page.locator('[data-lignes] li', { hasText: 'Négoce Tréhault' })).toContainText('Refusée');
-    await expect(page.locator('[data-resume-test]').getByText('1 décision sur 5 change par rapport aux règles publiées.')).toBeVisible();
+    await expect(page.locator('[data-resume-test]').getByText('1 décision sur 5 change par rapport aux règles en place.')).toBeVisible();
     expect(await axe(page)).toEqual([]);
 
-    await expect(page.getByRole('button', { name: 'Publier' }).first()).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Demander la validation' }).first()).toBeHidden();
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     await expect(page.getByRole('button', { name: 'Modifier' })).toBeFocused();
     await expect(page.getByText('Brouillon enregistré', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Publier' }).first().click();
-    await expect(page.getByRole('status').filter({ hasText: "la règle n'est pas publiée" })).toBeVisible();
+    await page.getByRole('button', { name: 'Demander la validation' }).first().click();
+    await expect(page.getByRole('status').filter({ hasText: "la règle en place ne change pas" })).toBeVisible();
 
     await page.getByRole('link', { name: "Voir l'historique" }).click();
     await expect(page.locator('[data-entrees] > li')).toHaveCount(2);
@@ -278,7 +278,7 @@ test.describe('éditeur de règles', () => {
     expect(await compteurs(page)).toEqual(['3', '2', '1']);
   });
 
-  test('ajouter puis retirer une condition, annuler rend la règle publiée', async ({ page }) => {
+  test('ajouter puis retirer une condition, annuler rend la règle en place', async ({ page }) => {
     await page.goto('/regles');
     await page.getByRole('button', { name: 'Modifier' }).click();
     await page.getByRole('button', { name: 'Ajouter une condition' }).click();
@@ -290,7 +290,7 @@ test.describe('éditeur de règles', () => {
     await expect(page.locator('[data-lignes] li', { hasText: 'Menuiseries Valdorre' })).toContainText("Envoyée à l'analyste");
     await page.getByRole('button', { name: 'Annuler' }).click();
     await expect(page.locator('[data-lignes] li', { hasText: 'Menuiseries Valdorre' })).toContainText('Acceptée');
-    await expect(page.getByText('Règle publiée', { exact: true })).toBeVisible();
+    await expect(page.getByText('Règle en place', { exact: true })).toBeVisible();
   });
 });
 

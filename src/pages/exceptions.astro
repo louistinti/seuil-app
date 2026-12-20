@@ -88,7 +88,7 @@ const filtres = [
 </App>
 
 <script>
-  import { annulation, brancherDecision, dejaDecidee } from '../lib/app/decision-dom';
+  import { brancherDecision, dejaDecidee } from '../lib/app/decision-dom';
   import { demandeParId } from '../lib/app/donnees';
   import { annoncer, effacerMessage, oublierDansAdresse } from '../lib/app/dom';
   import { compteurs, correspond, file, resumeFile, suggestions, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
@@ -248,25 +248,12 @@ const filtres = [
     afficher();
   };
 
-  /** Demande revenue dans la file : la montrer, même si la vue la cachait. */
-  const remontrer = (id: string) => {
-    if (!visibles().some((d) => d.id === id)) {
-      filtre = 'toutes';
-      recherche.value = '';
-      oublierDansAdresse('client');
-    }
-    selection = id;
-    afficher();
-    viserTitre();
-  };
-
   const apres = (entree: EntreeDecision) => {
     enchainer();
     annoncer(
       'reussite',
       `Commande de ${entree.client} ${entree.decision === 'Acceptée' ? 'acceptée' : 'refusée'}`,
       "Décision inscrite au journal. Démonstration : rien n'est envoyé.",
-      annulation(entree, () => remontrer(entree.demande)),
     );
     viserTitre();
   };

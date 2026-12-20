@@ -81,7 +81,6 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
         </div>
         <div class="message-app si-pret">
           <p role="status" data-message></p>
-          <button type="button" data-message-action hidden></button>
           <button type="button" aria-label="Fermer le message" data-message-fermer hidden><Icone nom="fermer" /></button>
         </div>
         <div class="si-pret"><slot /></div>
@@ -100,7 +99,7 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
 
     <script>
       import { demanderConfirmation } from '../lib/app/confirmation';
-      import { annoncer, effacerMessage } from '../lib/app/dom';
+      import { annoncer, effacerMessage, surveillerMessage } from '../lib/app/dom';
       import { estVide, lireEtat, reinitialiser, suivre } from '../lib/app/stockage';
 
       document.querySelector('[data-reinitialiser]')?.addEventListener('click', async (e) => {
@@ -117,6 +116,8 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
         annoncer('reussite', 'Démo réinitialisée', 'Décisions, journal et brouillon de règle sont effacés de ce navigateur.');
         window.scrollTo({ top: 0 });
       });
+
+      surveillerMessage();
 
       // Réinitialisation venue d'un autre onglet : l'écran change seul, il faut le dire. Faite ici, le message ci-dessus remplace celui-ci.
       let vide = estVide(lireEtat());

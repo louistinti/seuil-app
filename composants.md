@@ -140,11 +140,12 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** Liste des clients.
 
 ### Message
-- **Variantes.** Réussite (vert, coche) : l'action est faite, même si la décision est un refus. Échec (rouge, alerte) : l'action n'a pas abouti. Attention (orange, alerte) : quelque chose a changé dans un autre onglet. Information (neutre) : il n'y avait rien à faire. Titre en gras qui dit l'issue à lui seul, précision en dessous. Après une décision, bouton « Annuler » de 44 px, à dériver. Bordure de 2 px et icône sur une pastille de 40 px, sauf pour l'information.
-- **États.** Vide : la zone `role="status"` reste dans la page, sans place. Affiché : `position: sticky` en haut de la fenêtre, bouton « Fermer le message » de 44 px.
-- **Comportement.** Reste visible pendant le défilement, jusqu'à ce qu'on le ferme, qu'un autre le remplace ou qu'on ouvre une autre demande. « Annuler » remet la demande dans son état d'avant, y remet le focus et ajoute une entrée au journal ; si la demande a changé dans un autre onglet, rien n'est annulé et l'écran le dit. Un message venu d'un autre onglet nomme ce qui a changé : le client de la demande décidée (que son motif soit commencé ou non), ou la démo réinitialisée. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
+- **Variantes.** Réussite (vert, coche) : l'action est faite, même si la décision est un refus. Échec (rouge, alerte) : l'action n'a pas abouti. Attention (orange, alerte) : quelque chose a changé dans un autre onglet. Information (neutre) : il n'y avait rien à faire. Titre en gras qui dit l'issue à lui seul, précision en dessous. Bordure de 2 px et icône sur une pastille de 40 px, sauf pour l'information.
+- **États.** Vide : la zone `role="status"` reste dans la page, sans place. Affiché : `position: fixed` en haut de la fenêtre, au-dessus de la page, qui ne bouge pas, bouton « Fermer le message » de 44 px.
+- **Règle d'usage.** Une information seulement : aucune action dans le message, sauf le fermer.
+- **Comportement.** Part seul au bout de 4 secondes, ou avant si on le ferme, si un autre le remplace ou si on ouvre une autre demande. Le compte attend tant que la souris ou le focus est dessus, et tant que l'onglet est caché. Un message venu d'un autre onglet nomme ce qui a changé : le client de la demande décidée (que son motif soit commencé ou non), ou la démo réinitialisée. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
 - **Mouvement.** Réussite seulement : la coche se dessine en 250 ms, 150 ms après l'affichage. Aucun si l'appareil demande moins d'animations.
-- **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--color-state-success-*`, `--color-state-danger-*`, `--color-state-warning-*`, `--color-bg-page` (icône sur la pastille), `--radius-md`, `--radius-full`, `--space-500`, `--target-min`, `--text-md-*`, `--text-sm-*`.
+- **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--color-state-success-*`, `--color-state-danger-*`, `--color-state-warning-*`, `--color-bg-page` (icône sur la pastille), `--radius-md`, `--radius-full`, `--shadow-lg`, `--grid-mobile-margin`, `--space-500`, `--target-min`, `--text-md-*`, `--text-sm-*`.
 - **Sections.** Tous les écrans.
 
 ### Confirmation
@@ -177,16 +178,16 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** File des exceptions, fiche client.
 
 ### Entrée de journal
-- **Variantes.** Décision (recommandation des règles, règle citée et conditions, décision prise, motif), action sur une règle (brouillon enregistré ou supprimé, validation demandée, règle en toutes lettres), décision annulée (à dériver : même mise en page).
-- **États.** Statique : une entrée ne se modifie pas. Une décision annulée reste au journal, avec « Annulée ensuite ». État vide du journal : phrase et lien vers la file.
+- **Variantes.** Décision (recommandation des règles, règle citée et conditions, décision prise, motif), action sur une règle (brouillon enregistré ou supprimé, validation demandée, règle en toutes lettres).
+- **États.** Statique : une entrée ne se modifie pas. État vide du journal : phrase et lien vers la file.
 - **Contenu.** Toujours qui et quand. En règle 4, la recommandation est « Aucune, les règles n'ont pas tranché ». Le titre du motif dit si la décision va contre la règle.
 - **Tokens.** Ceux de Carte de chiffre et de Badge d'état, `--text-sm-*`, `--text-xs-*`, `--color-text-secondary`, `--space-200`, `--space-300`.
 - **Sections.** Journal d'audit.
 
 ### Carte de règle
 - **Variantes.** Lecture seule (règles 1, 3 et 4), modifiable (règle 2).
-- **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle publiée : à dériver (étiquette et bouton « Modifier »). Avec un brouillon, la règle publiée reste écrite sous les blocs, et « Revenir à la règle publiée » supprime le brouillon après confirmation. Survol et focus des blocs : ceux du Rédacteur de règle.
-- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles, sur la demande de chaque client. L'écran s'ouvre en lecture. « Brouillon non publié », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Publier » que s'il peut aboutir : brouillon enregistré, hors modification, validation pas encore demandée. Sur une colonne, « Publier » est aussi dans la carte : après « Enregistrer », celui du haut est hors de vue. Pendant une modification, une phrase rappelle que le pire retard sur 12 mois ne compte que les factures réglées. Sur une colonne, la phrase qui résume le test est répétée sous les blocs. Elle passe en orange (`--color-state-warning-text`) dès qu'une décision change.
+- **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle en place : à dériver (étiquette et bouton « Modifier »). Avec un brouillon, la règle en place reste écrite sous les blocs, et « Revenir à la règle en place » supprime le brouillon après confirmation. Survol et focus des blocs : ceux du Rédacteur de règle.
+- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles, sur la demande de chaque client. L'écran s'ouvre en lecture. « Brouillon à valider », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Demander la validation » que s'il peut aboutir : brouillon enregistré, hors modification, validation pas encore demandée. Sur une colonne, « Demander la validation » est aussi dans la carte : après « Enregistrer », celui du haut est hors de vue. Pendant une modification, une phrase rappelle que le pire retard sur 12 mois ne compte que les factures réglées. Sur une colonne, la phrase qui résume le test est répétée sous les blocs. Elle passe en orange (`--color-state-warning-text`) dès qu'une décision change.
 - **Tokens.** Ceux des blocs du Rédacteur de règle, `--color-accent-default`, `--radius-sm`, `--radius-full`, `--space-400`.
 - **Sections.** Éditeur de règles.
 

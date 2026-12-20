@@ -34,21 +34,7 @@ export interface EntreeRegle {
   texte: string;
 }
 
-/** Décision annulée. L'entrée d'origine reste au journal : celle-ci dit qu'elle ne compte plus. */
-export interface EntreeAnnulation {
-  type: 'annulation';
-  id: string;
-  quand: string;
-  auteur: string;
-  demande: string;
-  client: string;
-  montant: number;
-  /** Identifiant de l'entrée annulée, et ce qu'elle décidait. */
-  annule: string;
-  decision: Resultat;
-}
-
-export type Entree = EntreeDecision | EntreeRegle | EntreeAnnulation;
+export type Entree = EntreeDecision | EntreeRegle;
 
 export const MOTIF_MIN = 10;
 export const ERREUR_MOTIF = `Écrivez un motif d'au moins ${MOTIF_MIN} caractères.`;
@@ -113,25 +99,10 @@ export function entreeRegle(action: EntreeRegle['action'], texte: string, auteur
   return { type: 'regle', id: `regle-${quand.getTime()}`, quand: quand.toISOString(), auteur, action, texte };
 }
 
-export function entreeAnnulation({ id, demande, client, montant, decision }: EntreeDecision, auteur: string, quand: Date): EntreeAnnulation {
-  return { type: 'annulation', id: `annulation-${quand.getTime()}`, quand: quand.toISOString(), auteur, demande, client, montant, annule: id, decision };
+/** Dernière décision prise par une personne sur une demande. */
+export function derniereDecision(journal: Entree[], demande: string): EntreeDecision | undefined {
+  return journal.findLast((e): e is EntreeDecision => e.type === 'decision' && e.demande === demande);
 }
-
-/** Les décisions qui comptent : celles qu'aucune entrée suivante n'annule. */
-export function decisionsEnVigueur(journal: Entree[]): EntreeDecision[] {
-  const prises: EntreeDecision[] = [];
-  for (const e of journal) {
-    if (e.type === 'decision') prises.push(e);
-    if (e.type !== 'annulation') continue;
-    const i = prises.findLastIndex((p) => p.id === e.annule);
-    if (i >= 0) prises.splice(i, 1);
-  }
-  return prises;
-}
-
-/** Dernière décision prise par une personne sur une demande, sans compter celles qui ont été annulées. */
-export const derniereDecision = (journal: Entree[], demande: string): EntreeDecision | undefined =>
-  decisionsEnVigueur(journal).findLast((e) => e.demande === demande);
 
 /** Une demande se décide une fois. Envoyée à l'analyste par une personne, elle attend encore son accord ou son refus. */
 export function peutDecider(demande: string, choix: Resultat, journal: Entree[]): boolean {

@@ -2,7 +2,7 @@
 // Fonctions pures, déduites des demandes et du journal. Aucune règle de décision ici : elles sont dans decider().
 import { affichageUsage, euros, pourcentage, type Decision } from '../simulateur';
 import { demandes as toutesLesDemandes, type Demande } from './donnees';
-import { decisionsEnVigueur, derniereDecision, type Entree } from './journal';
+import { derniereDecision, type Entree } from './journal';
 
 export type Filtre = 'toutes' | 'haute' | 'groupes';
 
@@ -68,8 +68,7 @@ export interface Taux {
 
 /** Taux de traitement de bout en bout : demandes tranchées par les règles 1 et 2, sans renvoi à l'analyste ÷ demandes reçues. */
 export function tauxBoutEnBout(journal: Entree[], demandes: Demande[] = toutesLesDemandes): Taux {
-  const decisions = decisionsEnVigueur(journal);
-  const tranchees = demandes.filter((d) => d.decision.regle <= 2 && !decisions.some((e) => e.demande === d.id && e.decision === ENVOYEE)).length;
+  const tranchees = demandes.filter((d) => d.decision.regle <= 2 && !journal.some((e) => e.type === 'decision' && e.demande === d.id && e.decision === ENVOYEE)).length;
   const recues = demandes.length;
   return { tranchees, recues, affichage: recues === 0 ? 'Sans objet' : pourcentage(Math.round((tranchees * 1000) / recues)) };
 }

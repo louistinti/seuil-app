@@ -42,7 +42,7 @@ const filtres = [
 
 <script>
   import { badge } from '../lib/app/dom';
-  import { decisionsEnVigueur, moment, type Entree } from '../lib/app/journal';
+  import { moment, type Entree } from '../lib/app/journal';
   import { lireEtat, suivre } from '../lib/app/stockage';
   import { euros } from '../lib/simulateur';
   import { typo } from '../lib/typo';
@@ -56,8 +56,8 @@ const filtres = [
   const correspond = (e: Entree, f: Filtre) => f === 'toutes' || (f === 'regles' ? e.type === 'regle' : e.type === 'decision' && e.contredit);
 
   // textContent partout : le motif est saisi librement.
-  const dessiner = (e: Entree, enVigueur: Entree[]): Node => {
-    const noeud = $<HTMLTemplateElement>(`[data-modele="${e.type === 'decision' ? 'decision' : 'regle'}"]`).content.cloneNode(true) as DocumentFragment;
+  const dessiner = (e: Entree): Node => {
+    const noeud = $<HTMLTemplateElement>(`[data-modele="${e.type}"]`).content.cloneNode(true) as DocumentFragment;
     const champ = (nom: string) => noeud.querySelector<HTMLElement>(`[data-champ="${nom}"]`)!;
     champ('auteur').textContent = e.auteur;
     champ('quand').textContent = moment(e.quand);
@@ -67,15 +67,9 @@ const filtres = [
       champ('texte').textContent = typo(e.texte);
       return noeud;
     }
-    if (e.type === 'annulation') {
-      champ('titre').textContent = `Décision annulée : ${e.client}, commande de ${euros(e.montant)}`;
-      champ('texte').textContent = `« ${e.decision} » ne compte plus : la demande est revenue à son état d'avant.`;
-      return noeud;
-    }
     champ('titre').textContent = `${e.client}, commande de ${euros(e.montant)}`;
     champ('recommandation').append(e.recommandation ? badge(e.recommandation) : "Aucune, les règles n'ont pas tranché");
     champ('decision').append(badge(e.decision));
-    if (!enVigueur.includes(e)) champ('decision').append('Annulée ensuite');
     champ('regle').textContent = [e.regle === 4 ? 'Par défaut' : `Règle ${e.regle}`, ...e.conditions].join('. ');
     champ('bloc-motif').hidden = !e.motif;
     champ('motif-titre').textContent = e.contredit ? 'Motif, décision contre la règle' : 'Motif';
@@ -85,9 +79,8 @@ const filtres = [
 
   const afficher = () => {
     const entrees = lireEtat().journal.toReversed();
-    const enVigueur: Entree[] = decisionsEnVigueur(lireEtat().journal);
     const montrees = entrees.filter((e) => correspond(e, filtre));
-    $('[data-entrees]').replaceChildren(...montrees.map((e) => dessiner(e, enVigueur)));
+    $('[data-entrees]').replaceChildren(...montrees.map(dessiner));
     $('[data-entrees]').hidden = montrees.length === 0;
     $('[data-vide]').hidden = entrees.length > 0;
     $('[data-filtres]').hidden = entrees.length === 0;

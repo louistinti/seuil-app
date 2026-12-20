@@ -202,7 +202,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
 </App>
 
 <script>
-  import { annulation, brancherDecision } from '../../lib/app/decision-dom';
+  import { brancherDecision } from '../../lib/app/decision-dom';
   import { annoncer, badge } from '../../lib/app/dom';
   import { suiteVerdict } from '../../lib/app/fiche';
   import { derniereDecision, moment, type EntreeDecision } from '../../lib/app/journal';
@@ -215,9 +215,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   if (carte.querySelector('[data-motif]')) {
     const viserDecision = () => $('[data-suite-texte]').focus();
     const apres = (entree: EntreeDecision) => {
-      const annuler = annulation(entree, () => $('[data-choix]').focus());
-      if (entree.decision === "Envoyée à l'analyste") annoncer('reussite', 'Demande ajoutée à la file des exceptions', "Motif inscrit au journal. Démonstration : rien n'est envoyé.", annuler);
-      else annoncer('reussite', 'Décision inscrite au journal', "Démonstration : rien n'est envoyé.", annuler);
+      if (entree.decision === "Envoyée à l'analyste") annoncer('reussite', 'Demande ajoutée à la file des exceptions', "Motif inscrit au journal. Démonstration : rien n'est envoyé.");
+      else annoncer('reussite', 'Décision inscrite au journal', "Démonstration : rien n'est envoyé.");
       viserDecision();
     };
     brancherDecision(carte, id, apres, viserDecision);
