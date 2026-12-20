@@ -31,7 +31,14 @@ test.use({
   launchOptions: { args: ['--disable-partial-raster'] },
 });
 
-test.beforeEach(({ page }) => page.clock.setFixedTime(new Date('2026-12-16T10:30:00+01:00')));
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-16T10:30:00+01:00'));
+  // Le message part au bout de 4 s : ici il reste, sinon la capture dépend de la vitesse de la machine.
+  await page.addInitScript(() => {
+    const minuterie = window.setTimeout;
+    window.setTimeout = ((f: TimerHandler, delai?: number, ...args: unknown[]) => (delai === 4000 ? 0 : minuterie(f, delai, ...args))) as typeof window.setTimeout;
+  });
+});
 
 test.describe('file des exceptions', () => {
   test.beforeEach(({ page }) => ouvrir(page, '/exceptions'));
@@ -128,7 +135,7 @@ test('éditeur de règles : au repos, seuil modifié, brouillon enregistré, his
   await capturer(page, 'regles');
   await page.getByRole('button', { name: 'Modifier' }).click();
   await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
-  await expect(page.locator('[data-resume-test]').getByText('1 décision sur 5 change par rapport aux règles publiées.')).toBeVisible();
+  await expect(page.locator('[data-resume-test]').getByText('1 décision sur 5 change par rapport aux règles en place.')).toBeVisible();
   await capturer(page, 'regles-modifiees');
   await page.getByRole('button', { name: 'Enregistrer' }).click();
   await expect(page.getByText('Brouillon enregistré', { exact: true })).toBeVisible();

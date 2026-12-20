@@ -345,14 +345,14 @@ describe('éditeur de règles', () => {
   it('brouillon assoupli à la limite × 1,10 : Orvelle passe, le refus de Tréhault tient', () => {
     const lignes = testerBrouillon(modifier(reglePubliee, 0, 'seuil', 'limite_110'));
     expect(lignes.map((l) => l.resultat)).toEqual(['Acceptée', 'Refusée', 'Acceptée', "Envoyée à l'analyste", "Envoyée à l'analyste"]);
-    expect(lignes[2].avant).toBe("Avec les règles publiées : envoyée à l'analyste, règle 3.");
-    expect(resumeTest(lignes)).toBe('1 décision sur 5 change par rapport aux règles publiées.');
+    expect(lignes[2].avant).toBe("Avec les règles en place : envoyée à l'analyste, règle 3.");
+    expect(resumeTest(lignes)).toBe('1 décision sur 5 change par rapport aux règles en place.');
   });
 
   it('brouillon sans condition sur la limite : le test montre qu’un client sans limite serait accepté', () => {
     const lignes = testerBrouillon(modifier(reglePubliee, 0, 'mesure', 'retard_en_cours'));
     expect(lignes.filter((l) => l.change).map((l) => [l.id, l.resultat])).toEqual([['orvelle', 'Acceptée'], ['haut-lauzet', 'Acceptée']]);
-    expect(resumeTest(lignes)).toBe('2 décisions sur 5 changent par rapport aux règles publiées.');
+    expect(resumeTest(lignes)).toBe('2 décisions sur 5 changent par rapport aux règles en place.');
   });
 
   it('brouillon durci (aucun retard sur 12 mois) : Valdorre part chez l’analyste, par défaut', () => {
@@ -385,7 +385,7 @@ describe('éditeur de règles', () => {
     expect(etatBrouillon(brouillon, [...demandee, entreeRegle('Brouillon enregistré', texteRegle(brouillon), 'Test', DATE)])).toBe('non_publie');
   });
 
-  it('ajouter et retirer une condition ; celles de la règle publiée ne se retirent pas', () => {
+  it('ajouter et retirer une condition ; celles de la règle en place ne se retirent pas', () => {
     const avec = ajouterCondition(reglePubliee);
     expect(avec.conditions).toHaveLength(4);
     expect(retirerCondition(avec, 3)).toEqual(reglePubliee);

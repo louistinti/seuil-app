@@ -1,6 +1,6 @@
 ---
 // Éditeur de règles : les 4 règles en blocs, la règle 2 modifiable, son test sur la demande de chaque client, la gouvernance.
-// Les écrans continuent d'appliquer les règles publiées : un brouillon ne décide rien.
+// Les écrans continuent d'appliquer les règles en place : un brouillon ne décide rien.
 import App from '../layouts/App.astro';
 import Etiquette from '../components/Etiquette.astro';
 import Icone from '../components/Icone.astro';
@@ -17,12 +17,12 @@ const definitions = textes.choix;
 const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 ---
 
-<App titre="Règles de décision" description="Les 4 règles de la politique de crédit, en blocs modifiables, testées avant publication. Données fictives." ecran="regles">
+<App titre="Règles de décision" description="Les 4 règles de la politique de crédit, en blocs modifiables, testées avant leur mise en place. Données fictives." ecran="regles">
   <p slot="sous-titre" class="texte-secondaire">Appliquées dans l'ordre : la première qui correspond décide.</p>
   <div slot="actions" class="actions-app actions-page">
-    <span data-etat-brouillon hidden><Etiquette><span data-etat-brouillon-texte>Brouillon non publié</span></Etiquette></span>
+    <span data-etat-brouillon hidden><Etiquette><span data-etat-brouillon-texte>Brouillon à valider</span></Etiquette></span>
     <a class="bouton bouton--verre bouton--compact" href="/journal?filtre=regles">Voir l'historique</a>
-    <button type="button" class="bouton bouton--principal bouton--compact" data-publier hidden>Publier<Icone nom="fleche" /></button>
+    <button type="button" class="bouton bouton--principal bouton--compact" data-publier hidden>Demander la validation<Icone nom="fleche" /></button>
   </div>
 
   <div class="colonnes-app">
@@ -31,9 +31,12 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
         regles.map((r) =>
           r.ordre === ORDRE_BROUILLON ? (
             <CarteRegle regle={r} modifiable>
+              <p class="texte-secondaire petit" data-aide-retard hidden>
+                Le pire retard sur 12 mois ne compte que les factures réglées. Une facture encore impayée est un retard en cours.
+              </p>
               <p class="petit resume-edition" data-resume-edition hidden></p>
               <p class="texte-secondaire petit chiffres" data-publiee hidden>
-                <strong>Règle publiée, celle qui décide :</strong> {minuscule(texteConditions(reglePubliee))}
+                <strong>Règle en place, celle qui décide :</strong> {minuscule(texteConditions(reglePubliee))}
               </p>
               <div class="pied-regle" data-pied-edition hidden>
                 <button type="button" class="lien-app" data-ajouter>
@@ -54,8 +57,10 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
                   Modifier
                 </button>
                 <button type="button" class="bouton bouton--verre bouton--compact" data-revenir hidden>
-                  Revenir à la règle publiée
+                  Revenir à la règle en place
                 </button>
+                <!-- En dernier, comme « Enregistrer » : le message qui suit un enregistrement ne le recouvre pas. -->
+                <button type="button" class="bouton bouton--principal bouton--compact publier-carte" data-publier hidden>Demander la validation<Icone nom="fleche" /></button>
               </div>
             </CarteRegle>
           ) : (
@@ -103,7 +108,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
         <ListeFaits
           faits={[
             { libelle: 'Peuvent modifier', valeur: gouvernance.peuvent_modifier },
-            { libelle: 'Publication', valeur: gouvernance.publication },
+            { libelle: 'Mise en place', valeur: gouvernance.publication },
           ]}
         />
       </section>
@@ -127,6 +132,8 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const carte = $('[data-regle-modifiable]');
   const conteneur = $('[data-blocs]');
+  /** En haut de l'écran, et dans la carte sur une colonne : après « Enregistrer », le premier est hors de vue. */
+  const publier = document.querySelectorAll<HTMLElement>('[data-publier]');
   const element = <K extends keyof HTMLElementTagNameMap>(nom: K, proprietes: Record<string, string>): HTMLElementTagNameMap[K] =>
     Object.assign(document.createElement(nom), proprietes);
 
@@ -222,17 +229,18 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     $('[data-publiee]').hidden = etat === 'aucun';
     $('[data-revenir]').hidden = etat === 'aucun';
     // Seulement quand il peut aboutir : un brouillon enregistré, hors modification, dont la validation n'est pas déjà demandée.
-    $('[data-publier]').hidden = etat !== 'non_publie' || edition;
-    $('[data-etat-brouillon-texte]').textContent = etat === 'validation_demandee' ? 'Validation demandée' : 'Brouillon non publié';
+    for (const bouton of publier) bouton.hidden = etat !== 'non_publie' || edition;
+    $('[data-etat-brouillon-texte]').textContent = etat === 'validation_demandee' ? 'Validation demandée' : 'Brouillon à valider';
   };
 
   const afficher = () => {
     afficherEtat();
     carte.toggleAttribute('data-edition', edition);
-    $('[data-statut]').textContent = edition ? 'En cours de modification' : identiques(regle, reglePubliee) ? 'Règle publiée' : 'Brouillon enregistré';
+    $('[data-statut]').textContent = edition ? 'En cours de modification' : identiques(regle, reglePubliee) ? 'Règle en place' : 'Brouillon enregistré';
     $('[data-pied-edition]').hidden = !edition;
     $('[data-resume-edition]').hidden = !edition;
     $('[data-pied-lecture]').hidden = edition;
+    $('[data-aide-retard]').hidden = !edition || !regle.conditions.some((c) => c.mesure === 'pire_retard_12_mois');
     $('[data-ajouter]').hidden = regle.conditions.length >= CONDITIONS_MAX;
     dessinerBlocs();
     dessinerTest();
@@ -271,11 +279,11 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   const supprimerBrouillon = () => {
     garderBrouillon(null);
     journaliser('Brouillon supprimé');
-    annoncer('reussite', 'Brouillon supprimé', 'La règle 2 est de nouveau la règle publiée.');
+    annoncer('reussite', 'Brouillon supprimé', 'La carte montre de nouveau la règle en place.');
   };
   $('[data-revenir]').addEventListener('click', async () => {
     const confirme = await demanderConfirmation({
-      titre: 'Revenir à la règle publiée ?',
+      titre: 'Revenir à la règle en place ?',
       texte: "Votre brouillon de la règle 2 sera supprimé. Son texte reste au journal d'audit.",
       confirmer: 'Supprimer le brouillon',
       annuler: 'Garder le brouillon',
@@ -291,17 +299,18 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     else {
       garderBrouillon(regle);
       journaliser('Brouillon enregistré');
-      annoncer('reussite', 'Brouillon enregistré dans ce navigateur', 'Les règles publiées continuent de décider.');
+      annoncer('reussite', 'Brouillon enregistré dans ce navigateur', 'Les règles en place continuent de décider.');
     }
     afficher();
     $('[data-modifier]').focus();
   });
-  $('[data-publier]').addEventListener('click', () => {
+  const demanderValidation = () => {
     journaliser('Validation demandée');
-    annoncer('reussite', 'Validation demandée à la direction financière', "Démonstration : rien n'est envoyé, la règle n'est pas publiée.");
-    // « Publier » a disparu : le focus va à l'action qui reste.
+    annoncer('reussite', 'Validation demandée à la direction financière', "Démonstration : rien n'est envoyé, la règle en place ne change pas.");
+    // « Demander la validation » a disparu : le focus va à l'action qui reste.
     $('[data-modifier]').focus({ preventScroll: true });
-  });
+  };
+  for (const bouton of publier) bouton.addEventListener('click', demanderValidation);
 
   // Changement venu d'ailleurs : réinitialisation, ou brouillon enregistré dans un autre onglet.
   // Une modification en cours n'est jamais écrasée, sauf par une réinitialisation.
@@ -391,13 +400,14 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     font-weight: 500;
   }
 
-  /* Même orange que le rappel « Avec les règles publiées » : on voit que la phrase vient de changer. */
+  /* Même orange que le rappel « Avec les règles en place » : on voit que la phrase vient de changer. */
   [data-change] {
     color: var(--color-state-warning-text);
   }
 
   /* Sur deux colonnes, la même phrase est déjà à côté, sous le test. */
   @media (min-width: 1024px) {
+    .publier-carte,
     .resume-edition {
       display: none;
     }

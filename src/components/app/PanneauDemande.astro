@@ -27,7 +27,8 @@ const annonce = annonceMotif(d.regle, ['Acceptée', 'Refusée']);
 <section class="carte-app panneau-demande" data-panneau={demande.id} aria-labelledby={`titre-${demande.id}`} hidden={masque}>
   <div class="entete-carte">
     <p class="texte-secondaire petit">Demande sélectionnée</p>
-    <Badge resultat="Envoyée à l'analyste" />
+    <!-- « Envoyée à l'analyste » est le résultat des règles : ici, l'analyste est la personne qui lit. -->
+    <Badge resultat="Envoyée à l'analyste" texte="À vous de décider" />
   </div>
 
   <div class="identite">

@@ -18,7 +18,7 @@ const { regle, modifiable = false } = Astro.props;
     <div class="nom">
       <span class="numero chiffres"><span class="sr-only">Règle </span>{regle.ordre}</span>
       <h2 class="titre-app">{regle.nom}</h2>
-      {modifiable && <Etiquette><span data-statut>Règle publiée</span></Etiquette>}
+      {modifiable && <Etiquette><span data-statut>Règle en place</span></Etiquette>}
     </div>
     <Badge resultat={regle.resultat} />
   </div>

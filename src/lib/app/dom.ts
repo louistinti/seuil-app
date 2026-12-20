@@ -11,8 +11,37 @@ const boutonFermer = () => document.querySelector<HTMLElement>('[data-message-fe
 export type Ton = 'reussite' | 'echec' | 'attention' | 'info';
 const ICONES_TON: Record<Ton, NomIcone> = { reussite: 'coche', echec: 'alerte', attention: 'alerte', info: 'info' };
 
+/** Le message est une information : il part seul. */
+const DUREE_MESSAGE = 4000;
+let minuterie: ReturnType<typeof setTimeout> | undefined;
+let survole = false;
+
+/** Lance le départ du message. Il attend tant que la souris ou le focus est dessus, et tant que l'onglet est caché. */
+function programmerDepart() {
+  clearTimeout(minuterie);
+  const zone = zoneMessage();
+  if (!zone?.hasChildNodes() || survole || document.hidden || zone.closest('.message-app')!.contains(document.activeElement)) return;
+  minuterie = setTimeout(effacerMessage, DUREE_MESSAGE);
+}
+
+/** Branché une fois, par le cadre (App.astro). */
+export function surveillerMessage() {
+  const cadre = zoneMessage()!.closest('.message-app')!;
+  cadre.addEventListener('pointerenter', () => {
+    survole = true;
+    programmerDepart();
+  });
+  cadre.addEventListener('pointerleave', () => {
+    survole = false;
+    programmerDepart();
+  });
+  // Au moment de focusout, le focus n'est encore nulle part : attendre de savoir où il va.
+  for (const type of ['focusin', 'focusout']) cadre.addEventListener(type, () => queueMicrotask(programmerDepart));
+  document.addEventListener('visibilitychange', programmerDepart);
+}
+
 /**
- * Message de la zone role="status". Il reste en haut de la fenêtre pendant le défilement.
+ * Message de la zone role="status". Il flotte en haut de la fenêtre, sans déplacer la page, et part au bout de 4 secondes.
  * Le titre dit à lui seul si l'action a réussi ; il s'écrit sans point final.
  */
 export function annoncer(ton: Ton, titre: string, detail?: string) {
@@ -37,19 +66,22 @@ export function annoncer(ton: Ton, titre: string, detail?: string) {
   zone.replaceChildren(icone, textes);
   boutonFermer()!.hidden = false;
   if (ton === 'reussite') dessinerTrait(icone);
+  programmerDepart();
 }
 
-/** Retire le message : à la demande, ou quand la personne passe à autre chose. */
+/** Retire le message : au bout de 4 secondes, à la demande, ou quand la personne passe à autre chose. */
 export function effacerMessage() {
+  clearTimeout(minuterie);
+  survole = false;
   zoneMessage()?.replaceChildren();
   boutonFermer()!.hidden = true;
 }
 
-/** Retire de l'adresse le client cherché : sans quoi un rechargement filtrerait encore sur lui. */
-export function oublierClientCherche() {
+/** Retire de l'adresse le client cherché, ou la demande à ouvrir : sans quoi un rechargement y reviendrait. */
+export function oublierDansAdresse(cle: 'client' | 'demande') {
   const adresse = new URL(location.href);
-  if (!adresse.searchParams.has('client')) return;
-  adresse.searchParams.delete('client');
+  if (!adresse.searchParams.has(cle)) return;
+  adresse.searchParams.delete(cle);
   history.replaceState(null, '', adresse);
 }
 

@@ -127,13 +127,13 @@ export function testerBrouillon(brouillon: RegleBrouillon, position: PositionTes
       resultat: resultatRegle(n),
       regle: libelleRegle(n),
       change: n !== d.regle,
-      avant: `Avec les règles publiées : ${d.resultat.toLowerCase()}, ${libelleRegle(d.regle)}.`,
+      avant: `Avec les règles en place : ${d.resultat.toLowerCase()}, ${libelleRegle(d.regle)}.`,
     };
   });
 }
 
 export function resumeTest(lignes: LigneBrouillon[]): string {
   const n = lignes.filter((l) => l.change).length;
-  if (n === 0) return 'Aucune décision ne change par rapport aux règles publiées.';
-  return `${n} décision${n > 1 ? 's' : ''} sur ${lignes.length} change${n > 1 ? 'nt' : ''} par rapport aux règles publiées.`;
+  if (n === 0) return 'Aucune décision ne change par rapport aux règles en place.';
+  return `${n} décision${n > 1 ? 's' : ''} sur ${lignes.length} change${n > 1 ? 'nt' : ''} par rapport aux règles en place.`;
 }

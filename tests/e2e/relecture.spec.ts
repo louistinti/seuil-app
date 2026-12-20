@@ -271,36 +271,36 @@ test.describe('brouillon de règle', () => {
     await page.getByRole('combobox').first().selectOption({ label: 'un retard en cours' });
     const scierie = test.getByRole('listitem').filter({ hasText: 'Scierie du Haut-Lauzet' });
     await expect(scierie.locator('.badge')).toHaveText('Acceptée');
-    await expect(scierie).toContainText("Avec les règles publiées : envoyée à l'analyste, par défaut.");
+    await expect(scierie).toContainText("Avec les règles en place : envoyée à l'analyste, par défaut.");
     expect(await testes()).toEqual(noms.sort());
   });
 
-  test('sur mobile, « Publier » occupe toute la largeur', async ({ page, viewport }) => {
+  test('sur mobile, « Demander la validation » occupe toute la largeur', async ({ page, viewport }) => {
     test.skip(viewport!.width !== 390, 'propre au mobile');
     await page.goto('/regles');
     await page.getByRole('button', { name: 'Modifier' }).click();
     await seuilRetard(page).selectOption({ label: '60 jours' });
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     const largeur = async (l: Locator) => (await l.boundingBox())!.width;
-    expect(await largeur(page.getByRole('button', { name: 'Publier' }))).toBe(await largeur(page.locator('main')));
+    expect(await largeur(page.getByRole('button', { name: 'Demander la validation' }).first())).toBe(await largeur(page.locator('main')));
   });
 
-  test('l’écran s’ouvre en lecture et « Brouillon non publié » n’apparaît qu’avec un brouillon', async ({ page }) => {
+  test('l’écran s’ouvre en lecture et « Brouillon à valider » n’apparaît qu’avec un brouillon', async ({ page }) => {
     await page.goto('/regles');
-    await expect(page.getByText('Règle publiée', { exact: true })).toBeVisible();
+    await expect(page.getByText('Règle en place', { exact: true })).toBeVisible();
     await expect(page.getByRole('combobox')).toHaveCount(0);
     await expect(etiquette(page)).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Publier' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Demander la validation' }).first()).toBeHidden();
 
     await page.getByRole('button', { name: 'Modifier' }).click();
     await seuilRetard(page).selectOption({ label: '60 jours' });
     await page.getByRole('button', { name: 'Enregistrer' }).click();
-    await expect(etiquette(page)).toHaveText('Brouillon non publié');
-    await expect(page.getByRole('button', { name: 'Publier' })).toBeVisible();
+    await expect(etiquette(page)).toHaveText('Brouillon à valider');
+    await expect(page.getByRole('button', { name: 'Demander la validation' }).first()).toBeVisible();
     await page.reload();
-    await expect(etiquette(page)).toHaveText('Brouillon non publié');
+    await expect(etiquette(page)).toHaveText('Brouillon à valider');
 
-    // Revenir à la règle publiée supprime le brouillon, et le dit.
+    // Revenir à la règle en place supprime le brouillon, et le dit.
     await page.getByRole('button', { name: 'Modifier' }).click();
     await seuilRetard(page).selectOption({ label: '30 jours' });
     await page.getByRole('button', { name: 'Enregistrer' }).click();
@@ -310,8 +310,8 @@ test.describe('brouillon de règle', () => {
     await expect(entrees(page).first()).toContainText('Brouillon supprimé');
   });
 
-  test('« Publier » n’est là que s’il peut aboutir : un brouillon enregistré, hors modification, pas encore envoyé', async ({ page }) => {
-    const publier = page.getByRole('button', { name: 'Publier' });
+  test('« Demander la validation » n’est là que s’il peut aboutir : un brouillon enregistré, hors modification, pas encore envoyé', async ({ page }) => {
+    const publier = page.getByRole('button', { name: 'Demander la validation' }).first();
     await page.goto('/regles');
     await page.getByRole('button', { name: 'Modifier' }).click();
     await expect(publier).toBeHidden();
@@ -335,7 +335,7 @@ test.describe('brouillon de règle', () => {
     await seuilRetard(autre).selectOption({ label: '60 jours' });
     await autre.getByRole('button', { name: 'Enregistrer' }).click();
     await expect(page.locator('[data-blocs]')).toContainText(/60\sjours/);
-    await expect(etiquette(page)).toHaveText('Brouillon non publié');
+    await expect(etiquette(page)).toHaveText('Brouillon à valider');
   });
 
   test('deux onglets : une modification en cours n’est pas écrasée, et l’écran prévient', async ({ page, context }) => {

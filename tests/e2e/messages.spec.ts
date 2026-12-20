@@ -20,6 +20,8 @@ const couleur = (page: Page, token: string) =>
 
 /** Bordure, titre et pastille portent la couleur du ton ; l'icône se détache sur la pastille. */
 async function verifierTon(page: Page, ton: 'success' | 'danger' | 'warning') {
+  // Survolé, le message attend : il ne part pas pendant les vérifications.
+  await message(page).hover();
   const attendue = await couleur(page, `--color-state-${ton}-text`);
   await expect(message(page)).toHaveCSS('border-top-color', attendue);
   await expect(message(page)).toHaveCSS('border-top-width', '2px');
@@ -105,4 +107,50 @@ test('sur un petit téléphone, le message le plus haut ne recouvre pas ce qui p
   expect((await ligne.boundingBox())!.y).toBeLessThan(m.y + m.height);
   await ligne.focus();
   expect((await ligne.boundingBox())!.y).toBeGreaterThanOrEqual(m.y + m.height);
+});
+
+test.describe('le message part seul au bout de 4 secondes', () => {
+  const accepter = async (page: Page) => {
+    await page.clock.install();
+    await page.goto('/exceptions');
+    await page.locator('table').getByRole('button', { name: 'Groupe Orvelle' }).click();
+    await page.locator('[data-panneau]:visible').getByRole('button', { name: 'Accepter la commande' }).click();
+    await expect(titre(page)).toHaveText('Commande de Groupe Orvelle acceptée');
+  };
+
+  test('c’est une information : un seul bouton, pour le fermer, et rien ne bouge quand il part', async ({ page }) => {
+    await accepter(page);
+    await expect(message(page).getByRole('button')).toHaveCount(1);
+    await expect(message(page).getByRole('button')).toHaveAccessibleName('Fermer le message');
+    const haut = () => page.locator('table').evaluate((t) => t.getBoundingClientRect().top + window.scrollY);
+    const avant = await haut();
+    await page.clock.runFor(4000);
+    await expect(titre(page)).toHaveCount(0);
+    expect(await haut()).toBe(avant);
+  });
+
+  test('il attend tant que la souris est dessus', async ({ page }) => {
+    await accepter(page);
+    await message(page).hover();
+    await page.clock.runFor(10000);
+    await expect(titre(page)).toBeVisible();
+    await page.mouse.move(0, 700);
+    await page.clock.runFor(4000);
+    await expect(titre(page)).toHaveCount(0);
+  });
+
+  test('il attend tant que l’onglet est caché : on ne manque pas ce qu’on n’a pas pu voir', async ({ page }) => {
+    const cacher = (cache: boolean) =>
+      page.evaluate((c) => {
+        Object.defineProperty(document, 'hidden', { configurable: true, get: () => c });
+        document.dispatchEvent(new Event('visibilitychange'));
+      }, cache);
+    await accepter(page);
+    await cacher(true);
+    await page.clock.runFor(10000);
+    await expect(titre(page)).toBeVisible();
+    await cacher(false);
+    await page.clock.runFor(4000);
+    await expect(titre(page)).toHaveCount(0);
+  });
 });

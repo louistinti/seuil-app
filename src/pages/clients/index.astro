@@ -72,7 +72,7 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
 </App>
 
 <script>
-  import { badge, oublierClientCherche } from '../../lib/app/dom';
+  import { badge, oublierDansAdresse } from '../../lib/app/dom';
   import { suggestions, trouve } from '../../lib/app/file';
   import { derniereDecision } from '../../lib/app/journal';
   import { suivre } from '../../lib/app/stockage';
@@ -98,7 +98,7 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
   };
 
   recherche.addEventListener('input', () => {
-    oublierClientCherche();
+    oublierDansAdresse('client');
     annoncerNombre(filtrer());
   });
   brancherSuggestions(recherche, () =>
@@ -114,7 +114,7 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
   });
   $('[data-tout-voir]').addEventListener('click', () => {
     recherche.value = '';
-    oublierClientCherche();
+    oublierDansAdresse('client');
     annoncerNombre(filtrer());
     recherche.focus();
   });
