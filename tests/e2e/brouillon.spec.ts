@@ -55,3 +55,21 @@ test('le brouillon supprimé, la règle publiée reprend sa place et le journal 
   await expect(page.locator('[data-entrees] > li')).toHaveCount(2);
   await expect(page.locator('[data-entrees] > li').first()).toContainText('Brouillon supprimé');
 });
+
+test('en modification, sur une colonne, l’effet se lit dans la carte, sans défiler jusqu’au test', async ({ page, viewport }) => {
+  await page.goto('/regles');
+  const resume = page.locator('[data-resume-edition]');
+  await expect(resume).toBeHidden();
+  await bouton(page, 'Modifier').click();
+  if (viewport!.width >= 1024) {
+    // Sur deux colonnes, le test est déjà à côté.
+    await expect(resume).toBeHidden();
+    return;
+  }
+  await expect(resume).toHaveText('Aucune décision ne change par rapport aux règles publiées.');
+  await page.getByRole('combobox', { name: 'Seuil, condition 1' }).selectOption('limite_110');
+  await expect(resume).toHaveText('1 décision sur 5 change par rapport aux règles publiées.');
+  await expect(resume).toBeInViewport({ ratio: 1 });
+  await bouton(page, 'Annuler').click();
+  await expect(resume).toBeHidden();
+});

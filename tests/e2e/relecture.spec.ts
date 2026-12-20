@@ -125,6 +125,50 @@ test.describe('une demande, une décision', () => {
     await expect(panneau(page).getByRole('heading', { name: 'Scierie du Haut-Lauzet' })).toBeFocused();
   });
 
+  for (const [cas, viser, reste] of [
+    ['le focus était sur un bouton du panneau', (p: Page) => panneau(p).getByRole('button', { name: 'Refuser' }), false],
+    ['le focus était dans la recherche', (p: Page) => p.getByRole('combobox'), true],
+  ] as const) {
+    test(`deux onglets, rien en cours de saisie : la demande décidée ailleurs est annoncée, ${cas}`, async ({ page, context }) => {
+      const autre = await context.newPage();
+      for (const p of [page, autre]) {
+        await p.goto('/exceptions');
+        await ouvrir(p, 'Groupe Orvelle');
+      }
+      await viser(page).focus();
+      await panneau(autre).getByRole('button', { name: 'Accepter la commande' }).click();
+
+      await expect(message(page, "La demande de Groupe Orvelle vient d'être décidée dans un autre onglet.")).toBeInViewport();
+      await expect(page.locator('[data-annonce]')).not.toContainText('Groupe Orvelle');
+      const titre = panneau(page).getByRole('heading', { name: 'Fonderie Brévanne' });
+      await expect(titre).toBeVisible();
+      await expect(reste ? viser(page) : titre).toBeFocused();
+      // Dans l'onglet qui a décidé, le message reste celui de la réussite.
+      await expect(message(autre, 'Commande de Groupe Orvelle acceptée')).toBeVisible();
+    });
+  }
+
+  test('deux onglets, file vide : un brouillon enregistré ailleurs n’annonce aucune décision', async ({ page, context }) => {
+    await page.goto('/exceptions');
+    for (const client of ['Fonderie Brévanne', 'Scierie du Haut-Lauzet', 'Groupe Orvelle']) {
+      await ouvrir(page, client);
+      await panneau(page).getByRole('button', { name: 'Refuser' }).click();
+      await saisirMotif(page, MOTIF, 'Confirmer le refus');
+    }
+    await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeVisible();
+
+    const autre = await context.newPage();
+    await autre.goto('/regles');
+    await autre.getByRole('button', { name: 'Modifier' }).click();
+    await autre.getByRole('combobox', { name: 'Seuil, condition 3' }).selectOption({ label: '60 jours' });
+    await autre.getByRole('button', { name: 'Enregistrer' }).click();
+    // Le brouillon est arrivé dans cet onglet quand son état le contient.
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('seuil-demo'))).toContain('Brouillon enregistré');
+    await page.bringToFront();
+    await expect(message(page, 'Commande de Groupe Orvelle refusée')).toBeVisible();
+    await expect(message(page, 'dans un autre onglet')).toHaveCount(0);
+  });
+
   test('deux onglets : une réinitialisation est annoncée, et la saisie refermée rend le focus', async ({ page, context }) => {
     const autre = await context.newPage();
     await autre.goto('/clients/trehault');
@@ -231,10 +275,12 @@ test.describe('brouillon de règle', () => {
     expect(await testes()).toEqual(noms.sort());
   });
 
-  test('sur mobile, « Publier » occupe toute la largeur pendant une modification', async ({ page, viewport }) => {
+  test('sur mobile, « Publier » occupe toute la largeur', async ({ page, viewport }) => {
     test.skip(viewport!.width !== 390, 'propre au mobile');
     await page.goto('/regles');
     await page.getByRole('button', { name: 'Modifier' }).click();
+    await seuilRetard(page).selectOption({ label: '60 jours' });
+    await page.getByRole('button', { name: 'Enregistrer' }).click();
     const largeur = async (l: Locator) => (await l.boundingBox())!.width;
     expect(await largeur(page.getByRole('button', { name: 'Publier' }))).toBe(await largeur(page.locator('main')));
   });
@@ -264,13 +310,19 @@ test.describe('brouillon de règle', () => {
     await expect(entrees(page).first()).toContainText('Brouillon supprimé');
   });
 
-  test('« Publier » plusieurs fois : une seule validation demandée', async ({ page }) => {
+  test('« Publier » n’est là que s’il peut aboutir : un brouillon enregistré, hors modification, pas encore envoyé', async ({ page }) => {
+    const publier = page.getByRole('button', { name: 'Publier' });
     await page.goto('/regles');
     await page.getByRole('button', { name: 'Modifier' }).click();
+    await expect(publier).toBeHidden();
     await seuilRetard(page).selectOption({ label: '60 jours' });
+    await expect(publier).toBeHidden();
     await page.getByRole('button', { name: 'Enregistrer' }).click();
-    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Publier' }).click();
-    await expect(message(page, 'déjà demandée')).toBeVisible();
+    await publier.click();
+    await expect(message(page, 'Validation demandée')).toBeVisible();
+    // Le bouton a disparu sous le doigt : le focus ne tombe pas dans le vide.
+    await expect(publier).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Modifier' })).toBeFocused();
     await expect(etiquette(page)).toHaveText('Validation demandée');
     await page.goto('/journal');
     await expect(entrees(page)).toHaveCount(2);

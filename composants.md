@@ -112,6 +112,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Variantes.** Desktop : colonne d'icônes rondes de 48 px. Mobile (non dessinée) : barre basse fixe, 4 entrées, icône et libellé toujours visibles.
 - **États.** Défaut et page courante : dessinés sur desktop (fond `--color-text-primary`, icône `--color-bg-page`, `aria-current="page"`, ou `"true"` sur une fiche client). Survol : à dériver (`--color-bg-subtle`, et le nom de l'écran apparaît à droite, comme au focus). Focus : règle commune. Désactivé, erreur : sans objet.
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-bg-subtle`, `--color-text-primary`, `--color-bg-page`, `--color-border-strong`, `--radius-full`, `--radius-lg`, `--radius-sm`, `--text-xs-*`, `--space-100`, `--space-150`.
+- **Contraste forcé de Windows.** L'écran courant, le filtre actif et la bordure de la demande sélectionnée prennent la couleur de sélection du système (`Highlight`), et cette bordure passe à 3 px. Le bouton principal garde un contour.
 - **Règle d'usage.** Seuls les écrans qui existent y figurent : pas d'Accueil ni d'Alertes, visibles sur les maquettes.
 - **Sections.** Tous les écrans.
 
@@ -141,7 +142,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 ### Message
 - **Variantes.** Réussite (vert, coche) : l'action est faite, même si la décision est un refus. Échec (rouge, alerte) : l'action n'a pas abouti. Attention (orange, alerte) : quelque chose a changé dans un autre onglet. Information (neutre) : il n'y avait rien à faire. Titre en gras qui dit l'issue à lui seul, précision en dessous. Bordure de 2 px et icône sur une pastille de 40 px, sauf pour l'information.
 - **États.** Vide : la zone `role="status"` reste dans la page, sans place. Affiché : `position: sticky` en haut de la fenêtre, bouton « Fermer le message » de 44 px.
-- **Comportement.** Reste visible pendant le défilement, jusqu'à ce qu'on le ferme, qu'un autre le remplace ou qu'on ouvre une autre demande. Un message venu d'un autre onglet nomme ce qui a changé : le client de la demande décidée, ou la démo réinitialisée. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
+- **Comportement.** Reste visible pendant le défilement, jusqu'à ce qu'on le ferme, qu'un autre le remplace ou qu'on ouvre une autre demande. Un message venu d'un autre onglet nomme ce qui a changé : le client de la demande décidée (que son motif soit commencé ou non), ou la démo réinitialisée. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).
 - **Mouvement.** Réussite seulement : la coche se dessine en 250 ms, 150 ms après l'affichage. Aucun si l'appareil demande moins d'animations.
 - **Tokens.** `--color-bg-surface`, `--color-border-strong`, `--color-state-success-*`, `--color-state-danger-*`, `--color-state-warning-*`, `--color-bg-page` (icône sur la pastille), `--radius-md`, `--radius-full`, `--space-500`, `--target-min`, `--text-md-*`, `--text-sm-*`.
 - **Sections.** Tous les écrans.
@@ -156,7 +157,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 
 ### Carte de décision
 - **Variantes.** Les règles ont tranché : « Confirmer » et « Envoyer à l'analyste ». Elles n'ont pas tranché : lien « Décider dans la file ».
-- **États.** À décider : dessiné. Décidée (à dériver) : badge et titre disent la décision prise, puis qui, quand et le motif. Le titre distingue la recommandation (« passe », « ne passe pas ») de la décision (« est acceptée », « est refusée »). La recommandation des règles passe en rappel, sous un filet.
+- **États.** À décider : dessiné. Décidée (à dériver) : badge et titre disent la décision prise, puis qui, quand et le motif. Le titre distingue la recommandation (« passe », « ne passe pas ») de la décision (« est acceptée », « est refusée »). La recommandation des règles passe en rappel, sous un filet. La liste cochée porte le titre « Conditions pour accepter (règle 2) », quelle que soit la règle qui a décidé.
 - **Tokens.** Ceux de Carte de chiffre, Bloc règle et Badge d'état, `--title-sm-*`.
 - **Sections.** Fiche client.
 
@@ -185,7 +186,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 ### Carte de règle
 - **Variantes.** Lecture seule (règles 1, 3 et 4), modifiable (règle 2).
 - **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle publiée : à dériver (étiquette et bouton « Modifier »). Avec un brouillon, la règle publiée reste écrite sous les blocs, et « Revenir à la règle publiée » supprime le brouillon après confirmation. Survol et focus des blocs : ceux du Rédacteur de règle.
-- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles, sur la demande de chaque client. L'écran s'ouvre en lecture. « Brouillon non publié », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Publier » qu'avec un brouillon ou une modification.
+- **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles, sur la demande de chaque client. L'écran s'ouvre en lecture. « Brouillon non publié », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Publier » que s'il peut aboutir : brouillon enregistré, hors modification, validation pas encore demandée. Pendant une modification, sur une colonne, la phrase qui résume le test est répétée sous les blocs.
 - **Tokens.** Ceux des blocs du Rédacteur de règle, `--color-accent-default`, `--radius-sm`, `--radius-full`, `--space-400`.
 - **Sections.** Éditeur de règles.
 

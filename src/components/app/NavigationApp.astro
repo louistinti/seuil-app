@@ -59,6 +59,16 @@ const { courant, chemin } = Astro.props;
     color: var(--color-bg-page);
   }
 
+  /* Contraste forcé de Windows : l'écran courant prend la couleur de sélection du système. */
+  @media (forced-colors: active) {
+    a[aria-current] {
+      forced-color-adjust: none;
+      background: Highlight;
+      border-color: Highlight;
+      color: HighlightText;
+    }
+  }
+
   .nav-libelle {
     font-size: var(--text-xs-size);
     line-height: var(--text-xs-line);

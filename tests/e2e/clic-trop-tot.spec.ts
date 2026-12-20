@@ -66,6 +66,16 @@ test('un bouton que le script retire ne répond pas : la demande était déjà t
   await expect(page.locator('[data-nombre="toutes"]')).toHaveText('2');
 });
 
+for (const [chemin, lignes] of [['/exceptions', '[data-ligne]'], ['/clients', '[data-client]']]) {
+  test(`${chemin} : une recherche tapée trop tôt est gardée, et filtre la liste`, async ({ page }) => {
+    const arriver = await ouvrirSansScript(page, chemin);
+    await page.getByRole('combobox').fill('orvelle');
+    await arriver();
+    await expect(page.locator(lignes).filter({ visible: true })).toHaveCount(1);
+    await expect(page.getByRole('combobox')).toHaveValue('orvelle');
+  });
+}
+
 test.describe('le script commun est arrivé, pas celui de l’écran', () => {
   const reinitialiser = (page: Page) => page.getByRole('button', { name: 'Réinitialiser la démo' });
 

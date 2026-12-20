@@ -1,6 +1,6 @@
 // La recherche n'est là que si elle filtre la liste affichée. Ailleurs, elle ne réagissait pas à la frappe et faisait quitter l'écran.
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 for (const [chemin, nom] of [['/exceptions', 'Rechercher un client dans la file'], ['/clients', 'Rechercher un client']]) {
   test(`${chemin} : la recherche filtre la liste à la frappe`, async ({ page }) => {
@@ -46,3 +46,23 @@ test.describe('un client cherché est dans la file, mais hors du filtre', () => 
     await expect(page.getByRole('button', { name: /^Ouvrir la demande/ })).toHaveCount(0);
   });
 });
+
+for (const [chemin, lignes, bouton, total] of [
+  ['/exceptions', '[data-ligne]', 'Voir toute la file', 3],
+  ['/clients', '[data-client]', 'Voir tous les clients', 5],
+] as const) {
+  for (const [geste, agir] of [
+    [`« ${bouton} »`, (page: Page) => page.getByRole('button', { name: bouton }).click()],
+    ['vider le champ', (page: Page) => page.getByRole('combobox').fill('')],
+  ] as const) {
+    test(`${chemin} : ${geste} tient après un rechargement`, async ({ page }) => {
+      const visibles = page.locator(lignes).filter({ visible: true });
+      await page.goto(`${chemin}?client=Zorro`);
+      await expect(visibles).toHaveCount(0);
+      await agir(page);
+      await expect(visibles).toHaveCount(total);
+      await page.reload();
+      await expect(visibles).toHaveCount(total);
+    });
+  }
+}

@@ -58,6 +58,14 @@ const { lien, variante = 'principal', pleineLargeurMobile = variante === 'princi
     cursor: not-allowed;
   }
 
+  /* Contraste forcé de Windows : le fond disparaît, un contour garde la forme du bouton. */
+  @media (forced-colors: active) {
+    .bouton--principal {
+      /* 1 px. */
+      border: calc(var(--space-050) / 4) solid ButtonBorder;
+    }
+  }
+
   /* Secondaire à contour. Survol à dériver : --color-bg-subtle. */
   .bouton--secondaire {
     background: transparent;
