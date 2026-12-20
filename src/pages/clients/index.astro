@@ -72,7 +72,7 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
 </App>
 
 <script>
-  import { badge } from '../../lib/app/dom';
+  import { badge, oublierClientCherche } from '../../lib/app/dom';
   import { suggestions, trouve } from '../../lib/app/file';
   import { derniereDecision } from '../../lib/app/journal';
   import { suivre } from '../../lib/app/stockage';
@@ -82,7 +82,8 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
   const lignes = [...document.querySelectorAll<HTMLElement>('[data-client]')];
   const recherche = $<HTMLInputElement>('#recherche-client');
   const initiaux = new Map(lignes.map((l) => [l, [...$('[data-etat-demande]', l).childNodes]]));
-  recherche.value = new URLSearchParams(location.search).get('client') ?? '';
+  // Connexion lente : ce qui est déjà tapé passe avant l'adresse.
+  recherche.value ||= new URLSearchParams(location.search).get('client') ?? '';
 
   const filtrer = () => {
     const montrees = lignes.filter((l) => trouve(l.dataset.client!, recherche.value));
@@ -96,7 +97,10 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
     $('[data-annonce]').textContent = `${n} client${n > 1 ? 's' : ''} affiché${n > 1 ? 's' : ''}.`;
   };
 
-  recherche.addEventListener('input', () => annoncerNombre(filtrer()));
+  recherche.addEventListener('input', () => {
+    oublierClientCherche();
+    annoncerNombre(filtrer());
+  });
   brancherSuggestions(recherche, () =>
     suggestions(
       lignes.map((l) => ({ nom: l.dataset.client!, choisir: () => location.assign($<HTMLAnchorElement>('a', l).href) })),
@@ -110,6 +114,7 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
   });
   $('[data-tout-voir]').addEventListener('click', () => {
     recherche.value = '';
+    oublierClientCherche();
     annoncerNombre(filtrer());
     recherche.focus();
   });

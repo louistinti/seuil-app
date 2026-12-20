@@ -14,7 +14,7 @@ const CONFIRMER: Record<Resultat, string> = {
   "Envoyée à l'analyste": "Confirmer l'envoi à l'analyste",
 };
 
-const dejaDecidee = (id: string) => `La demande de ${demandeParId(id).client.nom} vient d'être décidée dans un autre onglet.`;
+export const dejaDecidee = (id: string) => `La demande de ${demandeParId(id).client.nom} vient d'être décidée dans un autre onglet.`;
 
 /** Pourquoi un motif est demandé : la phrase rappelle ce que la règle a établi, ou qu'aucune n'a tranché. */
 function aide(id: string, choix: Resultat): string {

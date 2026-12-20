@@ -70,6 +70,14 @@ const { decision: d } = demande;
     background: var(--color-bg-glass);
   }
 
+  /* Contraste forcé de Windows : la bordure prend la couleur de sélection du système, et s'épaissit. */
+  @media (forced-colors: active) {
+    .ligne-demande:has(button[aria-current='true']) {
+      /* 3 px : la couleur seule se distingue mal du texte sur certains thèmes. */
+      border: calc(var(--space-050) * 3 / 4) solid Highlight;
+    }
+  }
+
   th {
     display: flex;
     flex-direction: column;

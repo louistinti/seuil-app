@@ -88,13 +88,13 @@ const filtres = [
 </App>
 
 <script>
-  import { brancherDecision } from '../lib/app/decision-dom';
+  import { brancherDecision, dejaDecidee } from '../lib/app/decision-dom';
   import { demandeParId } from '../lib/app/donnees';
-  import { annoncer, effacerMessage } from '../lib/app/dom';
+  import { annoncer, effacerMessage, oublierClientCherche } from '../lib/app/dom';
   import { compteurs, correspond, file, resumeFile, suggestions, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
   import { derniereDecision, type EntreeDecision } from '../lib/app/journal';
   import { refermer } from '../lib/app/mouvement';
-  import { lireEtat, suivre } from '../lib/app/stockage';
+  import { estVide, lireEtat, suivre } from '../lib/app/stockage';
   import { brancherSuggestions } from '../lib/app/suggestions';
   import { euros } from '../lib/simulateur';
   import { nomRegle } from '../lib/simulateur-affichage';
@@ -107,7 +107,8 @@ const filtres = [
 
   let filtre: Filtre = 'toutes';
   let selection = panneaux.find((p) => !p.hidden)!.dataset.panneau!;
-  recherche.value = new URLSearchParams(location.search).get('client') ?? '';
+  // Connexion lente : ce qui est déjà tapé passe avant l'adresse.
+  recherche.value ||= new URLSearchParams(location.search).get('client') ?? '';
 
   const visibles = () => file(lireEtat().journal).filter((d) => correspond(d, filtre) && trouve(d.client.nom, recherche.value));
 
@@ -202,6 +203,7 @@ const filtres = [
     else {
       filtre = 'toutes';
       recherche.value = '';
+      oublierClientCherche();
     }
     afficher();
     annoncerNombre();
@@ -209,6 +211,7 @@ const filtres = [
   });
 
   recherche.addEventListener('input', () => {
+    oublierClientCherche();
     afficher();
     annoncerNombre();
   });
@@ -236,10 +239,7 @@ const filtres = [
     if (visibles().length > 0 || file(lireEtat().journal).length === 0) return;
     filtre = 'toutes';
     recherche.value = '';
-    // Sans quoi un rechargement filtrerait encore sur le client décidé.
-    const adresse = new URL(location.href);
-    adresse.searchParams.delete('client');
-    history.replaceState(null, '', adresse);
+    oublierClientCherche();
     afficher();
   };
 
@@ -252,6 +252,21 @@ const filtres = [
     );
     viserTitre();
   };
+
+  // La demande affichée est décidée dans un autre onglet : le panneau change seul, il faut le dire.
+  // Branché avant les décisions : pour une décision prise ici, ou une saisie interrompue, leur message remplace celui-ci.
+  let enFileAvant = file(lireEtat().journal);
+  suivre((etat) => {
+    const attendait = enFileAvant.some((d) => d.id === selection);
+    enFileAvant = file(etat.journal);
+    if (!attendait || enFileAvant.some((d) => d.id === selection)) return;
+    if (!estVide(etat)) annoncer('attention', 'Demande décidée dans un autre onglet', dejaDecidee(selection));
+    $('[data-annonce]').textContent = '';
+    // Une fois l'écran à jour : si ce qui avait le focus a disparu, il va au titre de ce qui est affiché.
+    queueMicrotask(() => {
+      if (!document.activeElement?.checkVisibility()) viserTitre();
+    });
+  });
   for (const p of panneaux) brancherDecision(p, p.dataset.panneau!, apres, viserTitre);
 
   suivre(afficher);

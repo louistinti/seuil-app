@@ -261,11 +261,10 @@ test.describe('éditeur de règles', () => {
     await expect(orvelle).toContainText('Acceptée');
     await expect(orvelle).toContainText("Avec les règles publiées : envoyée à l'analyste, règle 3.");
     await expect(page.locator('[data-lignes] li', { hasText: 'Négoce Tréhault' })).toContainText('Refusée');
-    await expect(page.getByText('1 décision sur 5 change par rapport aux règles publiées.')).toBeVisible();
+    await expect(page.locator('[data-resume-test]').getByText('1 décision sur 5 change par rapport aux règles publiées.')).toBeVisible();
     expect(await axe(page)).toEqual([]);
 
-    await page.getByRole('button', { name: 'Publier' }).click();
-    await expect(page.getByRole('status').filter({ hasText: 'avant de publier' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Publier' })).toBeHidden();
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     await expect(page.getByRole('button', { name: 'Modifier' })).toBeFocused();
     await expect(page.getByText('Brouillon enregistré', { exact: true })).toBeVisible();

@@ -47,16 +47,6 @@ test('réussite : la démo réinitialisée est en vert', async ({ page }) => {
   await verifierTon(page, 'success');
 });
 
-test('échec : publier sans avoir enregistré est en rouge, et le titre le dit', async ({ page }) => {
-  await page.goto('/regles');
-  await page.getByRole('button', { name: 'Modifier' }).click();
-  await seuilRetard(page).selectOption({ label: '60 jours' });
-  await page.getByRole('button', { name: 'Publier' }).click();
-  await expect(titre(page)).toHaveText('Publication impossible');
-  await expect(detail(page)).toHaveText('Enregistrez ou annulez la modification avant de publier.');
-  await verifierTon(page, 'danger');
-});
-
 test('échec : une demande déjà décidée ne l’est pas deux fois', async ({ page }) => {
   await page.goto('/clients/trehault');
   const confirmer = page.locator('button[data-choix="Refusée"]');
@@ -83,8 +73,8 @@ test('information : sans rien à faire, le message redevient neutre après une r
   await reinitialiser(page);
   await verifierTon(page, 'success');
   await page.getByRole('button', { name: 'Modifier' }).click();
-  await page.getByRole('button', { name: 'Publier' }).click();
-  await expect(titre(page)).toHaveText('Aucun brouillon à publier');
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(titre(page)).toHaveText('Aucune modification à enregistrer');
   await expect(message(page)).toHaveCSS('border-top-color', await couleur(page, '--color-border-strong'));
   await expect(titre(page)).toHaveCSS('color', await couleur(page, '--color-text-primary'));
 });

@@ -31,6 +31,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
         regles.map((r) =>
           r.ordre === ORDRE_BROUILLON ? (
             <CarteRegle regle={r} modifiable>
+              <p class="petit resume-edition" data-resume-edition hidden></p>
               <p class="texte-secondaire petit chiffres" data-publiee hidden>
                 <strong>Règle publiée, celle qui décide :</strong> {minuscule(texteConditions(reglePubliee))}
               </p>
@@ -188,6 +189,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     );
     const resume = resumeTest(lignes);
     if ($('[data-resume-test]').textContent !== resume) $('[data-resume-test]').textContent = resume;
+    $('[data-resume-edition]').textContent = resume;
   };
 
   const nonEnregistree = () => edition && !identiques(regle, enregistree());
@@ -217,8 +219,8 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     // La règle qui décide reste écrite, même quand la carte montre le brouillon.
     $('[data-publiee]').hidden = etat === 'aucun';
     $('[data-revenir]').hidden = etat === 'aucun';
-    // Rien à publier tant que rien n'est modifié.
-    $('[data-publier]').hidden = etat === 'aucun' && !edition;
+    // Seulement quand il peut aboutir : un brouillon enregistré, hors modification, dont la validation n'est pas déjà demandée.
+    $('[data-publier]').hidden = etat !== 'non_publie' || edition;
     $('[data-etat-brouillon-texte]').textContent = etat === 'validation_demandee' ? 'Validation demandée' : 'Brouillon non publié';
   };
 
@@ -227,6 +229,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     carte.toggleAttribute('data-edition', edition);
     $('[data-statut]').textContent = edition ? 'En cours de modification' : identiques(regle, reglePubliee) ? 'Règle publiée' : 'Brouillon enregistré';
     $('[data-pied-edition]').hidden = !edition;
+    $('[data-resume-edition]').hidden = !edition;
     $('[data-pied-lecture]').hidden = edition;
     $('[data-ajouter]').hidden = regle.conditions.length >= CONDITIONS_MAX;
     dessinerBlocs();
@@ -292,13 +295,10 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     $('[data-modifier]').focus();
   });
   $('[data-publier]').addEventListener('click', () => {
-    if (nonEnregistree()) annoncer('echec', 'Publication impossible', 'Enregistrez ou annulez la modification avant de publier.');
-    else if (identiques(enregistree(), reglePubliee)) annoncer('info', 'Aucun brouillon à publier', 'Modifiez la règle 2, puis enregistrez.');
-    else if (etatBrouillon(lireEtat().brouillon, lireEtat().journal) === 'validation_demandee') annoncer('info', 'Validation déjà demandée', 'Ce brouillon attend la direction financière.');
-    else {
-      journaliser('Validation demandée');
-      annoncer('reussite', 'Validation demandée à la direction financière', "Démonstration : rien n'est envoyé, la règle n'est pas publiée.");
-    }
+    journaliser('Validation demandée');
+    annoncer('reussite', 'Validation demandée à la direction financière', "Démonstration : rien n'est envoyé, la règle n'est pas publiée.");
+    // « Publier » a disparu : le focus va à l'action qui reste.
+    $('[data-modifier]').focus({ preventScroll: true });
   });
 
   // Changement venu d'ailleurs : réinitialisation, ou brouillon enregistré dans un autre onglet.
@@ -387,6 +387,13 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   strong {
     color: var(--color-text-primary);
     font-weight: 500;
+  }
+
+  /* Sur deux colonnes, la même phrase est déjà à côté, sous le test. */
+  @media (min-width: 1024px) {
+    .resume-edition {
+      display: none;
+    }
   }
 
   @media (max-width: 767px) {

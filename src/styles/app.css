@@ -146,6 +146,16 @@ html {
   color: var(--color-bg-page);
 }
 
+/* Contraste forcé de Windows : les fonds de la page sont remplacés, ce qui est choisi prend la couleur de sélection du système. */
+@media (forced-colors: active) {
+  .chip-app[aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}
+
 /* Message après une action : icône, titre et couleur du ton, jamais la couleur seule. La zone role="status" existe toujours, pour être
    annoncée. Il suit le défilement : la confirmation reste à l'écran quand le focus descend dans la page. */
 .message-app:has([data-message]:not(:empty)) {

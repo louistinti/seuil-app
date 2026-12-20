@@ -147,10 +147,16 @@ test.describe('coche du message', () => {
   });
 
   test('un échec ne dessine rien : seule une réussite a ce signe', async ({ page }) => {
-    await page.goto('/regles');
-    await page.getByRole('button', { name: 'Modifier' }).click();
-    await page.getByRole('combobox', { name: 'Seuil, condition 3' }).selectOption({ label: '60 jours' });
-    expect(await cliquerEtArreter(page, '[data-publier]')).toBe(0);
+    await page.goto('/clients/trehault');
+    await page.locator('button[data-choix="Refusée"]').click();
+    await terminer(page);
+    // Déjà décidée : le bouton est masqué, le clic est envoyé par script, comme si l'écran n'était pas encore à jour.
+    const lancees = await page.evaluate(() => {
+      document.querySelector<HTMLElement>('button[data-choix="Refusée"]')!.click();
+      return document.getAnimations().filter((a) => !(a instanceof CSSTransition)).length;
+    });
+    await expect(page.getByRole('status')).toContainText('Décision non inscrite');
+    expect(lancees).toBe(0);
     expect(await trait(page)).toBe(1);
   });
 });

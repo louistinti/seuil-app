@@ -45,6 +45,14 @@ export function effacerMessage() {
   boutonFermer()!.hidden = true;
 }
 
+/** Retire de l'adresse le client cherché : sans quoi un rechargement filtrerait encore sur lui. */
+export function oublierClientCherche() {
+  const adresse = new URL(location.href);
+  if (!adresse.searchParams.has('client')) return;
+  adresse.searchParams.delete('client');
+  history.replaceState(null, '', adresse);
+}
+
 const ETATS: Record<Resultat, { etat: string; icone: NomIcone }> = {
   Acceptée: { etat: 'accepted', icone: 'coche' },
   Refusée: { etat: 'refused', icone: 'croix' },

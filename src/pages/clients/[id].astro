@@ -133,7 +133,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
           {d.regle === 4 ? "Les règles n'avaient pas tranché." : <><span>Les règles recommandaient :</span> <Badge resultat={d.resultat} /></>}
         </p>
         <BlocRegle decision={d} />
-        <ul class="verifications chiffres">
+        <p class="titre-verifications petit texte-secondaire" id="titre-verifications">Conditions pour accepter (règle 2)</p>
+        <ul class="verifications chiffres" aria-labelledby="titre-verifications">
           {
             verifications(d).map((x) => (
               <li data-ok={x.ok ? 'oui' : 'non'}>
@@ -351,6 +352,11 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
 
   .montant {
     white-space: nowrap;
+  }
+
+  /* Le titre tient à sa liste, plus qu'au bloc au-dessus. */
+  .titre-verifications {
+    margin-bottom: calc(-1 * var(--space-100));
   }
 
   .verifications {
