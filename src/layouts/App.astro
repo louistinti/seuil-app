@@ -81,6 +81,7 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
         </div>
         <div class="message-app si-pret">
           <p role="status" data-message></p>
+          <button type="button" data-message-action hidden></button>
           <button type="button" aria-label="Fermer le message" data-message-fermer hidden><Icone nom="fermer" /></button>
         </div>
         <div class="si-pret"><slot /></div>

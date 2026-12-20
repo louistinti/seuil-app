@@ -282,7 +282,7 @@ test.describe('brouillon de règle', () => {
     await seuilRetard(page).selectOption({ label: '60 jours' });
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     const largeur = async (l: Locator) => (await l.boundingBox())!.width;
-    expect(await largeur(page.getByRole('button', { name: 'Publier' }))).toBe(await largeur(page.locator('main')));
+    expect(await largeur(page.getByRole('button', { name: 'Publier' }).first())).toBe(await largeur(page.locator('main')));
   });
 
   test('l’écran s’ouvre en lecture et « Brouillon non publié » n’apparaît qu’avec un brouillon', async ({ page }) => {
@@ -290,13 +290,13 @@ test.describe('brouillon de règle', () => {
     await expect(page.getByText('Règle publiée', { exact: true })).toBeVisible();
     await expect(page.getByRole('combobox')).toHaveCount(0);
     await expect(etiquette(page)).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Publier' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Publier' }).first()).toBeHidden();
 
     await page.getByRole('button', { name: 'Modifier' }).click();
     await seuilRetard(page).selectOption({ label: '60 jours' });
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     await expect(etiquette(page)).toHaveText('Brouillon non publié');
-    await expect(page.getByRole('button', { name: 'Publier' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Publier' }).first()).toBeVisible();
     await page.reload();
     await expect(etiquette(page)).toHaveText('Brouillon non publié');
 
@@ -311,7 +311,7 @@ test.describe('brouillon de règle', () => {
   });
 
   test('« Publier » n’est là que s’il peut aboutir : un brouillon enregistré, hors modification, pas encore envoyé', async ({ page }) => {
-    const publier = page.getByRole('button', { name: 'Publier' });
+    const publier = page.getByRole('button', { name: 'Publier' }).first();
     await page.goto('/regles');
     await page.getByRole('button', { name: 'Modifier' }).click();
     await expect(publier).toBeHidden();

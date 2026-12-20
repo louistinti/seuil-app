@@ -4,8 +4,8 @@ import type { Resultat } from '../simulateur';
 import { typo } from '../typo';
 import { protegerDepart } from './confirmation';
 import { demandeParId, utilisateur } from './donnees';
-import { annoncer, effacerMessage } from './dom';
-import { derniereDecision, entreeDecision, lireMotif, motifRequis, peutDecider, type EntreeDecision } from './journal';
+import { annoncer, effacerMessage, type ActionMessage } from './dom';
+import { derniereDecision, entreeAnnulation, entreeDecision, lireMotif, motifRequis, peutDecider, type EntreeDecision } from './journal';
 import { ajouter, estVide, lireEtat, suivre } from './stockage';
 
 const CONFIRMER: Record<Resultat, string> = {
@@ -15,6 +15,22 @@ const CONFIRMER: Record<Resultat, string> = {
 };
 
 export const dejaDecidee = (id: string) => `La demande de ${demandeParId(id).client.nom} vient d'être décidée dans un autre onglet.`;
+
+/** « Annuler », dans le message qui suit une décision. `apres` montre la demande, de nouveau à décider, et y met le focus. */
+export const annulation = (entree: EntreeDecision, apres: () => void): ActionMessage => ({
+  libelle: 'Annuler',
+  nom: `Annuler la décision pour ${entree.client}`,
+  faire: () => {
+    if (derniereDecision(lireEtat().journal, entree.demande)?.id !== entree.id) {
+      annoncer('echec', 'Décision non annulée', `La demande de ${entree.client} a changé dans un autre onglet.`);
+      document.querySelector<HTMLElement>('#contenu')?.focus({ preventScroll: true });
+      return;
+    }
+    ajouter(entreeAnnulation(entree, utilisateur.nom, new Date()));
+    annoncer('reussite', 'Décision annulée', `La demande de ${entree.client} attend de nouveau une décision.`);
+    apres();
+  },
+});
 
 /** Pourquoi un motif est demandé : la phrase rappelle ce que la règle a établi, ou qu'aucune n'a tranché. */
 function aide(id: string, choix: Resultat): string {

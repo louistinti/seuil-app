@@ -88,9 +88,9 @@ const filtres = [
 </App>
 
 <script>
-  import { brancherDecision, dejaDecidee } from '../lib/app/decision-dom';
+  import { annulation, brancherDecision, dejaDecidee } from '../lib/app/decision-dom';
   import { demandeParId } from '../lib/app/donnees';
-  import { annoncer, effacerMessage, oublierClientCherche } from '../lib/app/dom';
+  import { annoncer, effacerMessage, oublierDansAdresse } from '../lib/app/dom';
   import { compteurs, correspond, file, resumeFile, suggestions, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
   import { derniereDecision, type EntreeDecision } from '../lib/app/journal';
   import { refermer } from '../lib/app/mouvement';
@@ -107,6 +107,10 @@ const filtres = [
 
   let filtre: Filtre = 'toutes';
   let selection = panneaux.find((p) => !p.hidden)!.dataset.panneau!;
+  // Demande à ouvrir, depuis une fiche client : la file reste entière.
+  const demandee = new URLSearchParams(location.search).get('demande');
+  const aOuvrir = file(lireEtat().journal).find((d) => d.id === demandee)?.id;
+  selection = aOuvrir ?? selection;
   // Connexion lente : ce qui est déjà tapé passe avant l'adresse.
   recherche.value ||= new URLSearchParams(location.search).get('client') ?? '';
 
@@ -180,6 +184,7 @@ const filtres = [
 
   const ouvrir = (id: string) => {
     effacerMessage();
+    oublierDansAdresse('demande');
     selection = id;
     afficher();
     const d = demandeParId(id);
@@ -203,7 +208,7 @@ const filtres = [
     else {
       filtre = 'toutes';
       recherche.value = '';
-      oublierClientCherche();
+      oublierDansAdresse('client');
     }
     afficher();
     annoncerNombre();
@@ -211,7 +216,7 @@ const filtres = [
   });
 
   recherche.addEventListener('input', () => {
-    oublierClientCherche();
+    oublierDansAdresse('client');
     afficher();
     annoncerNombre();
   });
@@ -239,8 +244,20 @@ const filtres = [
     if (visibles().length > 0 || file(lireEtat().journal).length === 0) return;
     filtre = 'toutes';
     recherche.value = '';
-    oublierClientCherche();
+    oublierDansAdresse('client');
     afficher();
+  };
+
+  /** Demande revenue dans la file : la montrer, même si la vue la cachait. */
+  const remontrer = (id: string) => {
+    if (!visibles().some((d) => d.id === id)) {
+      filtre = 'toutes';
+      recherche.value = '';
+      oublierDansAdresse('client');
+    }
+    selection = id;
+    afficher();
+    viserTitre();
   };
 
   const apres = (entree: EntreeDecision) => {
@@ -249,6 +266,7 @@ const filtres = [
       'reussite',
       `Commande de ${entree.client} ${entree.decision === 'Acceptée' ? 'acceptée' : 'refusée'}`,
       "Décision inscrite au journal. Démonstration : rien n'est envoyé.",
+      annulation(entree, () => remontrer(entree.demande)),
     );
     viserTitre();
   };
@@ -270,6 +288,7 @@ const filtres = [
   for (const p of panneaux) brancherDecision(p, p.dataset.panneau!, apres, viserTitre);
 
   suivre(afficher);
+  if (aOuvrir) viserTitre();
 </script>
 
 <style>

@@ -5,17 +5,25 @@ import { typo } from '../typo';
 import { dessinerTrait } from './mouvement';
 
 const zoneMessage = () => document.querySelector<HTMLElement>('[data-message]');
+const boutonAction = () => document.querySelector<HTMLButtonElement>('[data-message-action]');
 const boutonFermer = () => document.querySelector<HTMLElement>('[data-message-fermer]');
 
 /** Réussite (vert), échec (rouge), attention (orange : changement venu d'un autre onglet), info (neutre : rien n'a changé). */
 export type Ton = 'reussite' | 'echec' | 'attention' | 'info';
 const ICONES_TON: Record<Ton, NomIcone> = { reussite: 'coche', echec: 'alerte', attention: 'alerte', info: 'info' };
 
+/** Ce que le message permet de faire tout de suite. `nom` est lu par les lecteurs d'écran et commence par le libellé. */
+export interface ActionMessage {
+  libelle: string;
+  nom: string;
+  faire: () => void;
+}
+
 /**
  * Message de la zone role="status". Il reste en haut de la fenêtre pendant le défilement.
  * Le titre dit à lui seul si l'action a réussi ; il s'écrit sans point final.
  */
-export function annoncer(ton: Ton, titre: string, detail?: string) {
+export function annoncer(ton: Ton, titre: string, detail?: string, action?: ActionMessage) {
   const zone = zoneMessage();
   if (!zone) return;
   const icone = document.createElement('span');
@@ -35,6 +43,11 @@ export function annoncer(ton: Ton, titre: string, detail?: string) {
   }
   zone.closest<HTMLElement>('.message-app')!.dataset.ton = ton;
   zone.replaceChildren(icone, textes);
+  const bouton = boutonAction()!;
+  bouton.hidden = !action;
+  bouton.textContent = action?.libelle ?? '';
+  bouton.setAttribute('aria-label', action?.nom ?? '');
+  bouton.onclick = action?.faire ?? null;
   boutonFermer()!.hidden = false;
   if (ton === 'reussite') dessinerTrait(icone);
 }
@@ -42,14 +55,17 @@ export function annoncer(ton: Ton, titre: string, detail?: string) {
 /** Retire le message : à la demande, ou quand la personne passe à autre chose. */
 export function effacerMessage() {
   zoneMessage()?.replaceChildren();
+  const bouton = boutonAction()!;
+  bouton.hidden = true;
+  bouton.textContent = '';
   boutonFermer()!.hidden = true;
 }
 
-/** Retire de l'adresse le client cherché : sans quoi un rechargement filtrerait encore sur lui. */
-export function oublierClientCherche() {
+/** Retire de l'adresse le client cherché, ou la demande à ouvrir : sans quoi un rechargement y reviendrait. */
+export function oublierDansAdresse(cle: 'client' | 'demande') {
   const adresse = new URL(location.href);
-  if (!adresse.searchParams.has('client')) return;
-  adresse.searchParams.delete('client');
+  if (!adresse.searchParams.has(cle)) return;
+  adresse.searchParams.delete(cle);
   history.replaceState(null, '', adresse);
 }
 

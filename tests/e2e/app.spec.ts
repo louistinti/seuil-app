@@ -264,11 +264,11 @@ test.describe('éditeur de règles', () => {
     await expect(page.locator('[data-resume-test]').getByText('1 décision sur 5 change par rapport aux règles publiées.')).toBeVisible();
     expect(await axe(page)).toEqual([]);
 
-    await expect(page.getByRole('button', { name: 'Publier' })).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Publier' }).first()).toBeHidden();
     await page.getByRole('button', { name: 'Enregistrer' }).click();
     await expect(page.getByRole('button', { name: 'Modifier' })).toBeFocused();
     await expect(page.getByText('Brouillon enregistré', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: 'Publier' }).click();
+    await page.getByRole('button', { name: 'Publier' }).first().click();
     await expect(page.getByRole('status').filter({ hasText: "la règle n'est pas publiée" })).toBeVisible();
 
     await page.getByRole('link', { name: "Voir l'historique" }).click();

@@ -31,6 +31,9 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
         regles.map((r) =>
           r.ordre === ORDRE_BROUILLON ? (
             <CarteRegle regle={r} modifiable>
+              <p class="texte-secondaire petit" data-aide-retard hidden>
+                Le pire retard sur 12 mois ne compte que les factures réglées. Une facture encore impayée est un retard en cours.
+              </p>
               <p class="petit resume-edition" data-resume-edition hidden></p>
               <p class="texte-secondaire petit chiffres" data-publiee hidden>
                 <strong>Règle publiée, celle qui décide :</strong> {minuscule(texteConditions(reglePubliee))}
@@ -50,6 +53,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
                 </div>
               </div>
               <div class="actions-app" data-pied-lecture>
+                <button type="button" class="bouton bouton--principal bouton--compact publier-carte" data-publier hidden>Publier<Icone nom="fleche" /></button>
                 <button type="button" class="bouton bouton--verre bouton--compact" data-modifier>
                   Modifier
                 </button>
@@ -127,6 +131,8 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const carte = $('[data-regle-modifiable]');
   const conteneur = $('[data-blocs]');
+  /** En haut de l'écran, et dans la carte sur une colonne : après « Enregistrer », le premier est hors de vue. */
+  const publier = document.querySelectorAll<HTMLElement>('[data-publier]');
   const element = <K extends keyof HTMLElementTagNameMap>(nom: K, proprietes: Record<string, string>): HTMLElementTagNameMap[K] =>
     Object.assign(document.createElement(nom), proprietes);
 
@@ -222,7 +228,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     $('[data-publiee]').hidden = etat === 'aucun';
     $('[data-revenir]').hidden = etat === 'aucun';
     // Seulement quand il peut aboutir : un brouillon enregistré, hors modification, dont la validation n'est pas déjà demandée.
-    $('[data-publier]').hidden = etat !== 'non_publie' || edition;
+    for (const bouton of publier) bouton.hidden = etat !== 'non_publie' || edition;
     $('[data-etat-brouillon-texte]').textContent = etat === 'validation_demandee' ? 'Validation demandée' : 'Brouillon non publié';
   };
 
@@ -233,6 +239,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     $('[data-pied-edition]').hidden = !edition;
     $('[data-resume-edition]').hidden = !edition;
     $('[data-pied-lecture]').hidden = edition;
+    $('[data-aide-retard]').hidden = !edition || !regle.conditions.some((c) => c.mesure === 'pire_retard_12_mois');
     $('[data-ajouter]').hidden = regle.conditions.length >= CONDITIONS_MAX;
     dessinerBlocs();
     dessinerTest();
@@ -296,12 +303,13 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     afficher();
     $('[data-modifier]').focus();
   });
-  $('[data-publier]').addEventListener('click', () => {
+  const demanderValidation = () => {
     journaliser('Validation demandée');
     annoncer('reussite', 'Validation demandée à la direction financière', "Démonstration : rien n'est envoyé, la règle n'est pas publiée.");
     // « Publier » a disparu : le focus va à l'action qui reste.
     $('[data-modifier]').focus({ preventScroll: true });
-  });
+  };
+  for (const bouton of publier) bouton.addEventListener('click', demanderValidation);
 
   // Changement venu d'ailleurs : réinitialisation, ou brouillon enregistré dans un autre onglet.
   // Une modification en cours n'est jamais écrasée, sauf par une réinitialisation.
@@ -398,6 +406,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
   /* Sur deux colonnes, la même phrase est déjà à côté, sous le test. */
   @media (min-width: 1024px) {
+    .publier-carte,
     .resume-edition {
       display: none;
     }

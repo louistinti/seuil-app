@@ -7,7 +7,7 @@ import { affichageUsage, clients as clientsSimulateur, decider, type Client } fr
 import { clients, demandeParId, demandes, fiches } from './donnees';
 import { chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
 import { apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, suggestions, tauxBoutEnBout, trouve } from './file';
-import { annonceMotif, entreeDecision, entreeRegle, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
+import { annonceMotif, derniereDecision, entreeAnnulation, entreeDecision, entreeRegle, lireMotif, motifRequis, peutDecider, type Entree, type EntreeDecision } from './journal';
 import { ajouterCondition, blocsLecture, blocsRegle, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
 import { relire } from './stockage';
 
@@ -151,6 +151,23 @@ describe('file des exceptions', () => {
     expect(suggestions(liste, ' ')).toEqual([]);
   });
 
+  it('une décision annulée remet la demande dans son état d’avant, sans rien effacer du journal', () => {
+    const annuler = (journal: Entree[]): Entree[] => [...journal, entreeAnnulation(journal.at(-1) as EntreeDecision, 'Test', DATE)];
+    let journal = annuler(decide([], 'D-1040', 'Acceptée'));
+    expect(journal.map((e) => e.type)).toEqual(['decision', 'annulation']);
+    expect(ids(file(journal))).toEqual(['brevanne', 'haut-lauzet', 'orvelle']);
+    expect(derniereDecision(journal, 'D-1040')).toBeUndefined();
+    expect(peutDecider('D-1040', 'Refusée', journal)).toBe(true);
+
+    // Renvoyée depuis la fiche, acceptée, puis annulée : elle attend de nouveau dans la file.
+    journal = annuler(decide(decide([], 'D-1041', "Envoyée à l'analyste"), 'D-1041', 'Acceptée'));
+    expect(derniereDecision(journal, 'D-1041')?.decision).toBe("Envoyée à l'analyste");
+    expect(ids(file(journal))).toContain('valdorre');
+
+    // Un renvoi annulé ne compte plus dans le taux.
+    expect(tauxBoutEnBout(annuler(decide([], 'D-1041', "Envoyée à l'analyste"))).tranchees).toBe(2);
+  });
+
   it('taux de traitement de bout en bout : 2 demandes sur 5, puis 1 sur 5 après un renvoi à l’analyste', () => {
     expect(tauxBoutEnBout([])).toMatchObject({ tranchees: 2, recues: 5 });
     expect(plat(tauxBoutEnBout([]).affichage)).toBe('40,0 %');
@@ -232,7 +249,7 @@ describe('état gardé dans le navigateur', () => {
   const entree = entreeDecision(demandeParId('D-1040'), 'Acceptée', '', 'Test', DATE);
   it('relit ce qui a été enregistré', () => {
     const sansRecommandation = entreeDecision(demandeParId('D-1039'), 'Refusée', MOTIF, 'Test', DATE);
-    const etat = { version: 1, journal: [entree, sansRecommandation], brouillon: reglePubliee };
+    const etat = { version: 1, journal: [entree, sansRecommandation, entreeAnnulation(entree, 'Test', DATE)], brouillon: reglePubliee };
     expect(relire(JSON.stringify(etat))).toEqual(etat);
   });
   it.each([null, '', '{', 'null', '[]', '{"version":2,"journal":[]}', '{"version":1}'])('repart d’un état vide avec %j', (json) => {
@@ -241,7 +258,7 @@ describe('état gardé dans le navigateur', () => {
   it('ignore les entrées et le brouillon illisibles', () => {
     const etat = {
       version: 1,
-      journal: [{ ...entree, decision: 'Autre' }, { ...entree, quand: 'hier' }, 3, entree],
+      journal: [{ ...entree, decision: 'Autre' }, { ...entree, quand: 'hier' }, { ...entreeAnnulation(entree, 'Test', DATE), annule: 1 }, 3, entree],
       brouillon: { resultat: 'Acceptée', conditions: [{ mesure: 'inconnue', comparaison: 'nul' }] },
     };
     expect(relire(JSON.stringify(etat))).toEqual({ version: 1, journal: [entree], brouillon: null });

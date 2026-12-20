@@ -175,6 +175,8 @@ html {
 }
 
 .message-app [data-message]:not(:empty) {
+  flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: var(--space-150);
@@ -264,6 +266,15 @@ html {
   cursor: pointer;
 }
 
+.message-app [data-message-action] {
+  width: auto;
+  padding: 0 var(--space-150);
+  border: calc(var(--space-050) / 4) solid var(--color-border-strong);
+  font-size: var(--text-sm-size);
+  line-height: var(--text-sm-line);
+  font-weight: var(--title-sm-weight);
+}
+
 .message-app button:hover {
   background: var(--color-bg-subtle);
 }
@@ -271,6 +282,25 @@ html {
 /* Ce qui prend le focus ne passe pas sous le message. */
 html:has([data-message]:not(:empty)) {
   scroll-padding-top: calc(var(--space-1600) + var(--space-400));
+}
+
+/* Sur mobile, l'action passe sous le texte, alignée sur lui : à côté, elle le serrerait sur six lignes. */
+@media (max-width: 767px) {
+  .message-app:has([data-message-action]:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--space-100);
+  }
+
+  .message-app [data-message-action] {
+    grid-area: 2 / 1;
+    justify-self: start;
+    margin: 0 0 var(--space-150) calc(var(--space-500) + var(--space-150));
+  }
+
+  html:has([data-message-action]:not([hidden])) {
+    scroll-padding-top: calc(var(--space-1600) + var(--space-1000) + var(--space-300));
+  }
 }
 
 /* État vide : phrase, précision et suite possible. */

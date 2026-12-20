@@ -29,7 +29,7 @@ const nouveau = sansHistorique(client);
 const pire = nouveau ? 'Aucune facture réglée' : `Pire retard réglé sur 12 mois : ${jours(client.pire_retard_12_mois_jours)}`;
 const auxRegles = d.resultat !== "Envoyée à l'analyste";
 const maximum = Math.max(1, ...fiche.retards_par_mois.map((m) => m.jours));
-const lienFile = `/exceptions?client=${encodeURIComponent(client.nom)}`;
+const lienFile = `/exceptions?demande=${demande.id}`;
 const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0);
 ---
 
@@ -120,10 +120,10 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     <div class="pile-app">
       <section class="carte-app" aria-labelledby="titre-decision" data-decision={demande.id} data-lien-file={lienFile}>
         <div class="entete-carte">
-          <p class="texte-secondaire petit" data-surtitre>{auxRegles ? 'Décision recommandée' : d.regle === 4 ? "Les règles n'ont pas tranché" : 'À décider par un analyste'}</p>
-          <span class="etat" data-etat-decision><Badge resultat={d.resultat} /></span>
+          <p class="texte-secondaire petit" data-surtitre>{auxRegles ? 'Décision recommandée' : d.regle === 4 ? "Les règles n'ont pas tranché" : "Envoyée à l'analyste par la règle 3"}</p>
+          <span class="etat" data-etat-decision><Badge resultat={d.resultat} texte={auxRegles ? undefined : 'À vous de décider'} /></span>
         </div>
-        <h2 class="verdict" id="titre-decision">{v.avant}<span class="chiffres montant">{v.montant}</span><span data-verdict-suite>{v.apres}</span></h2>
+        <h2 class="verdict" id="titre-decision">{v.avant}<span class="chiffres montant">{v.montant}</span><span data-verdict-suite>{auxRegles ? v.apres : ' attend votre décision.'}</span></h2>
         <div class="suite" data-suite hidden>
           <p class="petit" tabindex="-1" data-focus data-suite-texte></p>
           <p class="petit texte-secondaire" data-suite-motif></p>
@@ -202,7 +202,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
 </App>
 
 <script>
-  import { brancherDecision } from '../../lib/app/decision-dom';
+  import { annulation, brancherDecision } from '../../lib/app/decision-dom';
   import { annoncer, badge } from '../../lib/app/dom';
   import { suiteVerdict } from '../../lib/app/fiche';
   import { derniereDecision, moment, type EntreeDecision } from '../../lib/app/journal';
@@ -215,8 +215,9 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   if (carte.querySelector('[data-motif]')) {
     const viserDecision = () => $('[data-suite-texte]').focus();
     const apres = (entree: EntreeDecision) => {
-      if (entree.decision === "Envoyée à l'analyste") annoncer('reussite', 'Demande ajoutée à la file des exceptions', "Motif inscrit au journal. Démonstration : rien n'est envoyé.");
-      else annoncer('reussite', 'Décision inscrite au journal', "Démonstration : rien n'est envoyé.");
+      const annuler = annulation(entree, () => $('[data-choix]').focus());
+      if (entree.decision === "Envoyée à l'analyste") annoncer('reussite', 'Demande ajoutée à la file des exceptions', "Motif inscrit au journal. Démonstration : rien n'est envoyé.", annuler);
+      else annoncer('reussite', 'Décision inscrite au journal', "Démonstration : rien n'est envoyé.", annuler);
       viserDecision();
     };
     brancherDecision(carte, id, apres, viserDecision);

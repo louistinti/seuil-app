@@ -1,6 +1,6 @@
 ---
 // Entrée du journal d'audit, dans un <template> cloné par le script de la page (src/pages/journal.astro).
-// Deux variantes : décision sur une demande, action sur une règle.
+// Deux variantes : décision sur une demande ; action sur une règle, ou décision annulée (titre et phrase).
 interface Props {
   variante: 'decision' | 'regle';
 }
@@ -102,6 +102,9 @@ const { variante } = Astro.props;
 
   .resultat {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-050) var(--space-100);
   }
 
   @media (max-width: 1023px) {
