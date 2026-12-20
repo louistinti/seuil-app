@@ -73,3 +73,25 @@ test('en modification, sur une colonne, l’effet se lit dans la carte, sans dé
   await bouton(page, 'Annuler').click();
   await expect(resume).toBeHidden();
 });
+
+test('la phrase qui annonce un changement passe en orange, et redevient neutre sans changement', async ({ page, viewport }) => {
+  await page.goto('/regles');
+  await bouton(page, 'Modifier').click();
+  const phrase = page.locator(viewport!.width >= 1024 ? '[data-resume-test]' : '[data-resume-edition]');
+  const orange = await page.evaluate(() => {
+    const temoin = document.body.appendChild(document.createElement('span'));
+    temoin.style.color = 'var(--color-state-warning-text)';
+    const { color } = getComputedStyle(temoin);
+    temoin.remove();
+    return color;
+  });
+  await expect(phrase).not.toHaveCSS('color', orange);
+  const seuil = page.getByRole('combobox', { name: 'Seuil, condition 1' });
+  const publie = await seuil.inputValue();
+  await seuil.selectOption('limite_110');
+  await expect(phrase).toHaveText('1 décision sur 5 change par rapport aux règles publiées.');
+  await expect(phrase).toHaveCSS('color', orange);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await seuil.selectOption(publie);
+  await expect(phrase).not.toHaveCSS('color', orange);
+});

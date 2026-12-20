@@ -190,6 +190,8 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     const resume = resumeTest(lignes);
     if ($('[data-resume-test]').textContent !== resume) $('[data-resume-test]').textContent = resume;
     $('[data-resume-edition]').textContent = resume;
+    const change = lignes.some((l) => l.change);
+    for (const phrase of ['[data-resume-test]', '[data-resume-edition]']) $(phrase).toggleAttribute('data-change', change);
   };
 
   const nonEnregistree = () => edition && !identiques(regle, enregistree());
@@ -387,6 +389,11 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   strong {
     color: var(--color-text-primary);
     font-weight: 500;
+  }
+
+  /* Même orange que le rappel « Avec les règles publiées » : on voit que la phrase vient de changer. */
+  [data-change] {
+    color: var(--color-state-warning-text);
   }
 
   /* Sur deux colonnes, la même phrase est déjà à côté, sous le test. */
