@@ -11,7 +11,7 @@ import { ajouter, estVide, lireEtat, suivre } from './stockage';
 const CONFIRMER: Record<Resultat, string> = {
   Acceptée: "Confirmer l'acceptation",
   Refusée: 'Confirmer le refus',
-  "Envoyée à l'analyste": "Confirmer l'envoi à l'analyste",
+  "Envoyée à l'analyste": 'Confirmer le renvoi dans la file',
 };
 
 export const dejaDecidee = (id: string) => `La demande de ${demandeParId(id).client.nom} vient d'être décidée dans un autre onglet.`;
@@ -25,6 +25,7 @@ function aide(id: string, choix: Resultat): string {
     const verbe = choix === 'Acceptée' ? 'acceptez' : 'refusez';
     return `Vous ${verbe} un dépassement de limite couvert par l'assurance-crédit, sans retard en cours. ${fin}`;
   }
+  if (choix === "Envoyée à l'analyste") return `Vous renvoyez dans la file une demande que la règle ${d.regle} ${d.resultat === 'Refusée' ? 'refuse' : 'accepte'}. ${fin}`;
   return `Vous contredisez la règle ${d.regle}, qui donne « ${d.resultat} » et non « ${choix} ». ${fin}`;
 }
 

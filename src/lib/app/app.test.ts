@@ -199,7 +199,7 @@ describe('motif et journal d’audit', () => {
     const file = ['Acceptée', 'Refusée'] as const;
     expect(annonceMotif(4, [...file])).toBe("Les règles n'ont pas tranché. Un motif écrit sera demandé, que vous acceptiez ou refusiez.");
     expect(annonceMotif(3, [...file])).toBe('La règle 3 vous laisse décider : le dépassement est couvert, sans retard en cours. Un motif écrit sera demandé, que vous acceptiez ou refusiez.');
-    expect(annonceMotif(2, ['Acceptée', "Envoyée à l'analyste"])).toBe("Un motif écrit sera demandé si vous l'envoyez à l'analyste : la règle 2 accepte cette commande.");
+    expect(annonceMotif(2, ['Acceptée', "Envoyée à l'analyste"])).toBe('Un motif écrit sera demandé si vous la renvoyez dans la file : la règle 2 accepte cette commande.');
     expect(annonceMotif(3, ['Refusée'])).toBe('Un motif écrit sera demandé si vous refusez : le dépassement est couvert, sans retard en cours.');
     expect(annonceMotif(2, ['Acceptée'])).toBeNull();
   });

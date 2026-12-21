@@ -106,7 +106,7 @@ test.describe('fiche client', () => {
     await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
     await page.getByLabel('Motif de votre décision').fill('Changement de dirigeant à vérifier.');
     await capturer(page, 'client-motif');
-    await page.getByRole('button', { name: "Confirmer l'envoi à l'analyste" }).click();
+    await page.getByRole('button', { name: 'Confirmer le renvoi dans la file' }).click();
     await page.getByRole('link', { name: 'Voir la demande dans la file' }).click();
     await expect(page.getByRole('heading', { name: 'Menuiseries Valdorre' })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);

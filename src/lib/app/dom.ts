@@ -92,11 +92,12 @@ const ETATS: Record<Resultat, { etat: string; icone: NomIcone }> = {
 };
 
 /** Badge d'état, identique à Badge.astro. */
-export function badge(resultat: Resultat): HTMLElement {
+/** `texte` remplace le libellé, par exemple « À vous de décider » : l'icône et la couleur restent celles du résultat. */
+export function badge(resultat: Resultat, texte: string = resultat): HTMLElement {
   const b = document.createElement('span');
   b.className = 'badge';
   b.dataset.etat = ETATS[resultat].etat;
   b.innerHTML = svgIcone(ETATS[resultat].icone, 14);
-  b.append(Object.assign(document.createElement('span'), { textContent: resultat }));
+  b.append(Object.assign(document.createElement('span'), { textContent: texte }));
   return b;
 }

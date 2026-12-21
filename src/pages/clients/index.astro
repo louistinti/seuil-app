@@ -4,11 +4,17 @@ import App from '../../layouts/App.astro';
 import Badge from '../../components/Badge.astro';
 import { clients, demandeParId, fiches } from '../../lib/app/donnees';
 import { affichageUsage, decider, euros } from '../../lib/simulateur';
+import { typo } from '../../lib/typo';
 
 const lignes = clients
   .map((client) => ({ client, fiche: fiches[client.id], demande: demandeParId(fiches[client.id].demande), usage: affichageUsage(decider(client, 0)) }))
   .sort((a, b) => a.client.nom.localeCompare(b.client.nom, 'fr'));
 const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`);
+// L'état dit ce qui attend une action ; le résultat des règles est sur la ligne du dessous, comme sur la fiche.
+const etatInitial = (regle: number, resultat: string) =>
+  regle <= 2
+    ? { badge: 'À confirmer', origine: typo(`Recommandée : ${resultat}`) }
+    : { badge: 'À vous de décider', origine: regle === 3 ? 'La règle 3 vous laisse décider' : "Les règles n'ont pas tranché" };
 ---
 
 <App titre="Clients" description="Les clients, leur encours, leur limite et l'état de leur demande. Données fictives." ecran="clients" recherche="clients">
@@ -54,8 +60,8 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
               <td role="cell">
                 <span class="libelle-mobile" aria-hidden="true">État</span>
                 <span class="double">
-                  <span class="etat" data-etat-demande><Badge resultat={demande.decision.resultat} /></span>
-                  <span class="second" data-origine>{demande.decision.regle <= 2 ? 'Selon les règles, à confirmer' : 'Selon les règles'}</span>
+                  <span class="etat" data-etat-demande><Badge resultat="Envoyée à l'analyste" texte={etatInitial(demande.decision.regle, demande.decision.resultat).badge} /></span>
+                  <span class="second" data-origine>{etatInitial(demande.decision.regle, demande.decision.resultat).origine}</span>
                 </span>
               </td>
             </tr>
@@ -84,6 +90,7 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
   const recherche = $<HTMLInputElement>('#recherche-client');
   const initiaux = new Map(lignes.map((l) => [l, [...$('[data-etat-demande]', l).childNodes]]));
   const usages = new Map(lignes.map((l) => [l, $('[data-usage]', l).textContent]));
+  const origines = new Map(lignes.map((l) => [l, $('[data-origine]', l).textContent]));
   // Connexion lente : ce qui est déjà tapé passe avant l'adresse.
   recherche.value ||= new URLSearchParams(location.search).get('client') ?? '';
 
@@ -126,9 +133,12 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
   suivre(({ journal }) => {
     for (const l of lignes) {
       const entree = derniereDecision(journal, l.dataset.demande!);
-      $('[data-etat-demande]', l).replaceChildren(...(entree ? [badge(entree.decision)] : initiaux.get(l)!));
-      const parLesRegles = Number(l.dataset.regle) <= 2;
-      $('[data-origine]', l).textContent = entree ? 'Décision prise' : parLesRegles ? 'Selon les règles, à confirmer' : 'Selon les règles';
+      // Renvoyée dans la file : personne n'a encore tranché, la demande attend.
+      const renvoyee = entree?.decision === "Envoyée à l'analyste";
+      $('[data-etat-demande]', l).replaceChildren(
+        ...(!entree ? initiaux.get(l)! : [renvoyee ? badge(entree.decision, 'À vous de décider') : badge(entree.decision)]),
+      );
+      $('[data-origine]', l).textContent = !entree ? origines.get(l)! : renvoyee ? 'Renvoyée dans la file' : 'Décision prise';
       // L'encours reste celui des factures : la commande acceptée s'affiche à part.
       $('[data-usage]', l).textContent = entree?.decision === 'Acceptée' ? acceptesNonFactures(Number(l.dataset.montant)) : usages.get(l)!;
     }

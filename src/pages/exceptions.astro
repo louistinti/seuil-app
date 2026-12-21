@@ -114,6 +114,7 @@ const filtres = [
   import { brancherSuggestions } from '../lib/app/suggestions';
   import { euros } from '../lib/simulateur';
   import { nomRegle } from '../lib/simulateur-affichage';
+  import { typo } from '../lib/typo';
 
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const tous = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
@@ -159,7 +160,7 @@ const filtres = [
       p.hidden = id !== selection;
       const renvoi = derniereDecision(journal, id);
       const texte = p.querySelector<HTMLElement>('[data-renvoi]');
-      if (texte && renvoi) texte.textContent = `Renvoyée par ${renvoi.auteur} : « ${renvoi.motif} »`;
+      if (texte && renvoi) texte.textContent = typo(`Renvoyée par ${renvoi.auteur} : « ${renvoi.motif} »`);
     }
 
     const n = compteurs(enFile);
@@ -186,11 +187,13 @@ const filtres = [
     // Le client cherché attend peut-être une décision, mais le filtre le cache : le dire, et ouvrir sa demande.
     const horsFiltre = saisie && montrees.length === 0 ? enFile.filter((d) => trouve(d.client.nom, saisie)) : [];
     const nomFiltre = chips.find((c) => c.dataset.filtre === filtre)!.querySelector('[data-filtre-nom]')!.textContent;
-    $('[data-sans-resultat-texte]').textContent = horsFiltre.length > 0
-      ? `Aucune demande pour « ${saisie} » avec le filtre « ${nomFiltre} ».`
-      : saisie
-        ? `Aucune demande en attente pour « ${saisie} ».`
-        : 'Aucune demande ne correspond à ce filtre.';
+    $('[data-sans-resultat-texte]').textContent = typo(
+      horsFiltre.length > 0
+        ? `Aucune demande pour « ${saisie} » avec le filtre « ${nomFiltre} ».`
+        : saisie
+          ? `Aucune demande en attente pour « ${saisie} ».`
+          : 'Aucune demande ne correspond à ce filtre.',
+    );
     for (const b of tous('[data-hors-filtre]')) b.hidden = !horsFiltre.some((d) => d.id === b.dataset.horsFiltre);
     for (const lien of tous('[data-fiche]')) lien.hidden = !saisie || !trouve(lien.dataset.fiche!, saisie);
     terminer();

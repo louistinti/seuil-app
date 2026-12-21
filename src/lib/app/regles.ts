@@ -85,7 +85,7 @@ export function blocsLecture(ordre: NumeroRegle): MotRegle[] {
       mot('et si'), bloc("aucun retard n'est en cours"),
     ];
   }
-  if (ordre === 4) return [mot("Dans tous les autres cas, la demande part chez l'analyste en"), bloc('priorité haute')];
+  if (ordre === 4) return [mot('Dans tous les autres cas, la demande part dans la file en'), bloc('priorité haute')];
   return blocsRegle(reglePubliee).map((b) => ({ texte: b.type === 'bloc' ? b.libelle : b.texte, bloc: b.type === 'bloc' }));
 }
 
