@@ -38,7 +38,7 @@ const etatInitial = (regle: number, resultat: string) =>
       <tbody role="rowgroup">
         {
           lignes.map(({ client, fiche, demande, usage }) => (
-            <tr role="row" data-client={client.nom} data-demande={demande.id} data-regle={demande.decision.regle} data-montant={demande.montant}>
+            <tr role="row" data-client={client.nom} data-demande={demande.id}>
               <th role="rowheader" scope="row">
                 <a href={`/clients/${client.id}`}>{client.nom}</a>
                 <span class="second">{fiche.client_depuis === null ? 'Nouveau client' : `Client depuis ${fiche.client_depuis}`}</span>
@@ -47,14 +47,11 @@ const etatInitial = (regle: number, resultat: string) =>
                 <span class="libelle-mobile" aria-hidden="true">Encours / limite</span>
                 <span class="double">
                   <span>{euros(client.encours)} / {client.limite === null ? 'aucune limite' : euros(client.limite)}</span>
-                  {client.limite !== null && client.encours > client.limite ? (
-                    <span class="second alerte">
-                      <Icone nom="alerte" taille={14} />
-                      <span data-usage>{usage}</span>
-                    </span>
-                  ) : (
-                    <span class="second" data-usage>{usage}</span>
-                  )}
+                  <span class="second usage" data-alerte={client.limite !== null && client.encours > client.limite ? '' : undefined}>
+                    <Icone nom="alerte" taille={14} />
+                    <span data-usage>{usage}</span>
+                  </span>
+                  <span class="second" data-ajout hidden />
                 </span>
               </td>
               <td role="cell" class="chiffres">
@@ -94,7 +91,8 @@ const etatInitial = (regle: number, resultat: string) =>
 
 <script>
   import { badge, oublierDansAdresse } from '../../lib/app/dom';
-  import { acceptesNonFactures } from '../../lib/app/fiche';
+  import { demandeParId } from '../../lib/app/donnees';
+  import { apresAccord } from '../../lib/app/fiche';
   import { suggestions, trouve } from '../../lib/app/file';
   import { derniereDecision } from '../../lib/app/journal';
   import { suivre } from '../../lib/app/stockage';
@@ -104,7 +102,7 @@ const etatInitial = (regle: number, resultat: string) =>
   const lignes = [...document.querySelectorAll<HTMLElement>('[data-client]')];
   const recherche = $<HTMLInputElement>('#recherche-client');
   const initiaux = new Map(lignes.map((l) => [l, [...$('[data-etat-demande]', l).childNodes]]));
-  const usages = new Map(lignes.map((l) => [l, $('[data-usage]', l).textContent]));
+  const usages = new Map(lignes.map((l) => [l, { texte: $('[data-usage]', l).textContent, alerte: $('.usage', l).hasAttribute('data-alerte') }]));
   const origines = new Map(lignes.map((l) => [l, $('[data-origine]', l).textContent]));
   // Connexion lente : ce qui est déjà tapé passe avant l'adresse.
   recherche.value ||= new URLSearchParams(location.search).get('client') ?? '';
@@ -154,8 +152,15 @@ const etatInitial = (regle: number, resultat: string) =>
         ...(!entree ? initiaux.get(l)! : [renvoyee ? badge(entree.decision, 'À vous de décider') : badge(entree.decision)]),
       );
       $('[data-origine]', l).textContent = !entree ? origines.get(l)! : renvoyee ? 'Renvoyée dans la file' : 'Décision prise';
-      // L'encours reste celui des factures : la commande acceptée s'affiche à part.
-      $('[data-usage]', l).textContent = entree?.decision === 'Acceptée' ? acceptesNonFactures(Number(l.dataset.montant)) : usages.get(l)!;
+      // L'encours et son pourcentage restent ceux des factures : la commande acceptée s'ajoute sur sa propre ligne.
+      // Avec elle au-delà de la limite, le dépassement remplace le pourcentage, comme sur la carte Limite de la fiche.
+      const { client, montant } = demandeParId(l.dataset.demande!);
+      const accord = entree?.decision === 'Acceptée' ? apresAccord(client, montant) : null;
+      const usage = usages.get(l)!;
+      $('[data-usage]', l).textContent = accord?.depasse ? accord.limite : usage.texte;
+      $('.usage', l).toggleAttribute('data-alerte', accord ? accord.depasse : usage.alerte);
+      $('[data-ajout]', l).textContent = accord?.encours ?? '';
+      $('[data-ajout]', l).hidden = !accord;
     }
   });
 </script>
@@ -268,11 +273,15 @@ const etatInitial = (regle: number, resultat: string) =>
 
   /* Dépassement de limite, retard en cours : en rouge, avec l'icône d'alerte, comme la facture échue de la fiche. */
   .alerte,
-  .second.alerte {
+  .usage[data-alerte] {
     display: inline-flex;
     align-items: center;
     gap: var(--space-050);
     color: var(--color-state-danger-text);
+  }
+
+  .usage:not([data-alerte]) :global(svg) {
+    display: none;
   }
 
   .second {

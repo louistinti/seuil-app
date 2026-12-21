@@ -15,8 +15,10 @@ interface Props {
   alerteValeur?: boolean;
   /** La ligne secondaire signale un problème, par exemple « Dépasse la limite de X € ». Peut changer côté navigateur (data-alerte). */
   alertePrecision?: boolean;
+  /** Réserve une ligne en plus, remplie côté navigateur (data-ajout), par exemple « + X € acceptés, non facturés ». */
+  ajout?: boolean;
 }
-const { libelle, valeur, precision, jauge, cle, alerteValeur = false, alertePrecision = false } = Astro.props;
+const { libelle, valeur, precision, jauge, cle, alerteValeur = false, alertePrecision = false, ajout = false } = Astro.props;
 ---
 
 <div class="carte-app carte-chiffre">
@@ -38,6 +40,7 @@ const { libelle, valeur, precision, jauge, cle, alerteValeur = false, alertePrec
       <span data-precision={cle}>{precision}</span>
     </span>
   </dd>
+  {ajout && <dd class="precision chiffres" data-ajout hidden />}
 </div>
 
 <style>

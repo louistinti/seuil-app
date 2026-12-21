@@ -48,7 +48,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   <div class="colonnes-app">
     <div class="pile-app">
       <dl class="cartes">
-        <CarteChiffre libelle="Encours" valeur={euros(client.encours)} precision={c.dansLaLimite ? `${c.usage} de la limite` : c.usage} jauge={client.limite === null ? undefined : c.jauge} cle="encours" alertePrecision={client.limite !== null && !c.dansLaLimite} />
+        <CarteChiffre libelle="Encours" valeur={euros(client.encours)} precision={c.dansLaLimite ? `${c.usage} de la limite` : c.usage} jauge={client.limite === null ? undefined : c.jauge} cle="encours" alertePrecision={client.limite !== null && !c.dansLaLimite} ajout />
         <CarteChiffre libelle="Limite de crédit" valeur={client.limite === null ? 'À fixer' : euros(client.limite)} precision={client.limite === null ? 'Aucune limite fixée' : `Disponible : ${c.disponible}`} cle="limite" />
         <CarteChiffre
           libelle="Retard en cours"
@@ -136,7 +136,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
           <a class="lien-app" href="/journal" data-suite-lien></a>
         </div>
         <p class="rappel petit texte-secondaire" data-rappel hidden>
-          {d.regle === 4 ? "Les règles n'avaient pas tranché." : <><span>Les règles recommandaient :</span> <Badge resultat={d.resultat} /></>}
+          {d.regle === 4 ? "Les règles n'avaient pas tranché." : d.regle === 3 ? 'La règle 3 vous laissait décider.' : <><span>Les règles recommandaient :</span> <Badge resultat={d.resultat} /></>}
         </p>
         <BlocRegle decision={d} />
         <p class="titre-verifications petit texte-secondaire" id="titre-verifications">Conditions pour accepter (règle 2)</p>
@@ -237,18 +237,20 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     suite: $('[data-verdict-suite]').textContent,
   };
 
-  // Après un accord, l'encours reste celui des factures : la commande acceptée s'affiche à part et réduit le disponible.
-  const precisions = (['encours', 'limite'] as const).map((cle) => {
-    const el = document.querySelector<HTMLElement>(`[data-precision="${cle}"]`)!;
-    return { cle, el, initial: el.textContent };
-  });
+  // Après un accord, l'encours et son pourcentage restent ceux des factures : la commande acceptée s'ajoute sur sa propre
+  // ligne et réduit le disponible.
+  const ajout = document.querySelector<HTMLElement>('[data-ajout]')!;
+  const limite = document.querySelector<HTMLElement>('[data-precision="limite"]')!;
+  const limiteInitiale = limite.textContent;
   suivre(({ journal }) => {
     const acceptee = derniereDecision(journal, id)?.decision === 'Acceptée';
     const demande = demandeParId(id);
     const textes = acceptee ? apresAccord(demande.client, demande.montant) : null;
-    for (const p of precisions) p.el.textContent = textes ? textes[p.cle] : p.initial;
+    ajout.textContent = textes?.encours ?? '';
+    ajout.hidden = !textes;
+    limite.textContent = textes?.limite ?? limiteInitiale;
     // Une commande acceptée au-delà de la limite : la carte Limite le signale comme l'encours.
-    precisions.find((p) => p.cle === 'limite')!.el.closest('.precision')!.toggleAttribute('data-alerte', Boolean(textes?.depasse));
+    limite.closest('.precision')!.toggleAttribute('data-alerte', Boolean(textes?.depasse));
   });
 
   // Une fois la demande décidée, la carte dit la décision, par qui et quand. La recommandation passe en rappel.

@@ -36,7 +36,7 @@
     },
     "comparaisons": { "depasse": "dépasse", "au_plus": "reste inférieur ou égal à" },
     "seuils": {
-      "euros": { "limite": "la limite", "limite_110": "la limite × 1,10" },
+      "euros": { "limite": "la limite", "limite_110": "la limite + 10 %" },
       "jours": { "j30": "30 jours", "j60": "60 jours" }
     },
     "conditions_nulles": { "retard_en_cours": "aucun retard n'est en cours", "pire_retard_12_mois": "aucun retard sur 12 mois" },

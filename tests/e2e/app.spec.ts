@@ -49,7 +49,7 @@ test.describe('file des exceptions', () => {
     const entree = page.getByRole('listitem').filter({ hasText: 'Groupe Orvelle' });
     await expect(entree).toContainText('Credit manager');
     await expect(entree).toContainText('Règle 3');
-    await expect(entree).toContainText("Envoyée à l'analyste");
+    await expect(entree).toContainText('Aucune, la règle 3 laisse décider');
     await expect(entree).toContainText('Acceptée');
     await expect(entree).toContainText(MOTIF);
     expect(await axe(page)).toEqual([]);
@@ -313,16 +313,60 @@ test.describe('fiche client', () => {
 
     await page.goto('/clients/orvelle');
     await expect(page.locator('.carte-chiffre').first()).toContainText(/412\s000\s€/);
-    await expect(precision('encours')).toHaveText(/^\+ 60\s000\s€ acceptés, non facturés$/);
+    await expect(precision('encours')).toHaveText(/^91,6\s%\sde la limite$/);
+    await expect(page.locator('[data-ajout]')).toHaveText(/^\+ 60\s000\s€ acceptés, non facturés$/);
     await expect(precision('limite')).toHaveText(/^Dépasse la limite de 22\s000\s€$/);
+    await expect(page.locator('[data-rappel]')).toHaveText('La règle 3 vous laissait décider.');
     expect(await axe(page)).toEqual([]);
 
     await page.goto('/clients');
-    await expect(page.getByRole('row').filter({ hasText: 'Groupe Orvelle' })).toContainText(/\+ 60\s000\s€ acceptés, non facturés/);
+    const orvelle = page.getByRole('row').filter({ hasText: 'Groupe Orvelle' });
+    await expect(orvelle.locator('[data-ajout]')).toHaveText(/^\+ 60\s000\s€ acceptés, non facturés$/);
+    await expect(orvelle.locator('[data-usage]')).toHaveText(/^Dépasse la limite de 22\s000\s€$/);
+    await expect(orvelle.locator('.usage svg')).toBeVisible();
+    expect(await axe(page)).toEqual([]);
 
     await page.goto('/clients/orvelle');
     await reinitialiser(page);
     await expect(precision('limite')).toHaveText(/^Disponible : 38\s000\s€$/);
+    await expect(page.locator('[data-ajout]')).toBeHidden();
+  });
+
+  test('après un accord dans la limite, la liste garde le pourcentage et ajoute la commande', async ({ page }) => {
+    await page.goto('/clients/valdorre');
+    await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
+    await page.goto('/clients');
+    const valdorre = page.getByRole('row').filter({ hasText: 'Menuiseries Valdorre' });
+    await expect(valdorre.locator('[data-usage]')).toHaveText(/^73,0\s%$/);
+    await expect(valdorre.locator('.usage svg')).toBeHidden();
+    await expect(valdorre.locator('[data-ajout]')).toHaveText(/^\+ 38\s000\s€ acceptés, non facturés$/);
+  });
+});
+
+test.describe('journal : recommandation et états vides', () => {
+  test('règle 3 : aucune recommandation, sans badge', async ({ page }) => {
+    await page.goto('/exceptions?demande=D-1040');
+    await accepterAvecMotif(panneau(page));
+    await page.goto('/journal');
+    await expect(page.locator('[data-champ="recommandation"]')).toHaveText('Aucune, la règle 3 laisse décider');
+    await expect(page.locator('[data-champ="recommandation"] .badge')).toHaveCount(0);
+  });
+
+  test('« Voir l’historique » sans modification de règle : l’état vide parle des règles', async ({ page }) => {
+    await page.goto('/journal?filtre=regles');
+    await expect(page.getByRole('heading', { name: 'Aucune modification de règle.' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Ouvrir les règles' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Voir tout le journal' })).toBeHidden();
+    expect(await axe(page)).toEqual([]);
+
+    await page.goto('/clients/valdorre');
+    await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
+    await page.goto('/journal?filtre=regles');
+    await page.getByRole('button', { name: 'Voir tout le journal' }).click();
+    await expect(page.locator('[data-entrees] > li')).toHaveCount(1);
+    await expect(page.locator('[data-filtre="toutes"]')).toBeFocused();
+    await page.locator('[data-filtre="contredites"]').click();
+    await expect(page.getByRole('heading', { name: 'Aucune décision contre la règle.' })).toBeVisible();
   });
 });
 
@@ -349,7 +393,7 @@ test.describe('éditeur de règles', () => {
 
     await page.getByRole('link', { name: "Voir l'historique" }).click();
     await expect(page.locator('[data-entrees] > li')).toHaveCount(2);
-    await expect(page.locator('[data-entrees]')).toContainText('la limite × 1,10');
+    await expect(page.locator('[data-entrees]')).toContainText(/la limite \+ 10\s%/);
     await page.goto('/exceptions');
     expect(await compteurs(page)).toEqual(['3', '2', '1']);
   });
