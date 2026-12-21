@@ -26,7 +26,7 @@ describe('traduction simulée', () => {
 describe('règles en blocs (identiques à contenu/regle-langage-naturel.json)', () => {
   it('A, B à préciser, B précisée de deux façons, C', () => {
     const t = (p: string) => (traduire(p) as { regle: RegleBrouillon }).regle;
-    expect(libelles(t(A))).toEqual(['Si', 'encours + commande', 'dépasse', 'la limite × 1,10', 'alors']);
+    expect(libelles(t(A))).toEqual(['Si', 'encours + commande', 'dépasse', 'la limite + 10 %', 'alors']);
     expect(libelles(t(B))).toEqual(['Si', 'retard à préciser', 'dépasse', '30 jours', 'alors']);
     expect(libelles(precision('B_retard_en_cours'))).toEqual(['Si', 'un retard en cours', 'dépasse', '30 jours', 'alors']);
     expect(libelles(precision('B_pire_retard_12_mois'))).toEqual(['Si', 'le pire retard sur 12 mois', 'dépasse', '30 jours', 'alors']);

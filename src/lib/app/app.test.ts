@@ -367,7 +367,7 @@ describe('éditeur de règles', () => {
     expect(resumeTest(lignes)).toMatch(/^Aucune décision ne change/);
   });
 
-  it('brouillon assoupli à la limite × 1,10 : Orvelle passe, le refus de Tréhault tient', () => {
+  it('brouillon assoupli à la limite + 10 % : Orvelle passe, le refus de Tréhault tient', () => {
     const lignes = testerBrouillon(modifier(reglePubliee, 0, 'seuil', 'limite_110'));
     expect(lignes.map((l) => l.resultat)).toEqual(['Acceptée', 'Refusée', 'Acceptée', "Envoyée à l'analyste", "Envoyée à l'analyste"]);
     expect(lignes[2].avant).toBe("Avec les règles en place : envoyée à l'analyste, règle 3.");
@@ -423,8 +423,10 @@ describe('éditeur de règles', () => {
     expect(lu(blocsRegle(reglePubliee))).toBe(
       "Si encours + commande reste inférieur ou égal à la limite et si aucun retard n'est en cours et si le pire retard sur 12 mois ne dépasse pas 30 jours",
     );
-    expect(lu(blocsLecture(1))).toBe('Si encours + commande dépasse la limite × 1,10 ou si un retard en cours dépasse 60 jours');
-    expect(lu(blocsLecture(3))).toContain('10 % au plus');
+    expect(lu(blocsLecture(1))).toBe('Si encours + commande dépasse la limite + 10 % ou si un retard en cours dépasse 60 jours');
+    expect(lu(blocsLecture(3))).toBe(
+      "Si encours + commande dépasse la limite sans dépasser la limite + 10 % et si l'assurance-crédit couvre l'encours après commande et si aucun retard n'est en cours",
+    );
     expect(texteRegle(reglePubliee)).toMatch(/^Règle 2 : Si .+, alors Acceptée\.$/);
   });
 });
@@ -450,7 +452,8 @@ describe('retours du test d’usage du 20/12/2026', () => {
 
   it('dans l’outil, les règles 3 et 4 disent à la personne qui lit qu’elle doit décider, avec le seuil du simulateur', () => {
     const textes = app.pour_qui_decide as Record<string, string>;
-    expect(textes['3']).toContain(`${seuils.depassement_max_pct} % au plus`);
+    expect(textes['3']).toContain(`la limite + ${seuils.depassement_max_pct} %`);
+    expect(app.libelles_regles['1']).toContain(`la limite + ${seuils.depassement_max_pct} %, ou retard en cours de plus de ${seuils.retard_en_cours_refus_jours} jours`);
     for (const n of ['3', '4']) {
       expect(textes[n]).toContain('à décider');
       expect(textes[n]).not.toMatch(/analyste/);

@@ -13,7 +13,7 @@ const filtres = [
 ---
 
 <App titre="Journal d'audit" description="Qui a décidé quoi, quand, selon quelle règle et pour quel motif. Données fictives." ecran="journal">
-  <p slot="sous-titre" class="texte-secondaire">Décisions prises dans ce navigateur, la plus récente d'abord. Aucune entrée ne se modifie.</p>
+  <p slot="sous-titre" class="texte-secondaire">Décisions et modifications de règles faites dans ce navigateur, les plus récentes d'abord. Aucune entrée ne se modifie.</p>
 
   <div class="chips-app" role="group" aria-label="Filtrer le journal" data-filtres hidden>
     {
@@ -29,12 +29,23 @@ const filtres = [
 
   <ol class="pile-app entrees" data-entrees hidden></ol>
 
-  <div class="vide-app" data-vide>
+  <!-- Un état vide par filtre : il parle de ce qu'on venait chercher. -->
+  <div class="vide-app" data-vide="toutes">
     <h2 class="titre-app">Aucune décision au journal.</h2>
     <p class="texte-secondaire petit">Traitez une demande de la file : elle apparaîtra ici avec sa règle et son motif.</p>
     <Bouton lien={{ libelle: 'Ouvrir la file des exceptions', href: '/exceptions' }} />
   </div>
-  <p class="vide-app" data-sans-resultat hidden>Aucune entrée ne correspond à ce filtre.</p>
+  <div class="vide-app" data-vide="contredites" hidden>
+    <h2 class="titre-app">Aucune décision contre la règle.</h2>
+    <p class="texte-secondaire petit">Une décision qui contredit une règle apparaîtra ici avec son motif.</p>
+    <button type="button" class="bouton bouton--secondaire" data-tout-voir>Voir tout le journal</button>
+  </div>
+  <div class="vide-app" data-vide="regles" hidden>
+    <h2 class="titre-app">Aucune modification de règle.</h2>
+    <p class="texte-secondaire petit">Les brouillons et les demandes de validation apparaîtront ici.</p>
+    <Bouton lien={{ libelle: 'Ouvrir les règles', href: '/regles' }} />
+    <button type="button" class="bouton bouton--secondaire" data-tout-voir>Voir tout le journal</button>
+  </div>
 
   <EntreeJournal variante="decision" />
   <EntreeJournal variante="regle" />
@@ -42,7 +53,7 @@ const filtres = [
 
 <script>
   import { badge } from '../lib/app/dom';
-  import { moment, type Entree } from '../lib/app/journal';
+  import { moment, type Entree, type EntreeDecision } from '../lib/app/journal';
   import { lireEtat, suivre } from '../lib/app/stockage';
   import { euros } from '../lib/simulateur';
   import { typo } from '../lib/typo';
@@ -50,10 +61,14 @@ const filtres = [
   type Filtre = 'toutes' | 'contredites' | 'regles';
   const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
   const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filtre]')];
+  const toutVoir = [...document.querySelectorAll<HTMLButtonElement>('[data-tout-voir]')];
   const demande = new URLSearchParams(location.search).get('filtre');
   let filtre: Filtre = demande === 'regles' || demande === 'contredites' ? demande : 'toutes';
 
   const correspond = (e: Entree, f: Filtre) => f === 'toutes' || (f === 'regles' ? e.type === 'regle' : e.type === 'decision' && e.contredit);
+
+  // En règles 3 et 4, les règles ne recommandent rien : pas de badge, qui se lirait comme une recommandation.
+  const sansRecommandation = (e: EntreeDecision) => (e.regle === 3 ? 'Aucune, la règle 3 laisse décider' : "Aucune, les règles n'ont pas tranché");
 
   // textContent partout : le motif est saisi librement.
   const dessiner = (e: Entree): Node => {
@@ -68,7 +83,7 @@ const filtres = [
       return noeud;
     }
     champ('titre').textContent = `${e.client}, commande de ${euros(e.montant)}`;
-    champ('recommandation').append(e.recommandation ? badge(e.recommandation) : "Aucune, les règles n'ont pas tranché");
+    champ('recommandation').append(e.recommandation && e.recommandation !== "Envoyée à l'analyste" ? badge(e.recommandation) : sansRecommandation(e));
     champ('decision').append(badge(e.decision));
     champ('regle').textContent = [`Règle ${e.regle}`, ...e.conditions].join('. ');
     champ('bloc-motif').hidden = !e.motif;
@@ -82,9 +97,11 @@ const filtres = [
     const montrees = entrees.filter((e) => correspond(e, filtre));
     $('[data-entrees]').replaceChildren(...montrees.map(dessiner));
     $('[data-entrees]').hidden = montrees.length === 0;
-    $('[data-vide]').hidden = entrees.length > 0;
+    // Journal vide : seul le filtre « Règles modifiées » garde son propre texte, on y arrive par « Voir l'historique ».
+    const vide = montrees.length > 0 ? null : entrees.length === 0 && filtre === 'contredites' ? 'toutes' : filtre;
+    for (const v of document.querySelectorAll<HTMLElement>('[data-vide]')) v.hidden = v.dataset.vide !== vide;
+    for (const b of toutVoir) b.hidden = entrees.length === 0;
     $('[data-filtres]').hidden = entrees.length === 0;
-    $('[data-sans-resultat]').hidden = entrees.length === 0 || montrees.length > 0;
     for (const c of chips) {
       const cle = c.dataset.filtre as Filtre;
       c.setAttribute('aria-pressed', String(cle === filtre));
@@ -92,12 +109,18 @@ const filtres = [
     }
   };
 
-  for (const c of chips) {
-    c.addEventListener('click', () => {
-      filtre = c.dataset.filtre as Filtre;
-      afficher();
-      const n = $('[data-entrees]').childElementCount;
-      $('[data-annonce]').textContent = `${n} entrée${n > 1 ? 's' : ''} affichée${n > 1 ? 's' : ''}.`;
+  const filtrer = (f: Filtre) => {
+    filtre = f;
+    afficher();
+    const n = $('[data-entrees]').childElementCount;
+    $('[data-annonce]').textContent = `${n} entrée${n > 1 ? 's' : ''} affichée${n > 1 ? 's' : ''}.`;
+  };
+  for (const c of chips) c.addEventListener('click', () => filtrer(c.dataset.filtre as Filtre));
+  // Le bouton disparaît avec l'état vide : le focus va au filtre qu'il vient de choisir.
+  for (const b of toutVoir) {
+    b.addEventListener('click', () => {
+      filtrer('toutes');
+      $('[data-filtre="toutes"]').focus();
     });
   }
   suivre(afficher);
@@ -110,7 +133,7 @@ const filtres = [
     list-style: none;
   }
 
-  [data-sans-resultat] {
+  [data-filtres]:not([hidden]) ~ .vide-app {
     margin-top: var(--space-300);
   }
 </style>

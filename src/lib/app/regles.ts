@@ -70,18 +70,18 @@ export interface MotRegle {
 export function blocsLecture(ordre: NumeroRegle): MotRegle[] {
   const mot = (texte: string): MotRegle => ({ texte, bloc: false });
   const bloc = (texte: string): MotRegle => ({ texte, bloc: true });
-  const pct = seuils.depassement_max_pct;
+  // Une seule écriture du plafond, la même que dans les conditions en cause du moteur.
+  const plafond = `la limite + ${seuils.depassement_max_pct}${INSECABLE}%`;
   if (ordre === 1) {
-    const coefficient = ((100 + pct) / 100).toFixed(2).replace('.', ',');
     return [
-      mot('Si'), bloc('encours + commande'), bloc('dépasse'), bloc(`la limite × ${coefficient}`),
+      mot('Si'), bloc('encours + commande'), bloc('dépasse'), bloc(plafond),
       mot('ou si'), bloc('un retard en cours'), bloc('dépasse'), bloc(`${seuils.retard_en_cours_refus_jours}${INSECABLE}jours`),
     ];
   }
   if (ordre === 3) {
     return [
-      mot('Si'), bloc('encours + commande'), bloc('dépasse la limite de'), bloc(`${pct}${INSECABLE}% au plus`),
-      mot('et si'), bloc("la couverture d'assurance-crédit"), bloc('couvre'), bloc("l'encours après commande"),
+      mot('Si'), bloc('encours + commande'), bloc('dépasse'), bloc('la limite'), mot('sans dépasser'), bloc(plafond),
+      mot('et si'), bloc("l'assurance-crédit"), bloc('couvre'), bloc("l'encours après commande"),
       mot('et si'), bloc("aucun retard n'est en cours"),
     ];
   }

@@ -76,7 +76,7 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 - **Sections.** bloc fonctionnalité.
 
 ### Jauge
-- **Variantes.** Une seule, 8 px de haut. Toujours accompagnée de sa valeur en texte.
+- **Variantes.** Une seule, 8 px de haut. Toujours accompagnée de sa valeur en texte, y compris après un accord : la commande acceptée (« + X € acceptés, non facturés ») s'écrit sur sa propre ligne, en plus.
 - **États.** Défaut : dessiné. Non interactive.
 - **Tokens.** Remplissage `--color-gauge-fill` (3:1 sur la piste dans les deux thèmes), piste `--color-border-default`, `--radius-full`.
 - **Sections.** hero (simulateur), bloc fonctionnalité.
@@ -181,8 +181,8 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 
 ### Entrée de journal
 - **Variantes.** Décision (recommandation des règles, règle citée et conditions, décision prise, motif), action sur une règle (brouillon enregistré ou supprimé, validation demandée, règle en toutes lettres).
-- **États.** Statique : une entrée ne se modifie pas. État vide du journal : phrase et lien vers la file.
-- **Contenu.** Toujours qui et quand. En règle 4, la recommandation est « Aucune, les règles n'ont pas tranché ». Le titre du motif dit si la décision va contre la règle.
+- **États.** Statique : une entrée ne se modifie pas. État vide du journal : phrase et lien vers la file. Chaque filtre a le sien (« Aucune décision contre la règle. », « Aucune modification de règle. » avec un lien vers les règles), et « Voir tout le journal » quand le journal a d'autres entrées.
+- **Contenu.** Toujours qui et quand. En règles 3 et 4, la recommandation est du texte sans badge : « Aucune, la règle 3 laisse décider », « Aucune, les règles n'ont pas tranché ». Le titre du motif dit si la décision va contre la règle.
 - **Tokens.** Ceux de Carte de chiffre et de Badge d'état, `--text-sm-*`, `--text-xs-*`, `--color-text-secondary`, `--space-200`, `--space-300`.
 - **Sections.** Journal d'audit.
 

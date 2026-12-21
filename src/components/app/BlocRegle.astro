@@ -10,8 +10,8 @@ interface Props {
 }
 const { decision: d } = Astro.props;
 // Règles 3 et 4 : la décision revient à la personne qui lit, l'outil le lui dit à la deuxième personne.
-const pourQuiDecide = app.pour_qui_decide as Record<string, string>;
-const libelle = pourQuiDecide[d.regle] ?? d.libelle;
+const libelles: Record<string, string> = { ...app.libelles_regles, ...app.pour_qui_decide };
+const libelle = libelles[d.regle] ?? d.libelle;
 ---
 
 <div class="bloc-regle">

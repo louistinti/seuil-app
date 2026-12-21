@@ -179,9 +179,13 @@
     "note": "Dans l'outil, la personne qui lit est l'analyste : la règle 3 envoie la demande dans sa file. Remplace le nom de simulateur.json, écrit pour le site.",
     "3": "Envoyer dans la file"
   },
+  "libelles_regles": {
+    "note": "Remplace le libellé de simulateur.json, écrit pour le site : l'outil écrit le plafond d'une seule façon, « la limite + 10 % ».",
+    "1": "Encours + commande au-delà de la limite + 10 %, ou retard en cours de plus de 60 jours."
+  },
   "pour_qui_decide": {
     "note": "Dans l'outil, la personne qui lit est l'analyste. Libellés des règles 3 et 4 écrits pour elle, à la place de ceux de simulateur.json, qui parlent de l'analyste à la troisième personne.",
-    "3": "Dépassement de 10 % au plus, couverture d'assurance-crédit suffisante et aucun retard en cours : à décider.",
+    "3": "Encours + commande au-delà de la limite, sans dépasser la limite + 10 %, assurance-crédit suffisante et aucun retard en cours : à décider.",
     "4": "Aucune des règles 1 à 3 ne tranche : à décider en priorité haute."
   },
   "regle_en_modification": {
