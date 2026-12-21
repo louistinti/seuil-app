@@ -332,6 +332,15 @@ test.describe('fiche client', () => {
     await expect(page.locator('[data-ajout]')).toBeHidden();
   });
 
+  test('une seule icône d’alerte par carte de chiffre', async ({ page }) => {
+    await page.goto('/clients/trehault');
+    const cartes = page.locator('.carte-chiffre');
+    await expect(cartes.nth(0).locator('svg:visible')).toHaveCount(1);
+    await expect(cartes.nth(1).locator('svg:visible')).toHaveCount(0);
+    await expect(cartes.nth(2).locator('.valeur svg:visible')).toHaveCount(1);
+    await expect(cartes.nth(2).locator('.precision svg')).toHaveCount(0);
+  });
+
   test('après un accord dans la limite, la liste garde le pourcentage et ajoute la commande', async ({ page }) => {
     await page.goto('/clients/valdorre');
     await page.getByRole('button', { name: 'Confirmer', exact: true }).click();

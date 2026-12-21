@@ -16,7 +16,7 @@ const { id } = Astro.props;
   <p class="texte-secondaire petit" id={`motif-aide-${id}`} data-motif-aide></p>
   <textarea id={`motif-${id}`} name="motif" rows="3" aria-describedby={`motif-aide-${id} motif-erreur-${id}`} aria-required="true"></textarea>
   <p class="erreur-motif" id={`motif-erreur-${id}`} role="alert" data-motif-erreur hidden>
-    <Icone nom="alerte" taille={14} />
+    <Icone nom="alerte" />
     <span>{ERREUR_MOTIF}</span>
   </p>
   <div class="actions-app">

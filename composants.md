@@ -70,7 +70,7 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 
 ### Carte de chiffre
 - **Variantes.** Avec jauge, avec ligne secondaire, sans.
-- **États.** Défaut : dessiné dans les deux thèmes. Non interactive.
+- **États.** Défaut : dessiné dans les deux thèmes. En alerte (à dériver) : la valeur ou la ligne passe en rouge, avec une seule icône d'alerte par carte, sur la valeur si elle est en alerte, sinon sur la ligne. Non interactive.
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--blur-glass`, `--shadow-md`, `--radius-xl`, `--figure-lg-*`, `--text-sm-*`, `--color-text-primary`, `--color-text-secondary`, `--space-300`.
 - **Texte agrandi.** Sur mobile, le montant grandit avec le texte, mais jamais au-delà de la largeur de la carte : il reste entier, sur une ligne.
 - **Sections.** bloc fonctionnalité.
@@ -142,7 +142,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** Liste des clients.
 
 ### Message
-- **Variantes.** Réussite (vert, coche) : l'action est faite, même si la décision est un refus. Échec (rouge, alerte) : l'action n'a pas abouti. Attention (orange, alerte) : quelque chose a changé dans un autre onglet. Information (neutre) : il n'y avait rien à faire. Titre en gras qui dit l'issue à lui seul, précision en dessous. Bordure de 2 px et icône sur une pastille de 40 px, sauf pour l'information.
+- **Variantes.** Réussite (vert, coche) : l'action est faite, même si la décision est un refus. Échec (rouge, point d'exclamation) : l'action n'a pas abouti. Attention (orange, point d'exclamation) : quelque chose a changé dans un autre onglet. Information (neutre) : il n'y avait rien à faire. Titre en gras qui dit l'issue à lui seul, précision en dessous. Bordure de 2 px et icône sur une pastille de 40 px, sauf pour l'information.
 - **États.** Vide : la zone `role="status"` reste dans la page, sans place. Affiché : `position: fixed` en haut de la fenêtre, au-dessus de la page, qui ne bouge pas, bouton « Fermer le message » de 44 px.
 - **Règle d'usage.** Une information seulement : aucune action dans le message, sauf le fermer.
 - **Comportement.** Part seul au bout de 4 secondes, ou avant si on le ferme, si un autre le remplace ou si on ouvre une autre demande. Le compte attend tant que la souris ou le focus est dessus, et tant que l'onglet est caché. Un message venu d'un autre onglet nomme ce qui a changé : le client de la demande décidée (que son motif soit commencé ou non), ou la démo réinitialisée. Ce qui prend le focus ne passe pas dessous (`scroll-padding-top`).

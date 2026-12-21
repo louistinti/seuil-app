@@ -1,6 +1,7 @@
 ---
 // Carte de chiffre : un libellé, une valeur, une ligne secondaire ou une jauge (toujours accompagnée de sa valeur en texte).
 // Une valeur ou une ligne en alerte (dépassement, retard) passe en rouge, avec l'icône d'alerte : jamais la couleur seule.
+// Une seule icône par carte : sur la valeur si elle est en alerte, sinon sur la ligne.
 import Icone from '../Icone.astro';
 
 interface Props {
@@ -36,7 +37,7 @@ const { libelle, valeur, precision, jauge, cle, alerteValeur = false, alertePrec
       )
     }
     <span class="ligne">
-      <span class="icone-alerte"><Icone nom="alerte" taille={14} /></span>
+      {!alerteValeur && <span class="icone-alerte"><Icone nom="alerte" /></span>}
       <span data-precision={cle}>{precision}</span>
     </span>
   </dd>
