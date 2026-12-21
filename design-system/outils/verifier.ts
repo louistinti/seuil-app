@@ -7,7 +7,7 @@
 // liste est vide et « note » dit pourquoi : un token de même valeur mais d'un autre usage serait une mauvaise réponse.
 import { existsSync, globSync, readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
-import { type Inventaire, type Lieu, type ValeurEnDur, inventorier, resoudre } from '../inventaire/inventaire.ts';
+import { type Inventaire, type Lieu, type ValeurEnDur, enPx, inventorier, resoudre } from '../inventaire/inventaire.ts';
 import { genererTokens } from './build.ts';
 
 export type Regle = 'valeur-en-dur' | 'token-inconnu' | 'token-deprecie' | 'primitive-couleur';
@@ -66,8 +66,9 @@ function distance(a: string, b: string): number {
 function conseiller(inv: Inventaire, racine: string, deprecies: Record<string, string>) {
   const tokens = new Map(inv.tokens.map((t) => [t.nom, t.valeurs]));
   const noms = inv.tokens.map((t) => t.nom).filter((n) => !(n in deprecies));
-  const valeur = (nom: string, theme: Theme) => resoudre(tokens, nom, theme).toLowerCase();
-  const avecValeur = (motif: RegExp, v: string) => noms.filter((n) => motif.test(n) && valeur(n, 'clair') === v.toLowerCase());
+  // Les tailles de texte sont en rem dans tokens.css : une valeur en dur en px est comparée à leur équivalent en px.
+  const valeur = (nom: string, theme: Theme) => enPx(resoudre(tokens, nom, theme).toLowerCase());
+  const avecValeur = (motif: RegExp, v: string) => noms.filter((n) => motif.test(n) && valeur(n, 'clair') === enPx(v.toLowerCase()));
 
   const produits = new Map<string, Set<string>>();
   const estProduit = (l: Lieu) => {

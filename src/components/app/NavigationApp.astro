@@ -128,5 +128,12 @@ const { courant, chemin } = Astro.props;
       border-color: transparent;
       background: transparent;
     }
+
+    /* Texte agrandi dans le navigateur : les libellés grandissent jusqu'à 14 px, puis s'arrêtent, comme une barre d'onglets.
+       Au-delà, « Exceptions » sortirait de sa case de 83 px à 390 px de large. Le nom lu par les lecteurs d'écran ne change pas. */
+    .nav-libelle {
+      font-size: min(var(--text-xs-size), 14px);
+      line-height: min(var(--text-xs-line), 18px);
+    }
   }
 </style>

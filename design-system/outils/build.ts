@@ -39,12 +39,17 @@ function couleur(c: Couleur, nom: string): string {
   }
   return c.alpha === undefined ? c.hex : `rgb(${composantes.join(' ')} / ${c.alpha.toFixed(2)})`;
 }
-const dimension = (d: Dimension) => (d.value === 0 ? '0' : `${d.value}${d.unit}`);
+// Tailles et interlignes du texte : en px dans les sources, comme dans la maquette ; en rem dans le CSS, pour suivre la
+// taille de police choisie dans le navigateur. 16 px est la taille par défaut des navigateurs.
+const PX_PAR_REM = 16;
+const TEXTE = /^(display|title|text|figure)-[a-z]+-(size|line)$/;
+const dimension = (d: Dimension, nom = '') =>
+  d.value === 0 ? '0' : TEXTE.test(nom) && d.unit === 'px' ? `${d.value / PX_PAR_REM}rem` : `${d.value}${d.unit}`;
 
 const EN_CSS: Record<string, (valeur: never, nom: string) => string> = {
   color: couleur,
   dimension,
-  shadow: (o: Ombre, nom) => [o.offsetX, o.offsetY, o.blur, ...(o.spread.value ? [o.spread] : [])].map(dimension).concat(couleur(o.color, nom)).join(' '),
+  shadow: (o: Ombre, nom) => [o.offsetX, o.offsetY, o.blur, ...(o.spread.value ? [o.spread] : [])].map((d) => dimension(d)).concat(couleur(o.color, nom)).join(' '),
   fontFamily: (f: string[]) => f.map((x) => (x.includes(' ') ? `'${x}'` : x)).join(', '),
   fontWeight: String,
   // Une dimension DTCG s'écrit en px ou en rem : l'interlettrage, en em, est donc un nombre auquel on rend son unité.

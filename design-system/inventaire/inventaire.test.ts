@@ -1,7 +1,7 @@
 // L'échantillon (echantillon/src) a été écrit avec sa réponse : chaque valeur attendue ci-dessous est comptée à la main.
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { controler, inventorier, masquerCommentaires } from './inventaire.ts';
+import { controler, enPx, inventorier, masquerCommentaires } from './inventaire.ts';
 
 const ici = import.meta.dirname;
 const inv = inventorier(join(ici, 'echantillon'));
@@ -118,5 +118,11 @@ describe('contrôle croisé', () => {
 
   it('masque les commentaires sans décaler les lignes ni casser les adresses', () => {
     expect(masquerCommentaires('a // b\n"https://x.test" /* c\nd */ e')).toBe('a     \n"https://x.test"     \n     e');
+  });
+});
+
+describe('enPx', () => {
+  it('ramène une longueur en rem à sa valeur en px, et laisse le reste tel quel', () => {
+    expect(['1.5rem', '0.875rem', '.75rem', '2rem', '24px', '#0B6B4A', '1.5em'].map(enPx)).toEqual(['24px', '14px', '12px', '32px', '24px', '#0B6B4A', '1.5em']);
   });
 });

@@ -30,6 +30,7 @@ const { libelle, valeur, precision, jauge, cle } = Astro.props;
 <style>
   .carte-chiffre {
     gap: var(--space-100);
+    container-type: inline-size;
   }
 
   dt,
@@ -68,8 +69,9 @@ const { libelle, valeur, precision, jauge, cle } = Astro.props;
   }
 
   @media (max-width: 767px) {
+    /* Texte agrandi dans le navigateur : le montant grandit, mais jamais au-delà de la largeur de la carte (18cqi, soit 18 % de sa largeur : la plus grande taille où « 250 000 € » tient encore sur une ligne). */
     .valeur {
-      font-size: var(--figure-lg-size);
+      font-size: min(var(--figure-lg-size), 18cqi);
     }
   }
 </style>

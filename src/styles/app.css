@@ -86,7 +86,7 @@ html {
 
 /* 40 px : réservé au desktop dans le produit. */
 .app .bouton--compact {
-  height: var(--space-500);
+  min-height: var(--space-500);
   padding: 0 var(--space-200);
   font-size: var(--text-sm-size);
   line-height: var(--text-sm-line);
@@ -320,7 +320,7 @@ html:has([data-message]:not(:empty)) {
   }
 
   .app .bouton--compact {
-    height: var(--space-600);
+    min-height: var(--space-600);
     padding: 0 var(--space-300);
     font-size: var(--text-md-size);
     line-height: var(--text-md-line);

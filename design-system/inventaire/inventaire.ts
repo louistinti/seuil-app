@@ -143,6 +143,9 @@ export function lireTokens(css: string): Map<string, Record<string, string>> {
 }
 
 /** Valeur finale d'un token dans un thème, var() résolus. Un thème hérite de « clair ». */
+/** Une longueur en rem, ramenée en px (16 px par rem) : 1.5rem et 24px désignent la même taille. Toute autre valeur est rendue telle quelle. */
+export const enPx = (v: string) => v.replace(/^(-?\d*\.?\d+)rem$/i, (_, n: string) => `${Number(n) * 16}px`);
+
 export function resoudre(tokens: Map<string, Record<string, string>>, nom: string, theme: string, pile: string[] = []): string {
   if (pile.includes(nom)) throw new Error(`Référence circulaire : ${[...pile, nom].join(' > ')}`);
   const v = tokens.get(nom);
