@@ -1,7 +1,7 @@
 ---
-// Icônes en trait, 16 px par défaut. Toujours décoratives : le sens est porté par le texte voisin.
+// Icônes en trait (l'alerte est pleine), 16 px par défaut. Toujours décoratives : le sens est porté par le texte voisin.
 // Tracés partagés avec les scripts côté client : src/lib/icones.ts.
-import { TRACES, type NomIcone } from '../lib/icones';
+import { attributs, TRACES, type NomIcone } from '../lib/icones';
 
 interface Props {
   nom: NomIcone;
@@ -10,4 +10,4 @@ interface Props {
 const { nom, taille = 16 } = Astro.props;
 ---
 
-<svg aria-hidden="true" width={taille} height={taille} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={TRACES[nom]}></path></svg>
+<svg aria-hidden="true" width={taille} height={taille} viewBox="0 0 16 16" {...attributs(nom)}><path d={TRACES[nom]}></path></svg>

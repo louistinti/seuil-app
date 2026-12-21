@@ -48,7 +48,7 @@ const etatInitial = (regle: number, resultat: string) =>
                 <span class="double">
                   <span>{euros(client.encours)} / {client.limite === null ? 'aucune limite' : euros(client.limite)}</span>
                   <span class="second usage" data-alerte={client.limite !== null && client.encours > client.limite ? '' : undefined}>
-                    <Icone nom="alerte" taille={14} />
+                    <Icone nom="alerte" />
                     <span data-usage>{usage}</span>
                   </span>
                   <span class="second" data-ajout hidden />
@@ -58,7 +58,7 @@ const etatInitial = (regle: number, resultat: string) =>
                 <span class="libelle-mobile" aria-hidden="true">Retard en cours</span>
                 {client.retard_en_cours_jours > 0 ? (
                   <span class="alerte">
-                    <Icone nom="alerte" taille={14} />
+                    <Icone nom="alerte" />
                     <span>{jours(client.retard_en_cours_jours)}</span>
                   </span>
                 ) : (

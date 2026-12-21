@@ -109,7 +109,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
                   <td role="cell" class={f.echeance_jours < 0 ? undefined : 'texte-secondaire'}>
                     {f.echeance_jours < 0 ? (
                       <span class="echue">
-                        <Icone nom="alerte" taille={14} />
+                        <Icone nom="alerte" />
                         <span>échue depuis {jours(-f.echeance_jours)}</span>
                       </span>
                     ) : `dans ${jours(f.echeance_jours)}`}

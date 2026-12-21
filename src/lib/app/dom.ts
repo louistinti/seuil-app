@@ -9,7 +9,7 @@ const boutonFermer = () => document.querySelector<HTMLElement>('[data-message-fe
 
 /** Réussite (vert), échec (rouge), attention (orange : changement venu d'un autre onglet), info (neutre : rien n'a changé). */
 export type Ton = 'reussite' | 'echec' | 'attention' | 'info';
-const ICONES_TON: Record<Ton, NomIcone> = { reussite: 'coche', echec: 'alerte', attention: 'alerte', info: 'info' };
+const ICONES_TON: Record<Ton, NomIcone> = { reussite: 'coche', echec: 'exclamation', attention: 'exclamation', info: 'info' };
 
 /** Le message est une information : il part seul. */
 const DUREE_MESSAGE = 4000;
