@@ -54,7 +54,7 @@ Toute décision cite sa règle. Toute décision autre qu'une acceptation cite au
 
 ## Ce que fait l'analyste
 
-L'analyste choisit librement. Certains choix demandent un **motif écrit**, gardé au journal d'audit : ceux qui vont contre ce que la règle a établi, et tous ceux de la règle 4, où les règles n'ont pas tranché. L'écran l'annonce avant le clic.
+L'analyste choisit librement. Certains choix demandent un **motif écrit**, gardé au journal d'audit : ceux qui vont contre ce que la règle a établi, et tous ceux des règles 3 et 4, où une personne décide. L'écran l'annonce avant le clic. Le journal classe « Contre la règle » seulement les choix qui vont contre ce que la règle a établi.
 
 En règle 4, il n'y a pas de recommandation : l'écran ne met aucun choix en avant, et le journal écrit « Aucune, les règles n'ont pas tranché ».
 
@@ -62,10 +62,10 @@ En règle 4, il n'y a pas de recommandation : l'écran ne met aucun choix en ava
 |---|---|---|
 | 1 | La commande est refusée | Accepter, envoyer à l'analyste |
 | 2 | La commande est acceptée | Refuser, envoyer à l'analyste |
-| 3 | Le dépassement est couvert, sans retard en cours | Refuser |
+| 3 | Le dépassement est couvert, sans retard en cours | Accepter, refuser (seul le refus va contre la règle) |
 | 4 | Rien : au moins une condition est en cause, la décision revient à une personne | Accepter, refuser |
 
-La table est définie à un seul endroit, `politique.motif_requis` dans `src/data/app.json`. La ligne de la règle 3 est une proposition, à confirmer.
+Les tables sont définies à un seul endroit, `politique.motif_requis` et `politique.contre_la_regle` dans `src/data/app.json`. Règle 3 : le motif pour accepter a été ajouté le 21/12/2026, après un test d'usage où une acceptation au-delà de la limite partait en un clic, sans motif ni confirmation.
 
 ## Taux de traitement de bout en bout
 

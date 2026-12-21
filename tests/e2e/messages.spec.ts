@@ -3,6 +3,14 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { reinitialiser } from './outils';
 
+/** Règle 3 : accepter demande un motif. */
+const accepterOrvelle = async (page: Page) => {
+  const panneau = page.locator('[data-panneau]:visible');
+  await panneau.getByRole('button', { name: 'Accepter la commande' }).click();
+  await panneau.getByLabel('Motif de votre décision').fill('Dépassement couvert par l’assurance.');
+  await panneau.getByRole('button', { name: "Confirmer l'acceptation" }).click();
+};
+
 const message = (page: Page) => page.locator('.message-app');
 const titre = (page: Page) => message(page).locator('[data-message-titre]');
 const detail = (page: Page) => message(page).locator('[data-message-detail]');
@@ -84,7 +92,7 @@ test('information : sans rien à faire, le message redevient neutre après une r
 test('le message se lit comme deux phrases : titre, puis précision', async ({ page }) => {
   await page.goto('/exceptions');
   await page.locator('table').getByRole('button', { name: 'Groupe Orvelle' }).click();
-  await page.locator('[data-panneau]:visible').getByRole('button', { name: 'Accepter la commande' }).click();
+  await accepterOrvelle(page);
   await expect(page.getByRole('status')).toHaveText(/^Commande de Groupe Orvelle acceptée\. Décision inscrite au journal\. Démonstration\s: rien n'est envoyé\.$/);
 });
 
@@ -114,7 +122,7 @@ test.describe('le message part seul au bout de 4 secondes', () => {
     await page.clock.install();
     await page.goto('/exceptions');
     await page.locator('table').getByRole('button', { name: 'Groupe Orvelle' }).click();
-    await page.locator('[data-panneau]:visible').getByRole('button', { name: 'Accepter la commande' }).click();
+    await accepterOrvelle(page);
     await expect(titre(page)).toHaveText('Commande de Groupe Orvelle acceptée');
   };
 

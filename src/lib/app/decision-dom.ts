@@ -21,7 +21,10 @@ function aide(id: string, choix: Resultat): string {
   const { decision: d } = demandeParId(id);
   const fin = "Votre motif sera inscrit au journal d'audit.";
   if (d.regle === 4) return `Les règles n'ont pas tranché. En cause : ${d.conditionsEchouees.join(', ').toLowerCase()}. ${fin}`;
-  if (d.regle === 3) return `Vous refusez un dépassement couvert par l'assurance-crédit, sans retard en cours. ${fin}`;
+  if (d.regle === 3) {
+    const verbe = choix === 'Acceptée' ? 'acceptez' : 'refusez';
+    return `Vous ${verbe} un dépassement de limite couvert par l'assurance-crédit, sans retard en cours. ${fin}`;
+  }
   return `Vous contredisez la règle ${d.regle}, qui donne « ${d.resultat} » et non « ${choix} ». ${fin}`;
 }
 

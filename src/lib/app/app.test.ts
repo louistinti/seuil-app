@@ -163,7 +163,7 @@ describe('motif et journal d’audit', () => {
   it.each([
     [1, true, false, true],
     [2, false, true, true],
-    [3, false, true, false],
+    [3, true, true, false],
     [4, true, true, false],
   ] as const)('règle %i : motif pour accepter %s, refuser %s, envoyer %s', (regle, accepter, refuser, envoyer) => {
     expect(motifRequis(regle, 'Acceptée')).toBe(accepter);
@@ -181,11 +181,16 @@ describe('motif et journal d’audit', () => {
     }
   });
 
-  it('règles 1 à 3 : contredire la règle sans motif est impossible, la suivre n’en demande pas', () => {
+  it('règle 3 : ni accepter ni refuser sans motif ; seul le refus va contre la règle', () => {
     const orvelle = demandeParId('D-1040');
     expect(() => entreeDecision(orvelle, 'Refusée', '', 'Test', DATE)).toThrow(/motif/);
-    expect(entreeDecision(orvelle, 'Refusée', MOTIF, 'Test', DATE)).toMatchObject({ contredit: true });
-    expect(entreeDecision(orvelle, 'Acceptée', '', 'Test', DATE)).toMatchObject({ contredit: false, motif: null, recommandation: "Envoyée à l'analyste" });
+    expect(() => entreeDecision(orvelle, 'Acceptée', '', 'Test', DATE)).toThrow(/motif/);
+    expect(entreeDecision(orvelle, 'Refusée', MOTIF, 'Test', DATE)).toMatchObject({ contredit: true, motif: MOTIF });
+    expect(entreeDecision(orvelle, 'Acceptée', MOTIF, 'Test', DATE)).toMatchObject({ contredit: false, motif: MOTIF, recommandation: "Envoyée à l'analyste" });
+  });
+
+  it('règles 1 et 2 : contredire la règle sans motif est impossible, la suivre n’en demande pas', () => {
+    expect(entreeDecision(demandeParId('D-1041'), 'Acceptée', '', 'Test', DATE)).toMatchObject({ contredit: false, motif: null });
     expect(() => entreeDecision(demandeParId('D-1041'), "Envoyée à l'analyste", '', 'Test', DATE)).toThrow(/motif/);
     expect(() => entreeDecision(demandeParId('D-1037'), 'Acceptée', '', 'Test', DATE)).toThrow(/motif/);
   });
@@ -193,9 +198,10 @@ describe('motif et journal d’audit', () => {
   it('le motif est annoncé avant le clic, avec sa raison', () => {
     const file = ['Acceptée', 'Refusée'] as const;
     expect(annonceMotif(4, [...file])).toBe("Les règles n'ont pas tranché. Un motif écrit sera demandé, que vous acceptiez ou refusiez.");
-    expect(annonceMotif(3, [...file])).toBe('Un motif écrit sera demandé si vous refusez : le dépassement est couvert, sans retard en cours.');
+    expect(annonceMotif(3, [...file])).toBe('La règle 3 vous laisse décider : le dépassement est couvert, sans retard en cours. Un motif écrit sera demandé, que vous acceptiez ou refusiez.');
     expect(annonceMotif(2, ['Acceptée', "Envoyée à l'analyste"])).toBe("Un motif écrit sera demandé si vous l'envoyez à l'analyste : la règle 2 accepte cette commande.");
-    expect(annonceMotif(3, ['Acceptée'])).toBeNull();
+    expect(annonceMotif(3, ['Refusée'])).toBe('Un motif écrit sera demandé si vous refusez : le dépassement est couvert, sans retard en cours.');
+    expect(annonceMotif(2, ['Acceptée'])).toBeNull();
   });
 
   it('l’entrée garde qui, quand, quelle règle, quelle recommandation et quel motif', () => {
@@ -229,7 +235,7 @@ describe('motif et journal d’audit', () => {
 });
 
 describe('état gardé dans le navigateur', () => {
-  const entree = entreeDecision(demandeParId('D-1040'), 'Acceptée', '', 'Test', DATE);
+  const entree = entreeDecision(demandeParId('D-1041'), 'Acceptée', '', 'Test', DATE);
   it('relit ce qui a été enregistré', () => {
     const sansRecommandation = entreeDecision(demandeParId('D-1039'), 'Refusée', MOTIF, 'Test', DATE);
     const etat = { version: 1, journal: [entree, sansRecommandation], brouillon: reglePubliee };
