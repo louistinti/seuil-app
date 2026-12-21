@@ -429,11 +429,11 @@ describe('retours du test d’usage du 20/12/2026', () => {
     expect(aConfirmer([confirmee]).map((d) => d.client.nom)).toEqual(['Négoce Tréhault']);
   });
 
-  it('dans l’outil, les règles 3 et 4 disent que la décision revient à la personne qui lit, avec le seuil du simulateur', () => {
+  it('dans l’outil, les règles 3 et 4 disent à la personne qui lit qu’elle doit décider, avec le seuil du simulateur', () => {
     const textes = app.pour_qui_decide as Record<string, string>;
     expect(textes['3']).toContain(`${seuils.depassement_max_pct} % au plus`);
     for (const n of ['3', '4']) {
-      expect(textes[n]).toContain('la décision vous revient');
+      expect(textes[n]).toContain('à décider');
       expect(textes[n]).not.toMatch(/analyste/);
     }
   });

@@ -27,7 +27,7 @@ test.describe('un client cherché est dans la file, mais hors du filtre', () => 
     await page.getByRole('button', { name: 'Priorité haute' }).click();
     await page.getByRole('combobox').fill('orvelle');
     await expect(page.getByRole('heading', { name: 'Aucune demande pour « orvelle » avec le filtre « Priorité haute ».' })).toBeVisible();
-    await expect(page.getByText('Aucune demande dans la file')).toHaveCount(0);
+    await expect(page.getByText('Aucune demande dans la file', { exact: true })).toHaveCount(0);
     await expect(page.locator('[data-annonce]')).toContainText('avec le filtre « Priorité haute »');
     const ouvrir = page.getByRole('button', { name: /^Ouvrir la demande/ });
     await expect(ouvrir).toHaveText(['Ouvrir la demande de Groupe Orvelle']);

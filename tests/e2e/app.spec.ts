@@ -258,7 +258,7 @@ test.describe('file des exceptions', () => {
   test('traitement de bout en bout : le taux, sa formule et « fictif »', async ({ page }) => {
     await page.goto('/exceptions');
     await expect(page.locator('[data-taux]')).toHaveText(/^40,0\s%$/);
-    await expect(page.locator('.taux')).toContainText('Demandes tranchées par les règles 1 et 2 ÷ demandes reçues : 2 ÷ 5. Chiffre fictif.');
+    await expect(page.locator('.taux')).toContainText('Demandes décidées par les règles 1 et 2 ÷ demandes reçues : 2 ÷ 5. Chiffre fictif.');
   });
 
   test('stockage refusé par le navigateur : la décision est prise quand même', async ({ page }) => {
