@@ -74,9 +74,9 @@ test.describe('file des exceptions', () => {
 
       // Sans motif, rien n'est décidé ; l'erreur est reliée au champ.
       await panneau(page).getByRole('button', { name: confirmer }).click();
-      await expect(panneau(page).getByRole('alert')).toContainText("Écrivez un motif d'au moins 10 caractères.");
+      await expect(panneau(page).getByRole('alert')).toContainText("Écrivez un motif d'au moins 10 lettres ou chiffres.");
       await expect(champ).toHaveAttribute('aria-invalid', 'true');
-      await expect(champ).toHaveAccessibleDescription(/Écrivez un motif d'au moins 10 caractères\./);
+      await expect(champ).toHaveAccessibleDescription(/Écrivez un motif d'au moins 10 lettres ou chiffres\./);
       await expect(champ).toBeFocused();
       expect(await compteurs(page)).toEqual(['3', '2', '1']);
 
@@ -123,7 +123,7 @@ test.describe('file des exceptions', () => {
     await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
     await expect(panneau(page)).toContainText("Vous acceptez un dépassement de limite couvert par l'assurance-crédit, sans retard en cours.");
     await panneau(page).getByRole('button', { name: "Confirmer l'acceptation" }).click();
-    await expect(panneau(page)).toContainText("Écrivez un motif d'au moins 10 caractères.");
+    await expect(panneau(page)).toContainText("Écrivez un motif d'au moins 10 lettres ou chiffres.");
     expect(await compteurs(page)).toEqual(['3', '2', '1']);
     await panneau(page).getByLabel('Motif de votre décision').fill(MOTIF);
     await panneau(page).getByRole('button', { name: "Confirmer l'acceptation" }).click();

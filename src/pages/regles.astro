@@ -246,7 +246,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     dessinerTest();
   };
 
-  const journaliser = (action: EntreeRegle['action']) => ajouter(entreeRegle(action, texteRegle(enregistree()), utilisateur.nom, new Date()));
+  const journaliser = (action: EntreeRegle['action'], texte = texteRegle(enregistree())) => ajouter(entreeRegle(action, texte, utilisateur.nom, new Date()));
 
   conteneur.addEventListener('change', (e) => {
     const liste = e.target as HTMLSelectElement;
@@ -277,8 +277,10 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     conteneur.querySelector<HTMLElement>('select')?.focus();
   });
   const supprimerBrouillon = () => {
+    // Le journal garde le texte du brouillon supprimé : à lire avant de l'effacer.
+    const texte = texteRegle(enregistree());
     garderBrouillon(null);
-    journaliser('Brouillon supprimé');
+    journaliser('Brouillon supprimé', texte);
     annoncer('reussite', 'Brouillon supprimé', 'La carte montre de nouveau la règle en place.');
   };
   $('[data-revenir]').addEventListener('click', async () => {
