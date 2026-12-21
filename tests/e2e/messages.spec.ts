@@ -14,7 +14,6 @@ const accepterOrvelle = async (page: Page) => {
 const message = (page: Page) => page.locator('.message-app');
 const titre = (page: Page) => message(page).locator('[data-message-titre]');
 const detail = (page: Page) => message(page).locator('[data-message-detail]');
-const seuilRetard = (page: Page) => page.getByRole('combobox', { name: 'Seuil, condition 3' });
 
 /** Couleur calculée d'un token, dans le thème de l'écran. */
 const couleur = (page: Page, token: string) =>

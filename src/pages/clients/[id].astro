@@ -208,6 +208,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   import { apresAccord, suiteVerdict } from '../../lib/app/fiche';
   import { derniereDecision, moment, type EntreeDecision } from '../../lib/app/journal';
   import { suivre } from '../../lib/app/stockage';
+  import { typo } from '../../lib/typo';
 
   const carte = document.querySelector<HTMLElement>('[data-decision]')!;
   const id = carte.dataset.decision!;
@@ -254,7 +255,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     if (!entree) return;
     const envoyee = entree.decision === "Envoyée à l'analyste";
     $('[data-suite-texte]').textContent = `${entree.decision} par ${entree.auteur}, le ${moment(entree.quand)}.`;
-    $('[data-suite-motif]').textContent = entree.motif ? `Motif : « ${entree.motif} »` : '';
+    $('[data-suite-motif]').textContent = entree.motif ? typo(`Motif : « ${entree.motif} »`) : '';
     const lien = $<HTMLAnchorElement>('[data-suite-lien]');
     lien.href = envoyee ? carte.dataset.lienFile! : '/journal';
     lien.textContent = envoyee ? 'Voir la demande dans la file' : 'Voir le journal';

@@ -60,7 +60,7 @@ export function lireMotif(saisie: string): string | null {
 const SI: Record<Resultat, string> = {
   Acceptée: 'si vous acceptez',
   Refusée: 'si vous refusez',
-  "Envoyée à l'analyste": "si vous l'envoyez à l'analyste",
+  "Envoyée à l'analyste": 'si vous la renvoyez dans la file',
 };
 const ETABLI: Record<1 | 2 | 3, string> = {
   1: 'la règle 1 refuse cette commande',

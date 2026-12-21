@@ -1,6 +1,7 @@
 ---
 // Une règle de la politique, en blocs : numéro, nom, résultat, conditions. Toutes s'affichent en lecture ; celle qui
 // se modifie est redessinée par le script de la page.
+import app from '../../data/app.json';
 import Badge from '../Badge.astro';
 import Etiquette from '../Etiquette.astro';
 import { blocsLecture } from '../../lib/app/regles';
@@ -11,13 +12,14 @@ interface Props {
   modifiable?: boolean;
 }
 const { regle, modifiable = false } = Astro.props;
+const nom = (app.noms_regles as Record<string, string>)[regle.ordre] ?? regle.nom;
 ---
 
 <li class="carte-app regle-app" data-regle-modifiable={modifiable ? '' : undefined}>
   <div class="entete-carte">
     <div class="nom">
       <span class="numero chiffres"><span class="sr-only">Règle </span>{regle.ordre}</span>
-      <h2 class="titre-app">{regle.nom}</h2>
+      <h2 class="titre-app">{nom}</h2>
       {modifiable && <Etiquette><span data-statut>Règle en place</span></Etiquette>}
     </div>
     <Badge resultat={regle.resultat} />

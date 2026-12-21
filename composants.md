@@ -95,7 +95,7 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 - **Sections.** hero, bloc fonctionnalité.
 
 ### Tableau
-- **Variantes.** Clients (client, encours, limite, usage, commande, décision), file des exceptions, factures. Sur mobile : cartes empilées (client, encours / limite, badge de décision), jamais de défilement horizontal.
+- **Variantes.** Clients (client, encours, limite, usage, commande, décision), file des exceptions, factures. Dans Clients, le badge d'état dit ce qui attend une action (« À confirmer » en règles 1 et 2, « À vous de décider » en règles 3 et 4 ou après un renvoi dans la file), ou la décision prise ; la ligne du dessous dit d'où vient l'état (« Recommandée : Refusée », « Renvoyée dans la file », « Décision prise »). Sur mobile : cartes empilées (client, encours / limite, badge de décision), jamais de défilement horizontal.
 - **États.** Défaut et ligne sélectionnée (contour `--color-accent-default`) : dessinés. Survol de ligne : à dériver (`--color-bg-subtle`). Focus : règle commune sur le lien d'ouverture (44 px).
 - **Tokens.** `--color-bg-glass`, `--color-border-default`, `--text-sm-*`, `--text-xs-*` pour les en-têtes, `--figure-sm-*` pour les montants alignés à droite, `--radius-xl`. En-tête `--size-row-header` (40 px). Ligne qu'on lit `--size-row-static` (48 px). Ligne qu'on ouvre `--size-row-interactive` (56 px), en minimum : deux niveaux de texte la font grandir.
 - **Sections.** bloc fonctionnalité.
@@ -175,7 +175,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 ### Saisie de motif
 - **Variantes.** Une seule : phrase qui rappelle ce que la règle a établi, champ de 3 lignes, bouton de confirmation et « Annuler ».
 - **États.** Défaut, focus, erreur : ceux du Champ texte. Erreur : « Écrivez un motif d'au moins 10 lettres ou chiffres. » (les signes et les espaces ne comptent pas), `role="alert"`, focus rendu au champ. Désactivé : sans objet, le bouton reste actif et l'erreur explique.
-- **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règle 4. Échap ou « Annuler » rend le focus au bouton d'origine et garde le texte, qui revient à la réouverture. Quitter la page avec un motif commencé demande une confirmation. Une décision ou une réinitialisation faite dans un autre onglet referme la saisie et efface le texte : le focus va au bouton d'origine, ou à ce qui l'a remplacé.
+- **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règles 3 et 4. Échap ou « Annuler » rend le focus au bouton d'origine et garde le texte, qui revient à la réouverture. Quitter la page avec un motif commencé demande une confirmation. Une décision ou une réinitialisation faite dans un autre onglet referme la saisie et efface le texte : le focus va au bouton d'origine, ou à ce qui l'a remplacé.
 - **Tokens.** `--color-bg-subtle`, `--color-border-strong`, `--color-text-primary`, `--color-state-danger-text`, `--radius-md`, `--text-sm-*`, `--text-xs-*`, `--space-100`, `--space-150`, `--space-200`.
 - **Sections.** File des exceptions, fiche client.
 

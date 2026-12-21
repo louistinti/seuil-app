@@ -39,7 +39,7 @@ export function verdict(d: Decision): { avant: string; montant: string; apres: s
   const fin: Record<Resultat, string> = {
     Acceptée: ' passe.',
     Refusée: ' ne passe pas.',
-    "Envoyée à l'analyste": " part chez l'analyste.",
+    "Envoyée à l'analyste": ' part dans la file des exceptions.',
   };
   return { avant: 'La commande de ', montant: euros(d.montant), apres: fin[d.resultat] };
 }

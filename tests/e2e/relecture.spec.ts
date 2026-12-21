@@ -76,7 +76,7 @@ test.describe('une demande, une décision', () => {
   test('fiche client : la décision prise passe devant la recommandation', async ({ page }) => {
     await page.goto('/clients/valdorre');
     await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
-    await saisirMotif(page, MOTIF, "Confirmer l'envoi à l'analyste");
+    await saisirMotif(page, MOTIF, 'Confirmer le renvoi dans la file');
     await expect(page.getByRole('heading', { name: /^La commande de 38\s000\s€ part dans la file des exceptions\.$/ })).toBeVisible();
 
     await page.goto('/exceptions?client=Valdorre');
@@ -228,7 +228,7 @@ test.describe('une demande, une décision', () => {
   test('un motif sans espace passe à la ligne au lieu d’élargir la page', async ({ page }) => {
     await page.goto('/clients/valdorre');
     await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
-    await saisirMotif(page, `https://exemple.test/${'a'.repeat(300)}`, "Confirmer l'envoi à l'analyste");
+    await saisirMotif(page, `https://exemple.test/${'a'.repeat(300)}`, 'Confirmer le renvoi dans la file');
     expect(await debord(page)).toBeLessThanOrEqual(0);
     await page.goto('/exceptions?client=Valdorre');
     await expect(panneau(page)).toContainText('exemple.test');
@@ -360,6 +360,12 @@ test.describe('clients', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Clients' })).toBeVisible();
     const noms = ['Fonderie Brévanne', 'Groupe Orvelle', 'Menuiseries Valdorre', 'Négoce Tréhault', 'Scierie du Haut-Lauzet'];
     await expect(page.locator('tbody').getByRole('link')).toHaveText(noms);
+    // Avant toute décision, le badge dit ce qui attend une action, et la ligne du dessous ce que disent les règles.
+    const ligne = (nom: string) => page.getByRole('row').filter({ hasText: nom });
+    await expect(ligne('Négoce Tréhault').locator('.badge')).toHaveText('À confirmer');
+    await expect(ligne('Négoce Tréhault').locator('[data-origine]')).toHaveText(/^Recommandée\s:\sRefusée$/);
+    await expect(ligne('Fonderie Brévanne').locator('.badge')).toHaveText('À vous de décider');
+    await expect(ligne('Groupe Orvelle').locator('[data-origine]')).toHaveText('La règle 3 vous laisse décider');
     for (const nom of noms) {
       await page.goto('/clients');
       await page.getByRole('link', { name: nom }).click();
@@ -372,8 +378,18 @@ test.describe('clients', () => {
     await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
     await page.getByRole('link', { name: 'Tous les clients' }).click();
     const trehault = page.getByRole('row').filter({ hasText: 'Négoce Tréhault' });
-    await expect(trehault).toContainText('Refusée');
+    await expect(trehault.locator('.badge')).toHaveText('Refusée');
     await expect(trehault).toContainText('Décision prise');
+  });
+
+  test('Clients : une demande renvoyée dans la file attend encore une décision', async ({ page }) => {
+    await page.goto('/clients/valdorre');
+    await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
+    await saisirMotif(page, 'Règlement annoncé pour demain matin.', 'Confirmer le renvoi dans la file');
+    await page.getByRole('link', { name: 'Tous les clients' }).click();
+    const valdorre = page.getByRole('row').filter({ hasText: 'Menuiseries Valdorre' });
+    await expect(valdorre.locator('.badge')).toHaveText('À vous de décider');
+    await expect(valdorre.locator('[data-origine]')).toHaveText('Renvoyée dans la file');
   });
 
   test('de 768 à 1440, aucune valeur de la liste ne sort de sa cellule', async ({ page, viewport }) => {
@@ -422,7 +438,7 @@ test.describe('clients', () => {
   test('un refus des règles renvoyé à l’analyste entre dans la file', async ({ page }) => {
     await page.goto('/clients/trehault');
     await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
-    await saisirMotif(page, 'Règlement annoncé pour demain matin.', "Confirmer l'envoi à l'analyste");
+    await saisirMotif(page, 'Règlement annoncé pour demain matin.', 'Confirmer le renvoi dans la file');
     await page.getByRole('link', { name: 'Voir la demande dans la file' }).click();
     await expect(panneau(page).getByRole('heading', { name: 'Négoce Tréhault' })).toBeVisible();
     await expect(panneau(page)).toContainText('Règlement annoncé pour demain matin.');
