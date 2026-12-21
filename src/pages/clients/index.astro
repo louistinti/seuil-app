@@ -2,6 +2,7 @@
 // Liste des clients (non dessinée) : même tableau que la file, une ligne par client, l'état de sa demande à droite.
 import App from '../../layouts/App.astro';
 import Badge from '../../components/Badge.astro';
+import Icone from '../../components/Icone.astro';
 import { clients, demandeParId, fiches } from '../../lib/app/donnees';
 import { affichageUsage, decider, euros } from '../../lib/simulateur';
 import { typo } from '../../lib/typo';
@@ -46,12 +47,26 @@ const etatInitial = (regle: number, resultat: string) =>
                 <span class="libelle-mobile" aria-hidden="true">Encours / limite</span>
                 <span class="double">
                   <span>{euros(client.encours)} / {client.limite === null ? 'aucune limite' : euros(client.limite)}</span>
-                  <span class="second" data-usage>{usage}</span>
+                  {client.limite !== null && client.encours > client.limite ? (
+                    <span class="second alerte">
+                      <Icone nom="alerte" taille={14} />
+                      <span data-usage>{usage}</span>
+                    </span>
+                  ) : (
+                    <span class="second" data-usage>{usage}</span>
+                  )}
                 </span>
               </td>
               <td role="cell" class="chiffres">
                 <span class="libelle-mobile" aria-hidden="true">Retard en cours</span>
-                <span>{jours(client.retard_en_cours_jours)}</span>
+                {client.retard_en_cours_jours > 0 ? (
+                  <span class="alerte">
+                    <Icone nom="alerte" taille={14} />
+                    <span>{jours(client.retard_en_cours_jours)}</span>
+                  </span>
+                ) : (
+                  <span>{jours(client.retard_en_cours_jours)}</span>
+                )}
               </td>
               <td role="cell" class="chiffres">
                 <span class="libelle-mobile" aria-hidden="true">Demande</span>
@@ -173,8 +188,8 @@ const etatInitial = (regle: number, resultat: string) =>
     height: var(--size-row-header);
     border-bottom: 1px solid var(--color-border-default);
     color: var(--color-text-secondary);
-    font-size: var(--text-xs-size);
-    line-height: var(--text-xs-line);
+    font-size: var(--text-sm-size);
+    line-height: var(--text-sm-line);
   }
 
   th,
@@ -251,10 +266,19 @@ const etatInitial = (regle: number, resultat: string) =>
     outline-offset: 2px;
   }
 
+  /* Dépassement de limite, retard en cours : en rouge, avec l'icône d'alerte, comme la facture échue de la fiche. */
+  .alerte,
+  .second.alerte {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-050);
+    color: var(--color-state-danger-text);
+  }
+
   .second {
     color: var(--color-text-secondary);
-    font-size: var(--text-xs-size);
-    line-height: var(--text-xs-line);
+    font-size: var(--text-sm-size);
+    line-height: var(--text-sm-line);
     font-weight: var(--text-sm-weight);
   }
 

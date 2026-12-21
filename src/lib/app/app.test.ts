@@ -295,7 +295,11 @@ describe('fiche client', () => {
   });
 
   it('après un accord, l’encours reste celui des factures et la commande acceptée réduit le disponible', () => {
-    const textes = (id: string, montant: number) => Object.values(apresAccord(client(id), montant)).map(plat);
+    const textes = (id: string, montant: number) => {
+      const { encours, limite } = apresAccord(client(id), montant);
+      return [encours, limite].map(plat);
+    };
+    expect([apresAccord(client('orvelle'), 60_000).depasse, apresAccord(client('valdorre'), 38_000).depasse]).toEqual([true, false]);
     expect(textes('orvelle', 60_000)).toEqual(['+ 60 000 € acceptés, non facturés', 'Dépasse la limite de 22 000 €']);
     expect(textes('valdorre', 38_000)).toEqual(['+ 38 000 € acceptés, non facturés', 'Disponible : 29 600 €']);
     expect(textes('haut-lauzet', 9_800)).toEqual(['+ 9 800 € acceptés, non facturés', 'Aucune limite fixée']);

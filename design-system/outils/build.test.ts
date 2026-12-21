@@ -29,7 +29,15 @@ const AJOUTS: Record<string, string> = {
   '--color-state-danger-text': '#B3261E', '--color-state-danger-bg': '#FBE7E4',
   '--color-state-warning-text': '#8A5A00', '--color-state-warning-bg': '#FAEFD6',
   '--size-row-header': '40px', '--size-row-static': '48px', '--size-row-interactive': '56px',
+  '--color-gauge-danger': '#B3261E',
 };
+
+// Valeurs changées depuis, exprès : la référence est corrigée avant la comparaison.
+// 21/12/2026 : texte secondaire du thème produit en neutral-300 (6:1 se lisait mal en 14 px sur le verre).
+const MODIFIES: Record<string, Partial<Record<'clair' | 'produit', string>>> = {
+  '--color-text-secondary': { produit: 'var(--neutral-300)' },
+};
+for (const [nom, valeurs] of Object.entries(MODIFIES)) avant.set(nom, { ...avant.get(nom)!, ...valeurs });
 
 describe('tokens.css généré', () => {
   it('garde les 165 noms d\'avant, et n\'ajoute que les noms prévus, avec leur valeur', async () => {
@@ -83,7 +91,9 @@ describe('tokens.css généré', () => {
 
 describe('tokens.json généré', () => {
   it('garde la structure et les valeurs d\'avant', async () => {
-    expect(JSON.parse((await genererTokens()).json)).toMatchObject(JSON.parse(lire(DS, 'outils/reference/tokens.json')));
+    const reference = JSON.parse(lire(DS, 'outils/reference/tokens.json'));
+    reference.semantiques.color['color/text/secondary'].sombre = { ref: 'neutral/300', hex: '#BFC4C6' };
+    expect(JSON.parse((await genererTokens()).json)).toMatchObject(reference);
   });
 
   it('contient aussi chaque ajout', async () => {

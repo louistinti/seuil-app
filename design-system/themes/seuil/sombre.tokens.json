@@ -9,7 +9,7 @@
     },
     "text": {
       "primary": { "$value": "{neutral.50}" },
-      "secondary": { "$value": "{neutral.400}" },
+      "secondary": { "$value": "{neutral.300}", "$description": "neutral.300 et non 400 : 6:1 se lisait mal en 14 px sur le verre." },
       "on-accent": { "$value": "{cyan.950}" }
     },
     "border": {
@@ -23,7 +23,8 @@
       "text": { "$value": "{cyan.300}" }
     },
     "gauge": {
-      "fill": { "$value": "{cyan.300}", "$description": "Remplissage de la jauge : 3:1 sur la piste, que l'accent clair n'atteint pas." }
+      "fill": { "$value": "{cyan.300}", "$description": "Remplissage de la jauge : 3:1 sur la piste, que l'accent clair n'atteint pas." },
+      "danger": { "$value": "{red.300}", "$description": "Jauge d'un encours au-delà de la limite. Toujours avec « Dépasse la limite de X € » et l'icône d'alerte." }
     },
     "focus": {
       "ring": { "$value": "{neutral.0}" }
