@@ -48,8 +48,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   <div class="colonnes-app">
     <div class="pile-app">
       <dl class="cartes">
-        <CarteChiffre libelle="Encours" valeur={euros(client.encours)} precision={c.dansLaLimite ? `${c.usage} de la limite` : c.usage} jauge={client.limite === null ? undefined : c.jauge} />
-        <CarteChiffre libelle="Limite de crédit" valeur={client.limite === null ? 'À fixer' : euros(client.limite)} precision={client.limite === null ? 'Aucune limite fixée' : `Disponible : ${c.disponible}`} />
+        <CarteChiffre libelle="Encours" valeur={euros(client.encours)} precision={c.dansLaLimite ? `${c.usage} de la limite` : c.usage} jauge={client.limite === null ? undefined : c.jauge} cle="encours" />
+        <CarteChiffre libelle="Limite de crédit" valeur={client.limite === null ? 'À fixer' : euros(client.limite)} precision={client.limite === null ? 'Aucune limite fixée' : `Disponible : ${c.disponible}`} cle="limite" />
         <CarteChiffre libelle="Retard en cours" valeur={client.retard_en_cours_jours === 0 ? 'Aucun' : jours(client.retard_en_cours_jours)} precision={nouveau ? pire : `Pire retard réglé : ${jours(client.pire_retard_12_mois_jours)}`} />
       </dl>
 
@@ -204,7 +204,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
 <script>
   import { brancherDecision } from '../../lib/app/decision-dom';
   import { annoncer, badge } from '../../lib/app/dom';
-  import { suiteVerdict } from '../../lib/app/fiche';
+  import { demandeParId } from '../../lib/app/donnees';
+  import { apresAccord, suiteVerdict } from '../../lib/app/fiche';
   import { derniereDecision, moment, type EntreeDecision } from '../../lib/app/journal';
   import { suivre } from '../../lib/app/stockage';
 
@@ -228,6 +229,18 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     etat: [...$('[data-etat-decision]').childNodes],
     suite: $('[data-verdict-suite]').textContent,
   };
+
+  // Après un accord, l'encours reste celui des factures : la commande acceptée s'affiche à part et réduit le disponible.
+  const precisions = (['encours', 'limite'] as const).map((cle) => {
+    const el = document.querySelector<HTMLElement>(`[data-precision="${cle}"]`)!;
+    return { cle, el, initial: el.textContent };
+  });
+  suivre(({ journal }) => {
+    const acceptee = derniereDecision(journal, id)?.decision === 'Acceptée';
+    const demande = demandeParId(id);
+    const textes = acceptee ? apresAccord(demande.client, demande.montant) : null;
+    for (const p of precisions) p.el.textContent = textes ? textes[p.cle] : p.initial;
+  });
 
   // Une fois la demande décidée, la carte dit la décision, par qui et quand. La recommandation passe en rappel.
   suivre(({ journal }) => {

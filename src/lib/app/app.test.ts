@@ -5,7 +5,7 @@ import app from '../../data/app.json';
 import panneaux from '../../data/donnees-produit.json';
 import { affichageUsage, clients as clientsSimulateur, decider, seuils, type Client } from '../simulateur';
 import { clients, demandeParId, demandes, fiches } from './donnees';
-import { chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
+import { apresAccord, chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
 import { aConfirmer, apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, suggestions, tauxBoutEnBout, trouve } from './file';
 import { annonceMotif, entreeDecision, entreeRegle, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
 import { ajouterCondition, blocsLecture, blocsRegle, contradiction, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
@@ -284,6 +284,13 @@ describe('fiche client', () => {
   it('Valdorre : 73,0 % de la limite, 67 600 € disponibles, encours couvert à 100,0 %', () => {
     const c = chiffresClient(client('valdorre'));
     expect([c.usage, c.disponible, c.encoursCouvert].map(plat)).toEqual(['73,0 %', '67 600 €', '100,0 %']);
+  });
+
+  it('après un accord, l’encours reste celui des factures et la commande acceptée réduit le disponible', () => {
+    const textes = (id: string, montant: number) => Object.values(apresAccord(client(id), montant)).map(plat);
+    expect(textes('orvelle', 60_000)).toEqual(['+ 60 000 € acceptés, non facturés', 'Dépasse la limite de 22 000 €']);
+    expect(textes('valdorre', 38_000)).toEqual(['+ 38 000 € acceptés, non facturés', 'Disponible : 29 600 €']);
+    expect(textes('haut-lauzet', 9_800)).toEqual(['+ 9 800 € acceptés, non facturés', 'Aucune limite fixée']);
   });
 
   it('vérifications et verdict de la commande de 38 000 €', () => {

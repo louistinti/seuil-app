@@ -60,3 +60,16 @@ export function chiffresClient(client: Client) {
     encoursCouvert: encours === 0 ? 'Sans objet' : pourcentage(Math.round((Math.min(encours, couverture) * 1000) / encours)),
   };
 }
+
+/**
+ * Après un accord : l'encours reste celui des factures, la commande acceptée s'affiche à part.
+ * Le disponible en tient compte ; au-delà de la limite, pas de pourcentage, l'écart en euros.
+ */
+export const acceptesNonFactures = (montant: number) => `+ ${euros(montant)} acceptés, non facturés`;
+
+export function apresAccord(client: Client, montant: number): { encours: string; limite: string } {
+  const encours = acceptesNonFactures(montant);
+  if (client.limite === null) return { encours, limite: 'Aucune limite fixée' };
+  const reste = client.limite - client.encours - montant;
+  return { encours, limite: reste < 0 ? `Dépasse la limite de ${euros(-reste)}` : `Disponible : ${euros(reste)}` };
+}
