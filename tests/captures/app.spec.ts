@@ -85,7 +85,7 @@ test.describe('file des exceptions', () => {
     await capturer(page, 'exceptions-decision-prise');
     await refuser(page, 'Scierie du Haut-Lauzet');
     await accepterAvecMotif(panneau(page));
-    await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Plus aucune demande dans la file.' })).toBeVisible();
     await capturer(page, 'exceptions-vide');
     await ouvrir(page, '/journal');
     await capturer(page, 'journal');
@@ -103,7 +103,7 @@ test.describe('fiche client', () => {
 
   test("envoyée à l'analyste, puis dans la file", async ({ page }) => {
     await ouvrir(page, '/clients/valdorre');
-    await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
+    await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
     await page.getByLabel('Motif de votre décision').fill('Changement de dirigeant à vérifier.');
     await capturer(page, 'client-motif');
     await page.getByRole('button', { name: "Confirmer l'envoi à l'analyste" }).click();

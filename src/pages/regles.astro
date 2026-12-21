@@ -122,7 +122,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   import { annoncer, badge } from '../lib/app/dom';
   import { entreeRegle, type EntreeRegle } from '../lib/app/journal';
   import {
-    ajouterCondition, blocsRegle, CONDITIONS_MAX, CONDITIONS_PUBLIEES, etatBrouillon, identiques, modifier, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle,
+    ajouterCondition, blocsRegle, contradiction, CONDITIONS_MAX, CONDITIONS_PUBLIEES, etatBrouillon, identiques, modifier, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle,
   } from '../lib/app/regles';
   import { ajouter, estVide, garderBrouillon, lireEtat, suivre } from '../lib/app/stockage';
   import { svgIcone } from '../lib/icones';
@@ -293,6 +293,12 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     $('[data-modifier]').focus();
   });
   $('[data-enregistrer]').addEventListener('click', () => {
+    // Une règle qu'aucune commande ne peut remplir n'est pas enregistrée : la modification reste ouverte.
+    const probleme = contradiction(regle);
+    if (probleme) {
+      annoncer('echec', "Règle impossible : rien n'est enregistré", probleme);
+      return;
+    }
     edition = false;
     if (identiques(regle, enregistree())) annoncer('info', 'Aucune modification à enregistrer');
     else if (identiques(regle, reglePubliee)) supprimerBrouillon();

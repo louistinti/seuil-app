@@ -31,7 +31,7 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
       <tbody role="rowgroup">
         {
           lignes.map(({ client, fiche, demande, usage }) => (
-            <tr role="row" data-client={client.nom} data-demande={demande.id}>
+            <tr role="row" data-client={client.nom} data-demande={demande.id} data-regle={demande.decision.regle}>
               <th role="rowheader" scope="row">
                 <a href={`/clients/${client.id}`}>{client.nom}</a>
                 <span class="second">{fiche.client_depuis === null ? 'Nouveau client' : `Client depuis ${fiche.client_depuis}`}</span>
@@ -55,7 +55,7 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
                 <span class="libelle-mobile" aria-hidden="true">État</span>
                 <span class="double">
                   <span class="etat" data-etat-demande><Badge resultat={demande.decision.resultat} /></span>
-                  <span class="second" data-origine>Selon les règles</span>
+                  <span class="second" data-origine>{demande.decision.regle <= 2 ? 'Selon les règles, à confirmer' : 'Selon les règles'}</span>
                 </span>
               </td>
             </tr>
@@ -125,7 +125,8 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
     for (const l of lignes) {
       const entree = derniereDecision(journal, l.dataset.demande!);
       $('[data-etat-demande]', l).replaceChildren(...(entree ? [badge(entree.decision)] : initiaux.get(l)!));
-      $('[data-origine]', l).textContent = entree ? 'Décision prise' : 'Selon les règles';
+      const parLesRegles = Number(l.dataset.regle) <= 2;
+      $('[data-origine]', l).textContent = entree ? 'Décision prise' : parLesRegles ? 'Selon les règles, à confirmer' : 'Selon les règles';
     }
   });
 </script>

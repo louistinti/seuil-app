@@ -1,6 +1,7 @@
 // Éditeur de règles : les 4 règles en blocs et le test du brouillon de la règle 2.
 // Vocabulaire, blocs et évaluation des conditions : ceux du rédacteur en langage naturel. Moteur : decider().
 import data from '../../data/app.json';
+import langage from '../../data/regles-langage-naturel.json';
 import { clients, demandes } from './donnees';
 import type { Entree, EntreeRegle } from './journal';
 import { blocs, modifier, regleVraie, type Bloc, type Condition, type RegleBrouillon } from '../regle-langage-naturel';
@@ -103,7 +104,7 @@ export function regleAvecBrouillon(brouillon: RegleBrouillon, d: Decision, posit
 }
 
 const resultatRegle = (n: NumeroRegle) => regles.find((r) => r.ordre === n)!.resultat;
-export const libelleRegle = (n: NumeroRegle) => (n === 4 ? 'par défaut' : `règle ${n}`);
+export const libelleRegle = (n: NumeroRegle) => `règle ${n}`;
 
 export interface LigneBrouillon {
   id: string;
@@ -130,6 +131,29 @@ export function testerBrouillon(brouillon: RegleBrouillon, position: PositionTes
       avant: `Avec les règles en place : ${d.resultat.toLowerCase()}, ${libelleRegle(d.regle)}.`,
     };
   });
+}
+
+const SEUIL_RELATIF: Record<string, number> = { limite: 100, limite_110: 110 };
+
+/**
+ * Deux conditions sur une même mesure qu'aucune commande ne peut remplir ensemble, par exemple « un retard en cours dépasse 30 jours »
+ * et « aucun retard n'est en cours ». Le message à afficher, ou null si la règle est possible.
+ * Les montants sont comparés en pourcentage de la limite, les retards en jours entiers.
+ */
+export function contradiction(r: RegleBrouillon): string | null {
+  const bornes = new Map<string, { bas: number; haut: number }>();
+  for (const c of r.conditions) {
+    if (c.mesure === 'a_preciser') continue;
+    const b = bornes.get(c.mesure) ?? { bas: -1, haut: Infinity };
+    const seuil = c.comparaison === 'nul' ? 0 : (SEUIL_RELATIF[c.seuil!] ?? Number(c.seuil!.replace('j', '')));
+    if (c.comparaison === 'depasse') b.bas = Math.max(b.bas, seuil);
+    else b.haut = Math.min(b.haut, seuil);
+    bornes.set(c.mesure, b);
+    if (b.bas >= b.haut) {
+      return `Deux conditions sur « ${langage.vocabulaire.mesures[c.mesure].libelle} » se contredisent : aucune commande ne peut remplir cette règle. Modifiez l'une d'elles.`;
+    }
+  }
+  return null;
 }
 
 export function resumeTest(lignes: LigneBrouillon[]): string {

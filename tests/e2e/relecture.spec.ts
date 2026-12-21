@@ -75,9 +75,9 @@ test.describe('message après une action', () => {
 test.describe('une demande, une décision', () => {
   test('fiche client : la décision prise passe devant la recommandation', async ({ page }) => {
     await page.goto('/clients/valdorre');
-    await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
+    await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
     await saisirMotif(page, MOTIF, "Confirmer l'envoi à l'analyste");
-    await expect(page.getByRole('heading', { name: /^La commande de 38\s000\s€ part chez l'analyste\.$/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^La commande de 38\s000\s€ part dans la file des exceptions\.$/ })).toBeVisible();
 
     await page.goto('/exceptions?client=Valdorre');
     await panneau(page).getByRole('button', { name: 'Refuser' }).click();
@@ -100,7 +100,7 @@ test.describe('une demande, une décision', () => {
   test('deux onglets : une demande confirmée dans l’un ne peut plus être envoyée depuis l’autre', async ({ page, context }) => {
     const autre = await context.newPage();
     for (const p of [page, autre]) await p.goto('/clients/valdorre');
-    await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
+    await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
     await page.getByLabel('Motif de votre décision').fill(MOTIF);
     await autre.getByRole('button', { name: 'Confirmer', exact: true }).click();
 
@@ -155,7 +155,7 @@ test.describe('une demande, une décision', () => {
       await panneau(page).getByRole('button', { name: 'Refuser' }).click();
       await saisirMotif(page, MOTIF, 'Confirmer le refus');
     }
-    await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Plus aucune demande dans la file.' })).toBeVisible();
 
     const autre = await context.newPage();
     await autre.goto('/regles');
@@ -219,15 +219,15 @@ test.describe('une demande, une décision', () => {
 
   test('réinitialiser pendant la saisie d’un motif referme le formulaire', async ({ page }) => {
     await page.goto('/clients/valdorre');
-    await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
+    await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
     await reinitialiser(page);
     await expect(page.getByLabel('Motif de votre décision')).toBeHidden();
-    await expect(page.locator('[data-decision] button:visible')).toHaveText(['Confirmer', "Envoyer à l'analyste"]);
+    await expect(page.locator('[data-decision] button:visible')).toHaveText(['Confirmer', 'Renvoyer dans la file']);
   });
 
   test('un motif sans espace passe à la ligne au lieu d’élargir la page', async ({ page }) => {
     await page.goto('/clients/valdorre');
-    await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
+    await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
     await saisirMotif(page, `https://exemple.test/${'a'.repeat(300)}`, "Confirmer l'envoi à l'analyste");
     expect(await debord(page)).toBeLessThanOrEqual(0);
     await page.goto('/exceptions?client=Valdorre');
@@ -271,7 +271,7 @@ test.describe('brouillon de règle', () => {
     await page.getByRole('combobox').first().selectOption({ label: 'un retard en cours' });
     const scierie = test.getByRole('listitem').filter({ hasText: 'Scierie du Haut-Lauzet' });
     await expect(scierie.locator('.badge')).toHaveText('Acceptée');
-    await expect(scierie).toContainText("Avec les règles en place : envoyée à l'analyste, par défaut.");
+    await expect(scierie).toContainText("Avec les règles en place : envoyée à l'analyste, règle 4.");
     expect(await testes()).toEqual(noms.sort());
   });
 
@@ -421,7 +421,7 @@ test.describe('clients', () => {
 
   test('un refus des règles renvoyé à l’analyste entre dans la file', async ({ page }) => {
     await page.goto('/clients/trehault');
-    await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
+    await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
     await saisirMotif(page, 'Règlement annoncé pour demain matin.', "Confirmer l'envoi à l'analyste");
     await page.getByRole('link', { name: 'Voir la demande dans la file' }).click();
     await expect(panneau(page).getByRole('heading', { name: 'Négoce Tréhault' })).toBeVisible();

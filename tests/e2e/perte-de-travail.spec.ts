@@ -211,7 +211,7 @@ test.describe('motif en cours de saisie', () => {
 
   test('la fiche client pose la même question', async ({ page }) => {
     await page.goto('/clients/trehault');
-    await bouton(page, "Envoyer à l'analyste").click();
+    await bouton(page, 'Renvoyer dans la file').click();
     await champ(page).fill(MOTIF);
     await page.getByRole('navigation').getByRole('link', { name: 'Journal' }).click();
     await expect(confirmation(page)).toHaveAccessibleName(/^Quitter sans décider\s\?$/);

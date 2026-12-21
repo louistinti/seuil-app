@@ -1,5 +1,6 @@
 ---
 // Bloc règle : la règle qui a décidé, son libellé exact et les conditions en cause. Tout vient de decider().
+import app from '../../data/app.json';
 import type { Decision } from '../../lib/simulateur';
 import { conditionEnCause, nomRegle } from '../../lib/simulateur-affichage';
 import { typo } from '../../lib/typo';
@@ -8,12 +9,15 @@ interface Props {
   decision: Decision;
 }
 const { decision: d } = Astro.props;
+// Règles 3 et 4 : la décision revient à la personne qui lit, l'outil le lui dit à la deuxième personne.
+const pourQuiDecide = app.pour_qui_decide as Record<string, string>;
+const libelle = pourQuiDecide[d.regle] ?? d.libelle;
 ---
 
 <div class="bloc-regle">
   <span class="numero">{nomRegle(d)}</span>
   <div class="corps">
-    <p>{typo(d.libelle)}</p>
+    <p>{typo(libelle)}</p>
     {
       d.conditionsEchouees.length > 0 && (
         <ul class="conditions chiffres">

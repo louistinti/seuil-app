@@ -157,7 +157,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** Tous les écrans pour la réinitialisation, éditeur de règles pour le départ sans enregistrer et la suppression du brouillon, file et fiche client pour le départ avec un motif commencé.
 
 ### Carte de décision
-- **Variantes.** Les règles ont tranché : « Confirmer » et « Envoyer à l'analyste ». Elles n'ont pas tranché : badge « À vous de décider », titre « La commande de X attend votre décision. » et lien « Décider dans la file », qui ouvre la demande sans filtrer la file.
+- **Variantes.** Les règles ont tranché : « Confirmer » et « Renvoyer dans la file » (la décision enregistrée reste « Envoyée à l'analyste »). Elles n'ont pas tranché : badge « À vous de décider », titre « La commande de X attend votre décision. » et lien « Décider dans la file », qui ouvre la demande sans filtrer la file.
 - **États.** À décider : dessiné. Décidée (à dériver) : badge et titre disent la décision prise, puis qui, quand et le motif. Le titre distingue la recommandation (« passe », « ne passe pas ») de la décision (« est acceptée », « est refusée »). La recommandation des règles passe en rappel, sous un filet. La liste cochée porte le titre « Conditions pour accepter (règle 2) », quelle que soit la règle qui a décidé.
 - **Tokens.** Ceux de Carte de chiffre, Bloc règle et Badge d'état, `--title-sm-*`.
 - **Sections.** Fiche client.
@@ -165,7 +165,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 ### Panneau de demande
 - **Variantes.** Client seul, groupe (encours par entité), demande renvoyée depuis la fiche client (résultat des règles et motif du renvoi).
 - **États.** Défaut : dessiné. Saisie du motif : à dériver (voir Saisie de motif). Masqué quand une autre demande est sélectionnée.
-- **Règle d'usage.** Le badge dit « À vous de décider » : « Envoyée à l'analyste » est le résultat des règles, et l'analyste est ici la personne qui lit. Les faits et la règle précèdent les boutons. « Accepter la commande » est en accent seulement si ce choix ne demande pas de motif. En règle 4, les règles n'ont rien recommandé : les deux boutons ont le même poids. Une phrase reliée aux boutons annonce, avant le clic, quand un motif sera demandé.
+- **Règle d'usage.** Le badge dit « À vous de décider » : « Envoyée à l'analyste » est le résultat des règles, et l'analyste est ici la personne qui lit. Le bloc règle le lui dit à la deuxième personne en règles 3 et 4 (« la décision vous revient », `pour_qui_decide` dans `app.json`), et la règle 4 s'y appelle « Règle 4 », pas « Par défaut ». Les faits et la règle précèdent les boutons. « Accepter la commande » est en accent seulement si ce choix ne demande pas de motif. En règle 4, les règles n'ont rien recommandé : les deux boutons ont le même poids. Une phrase reliée aux boutons annonce, avant le clic, quand un motif sera demandé.
 - **Comportement.** À la sélection, le focus va sur le titre et une zone `aria-live="polite"` annonce la demande. Après une décision, il va sur la demande suivante, ou sur l'état vide. Si la recherche ou le filtre ne montre plus rien alors que la file n'est pas vide, ils sont effacés. Si le client cherché est dans la file mais caché par le filtre, l'écran le dit et propose « Ouvrir la demande de X » (à dériver : Bouton secondaire).
 - **Tokens.** Ceux de Carte de chiffre, Bloc règle et Bouton, `--title-md-*`, `--space-250`.
 - **Sections.** File des exceptions.

@@ -46,7 +46,7 @@ export function verdict(d: Decision): { avant: string; montant: string; apres: s
 
 /** Fin du verdict une fois la décision prise par une personne : « La commande de 38 000 € est refusée. » */
 export const suiteVerdict = (choix: Resultat): string =>
-  ({ Acceptée: ' est acceptée.', Refusée: ' est refusée.', "Envoyée à l'analyste": " part chez l'analyste." })[choix];
+  ({ Acceptée: ' est acceptée.', Refusée: ' est refusée.', "Envoyée à l'analyste": " part dans la file des exceptions." })[choix];
 
 /** Encours d'aujourd'hui : le moteur, sans commande. */
 export function chiffresClient(client: Client) {
