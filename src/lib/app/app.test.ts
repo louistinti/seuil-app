@@ -3,12 +3,12 @@ import fc from 'fast-check';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import app from '../../data/app.json';
 import panneaux from '../../data/donnees-produit.json';
-import { affichageUsage, clients as clientsSimulateur, decider, type Client } from '../simulateur';
+import { affichageUsage, clients as clientsSimulateur, decider, seuils, type Client } from '../simulateur';
 import { clients, demandeParId, demandes, fiches } from './donnees';
 import { chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
-import { apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, suggestions, tauxBoutEnBout, trouve } from './file';
+import { aConfirmer, apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, suggestions, tauxBoutEnBout, trouve } from './file';
 import { annonceMotif, entreeDecision, entreeRegle, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
-import { ajouterCondition, blocsLecture, blocsRegle, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
+import { ajouterCondition, blocsLecture, blocsRegle, contradiction, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
 import { relire } from './stockage';
 
 const plat = (s: string) => s.replace(/[  ]/g, ' ');
@@ -126,7 +126,7 @@ describe('file des exceptions', () => {
   it('file vide quand tout est traité', () => {
     const journal = ['D-1038', 'D-1039', 'D-1040'].reduce<Entree[]>((j, id) => decide(j, id, 'Refusée'), []);
     expect(file(journal)).toEqual([]);
-    expect(resumeFile([], journal)).toBe('Aucune demande en attente');
+    expect(resumeFile([], journal)).toBe('Aucune demande dans la file');
   });
 
   it('filtres et recherche', () => {
@@ -303,7 +303,7 @@ describe('fiche client', () => {
   });
 
   it('une fois la décision prise, le verdict dit la décision, pas la recommandation', () => {
-    expect((['Acceptée', 'Refusée', "Envoyée à l'analyste"] as const).map(suiteVerdict)).toEqual([' est acceptée.', ' est refusée.', " part chez l'analyste."]);
+    expect((['Acceptée', 'Refusée', "Envoyée à l'analyste"] as const).map(suiteVerdict)).toEqual([' est acceptée.', ' est refusée.', " part dans la file des exceptions."]);
   });
 
   it('nouveau client : l’historique manquant n’est pas coché comme vérifié', () => {
@@ -342,8 +342,8 @@ describe('éditeur de règles', () => {
       ['valdorre', '38 000 €', 'règle 2', 'Acceptée', false],
       ['trehault', '12 500 €', 'règle 1', 'Refusée', false],
       ['orvelle', '60 000 €', 'règle 3', "Envoyée à l'analyste", false],
-      ['brevanne', '24 300 €', 'par défaut', "Envoyée à l'analyste", false],
-      ['haut-lauzet', '9 800 €', 'par défaut', "Envoyée à l'analyste", false],
+      ['brevanne', '24 300 €', 'règle 4', "Envoyée à l'analyste", false],
+      ['haut-lauzet', '9 800 €', 'règle 4', "Envoyée à l'analyste", false],
     ]);
     expect(resumeTest(lignes)).toMatch(/^Aucune décision ne change/);
   });
@@ -361,9 +361,9 @@ describe('éditeur de règles', () => {
     expect(resumeTest(lignes)).toBe('2 décisions sur 5 changent par rapport aux règles en place.');
   });
 
-  it('brouillon durci (aucun retard sur 12 mois) : Valdorre part chez l’analyste, par défaut', () => {
+  it('brouillon durci (aucun retard sur 12 mois) : Valdorre part chez l’analyste, règle 4', () => {
     const [valdorre] = testerBrouillon(modifier(reglePubliee, 1, 'condition', 'pire_retard_12_mois'));
-    expect([valdorre.resultat, valdorre.regle]).toEqual(["Envoyée à l'analyste", 'par défaut']);
+    expect([valdorre.resultat, valdorre.regle]).toEqual(["Envoyée à l'analyste", 'règle 4']);
   });
 
   it('un brouillon accepte un client que la règle 1 refuse : le refus passe avant', () => {
@@ -407,5 +407,34 @@ describe('éditeur de règles', () => {
     expect(lu(blocsLecture(1))).toBe('Si encours + commande dépasse la limite × 1,10 ou si un retard en cours dépasse 60 jours');
     expect(lu(blocsLecture(3))).toContain('10 % au plus');
     expect(texteRegle(reglePubliee)).toMatch(/^Règle 2 : Si .+, alors Acceptée\.$/);
+  });
+});
+
+describe('retours du test d’usage du 20/12/2026', () => {
+  it('une règle impossible est signalée ; la règle publiée et un seuil cohérent ne le sont pas', () => {
+    const avec = (...conditions: (typeof reglePubliee)['conditions']) => ({ ...reglePubliee, conditions });
+    expect(contradiction(reglePubliee)).toBeNull();
+    expect(
+      contradiction(avec({ mesure: 'retard_en_cours', comparaison: 'depasse', seuil: 'j30' }, { mesure: 'retard_en_cours', comparaison: 'nul' })),
+    ).toBe("Deux conditions sur « un retard en cours » se contredisent : aucune commande ne peut remplir cette règle. Modifiez l'une d'elles.");
+    expect(contradiction(avec({ mesure: 'pire_retard_12_mois', comparaison: 'depasse', seuil: 'j30' }, { mesure: 'pire_retard_12_mois', comparaison: 'au_plus', seuil: 'j30' }))).not.toBeNull();
+    expect(contradiction(avec({ mesure: 'total', comparaison: 'depasse', seuil: 'limite_110' }, { mesure: 'total', comparaison: 'au_plus', seuil: 'limite' }))).not.toBeNull();
+    expect(contradiction(avec({ mesure: 'total', comparaison: 'depasse', seuil: 'limite' }, { mesure: 'total', comparaison: 'au_plus', seuil: 'limite_110' }))).toBeNull();
+    expect(contradiction(avec({ mesure: 'pire_retard_12_mois', comparaison: 'depasse', seuil: 'j30' }, { mesure: 'pire_retard_12_mois', comparaison: 'au_plus', seuil: 'j60' }))).toBeNull();
+  });
+
+  it('les décisions des règles 1 et 2 attendent une confirmation tant que personne ne les a prises', () => {
+    expect(aConfirmer([]).map((d) => d.client.nom)).toEqual(['Menuiseries Valdorre', 'Négoce Tréhault']);
+    const confirmee = entreeDecision(demandeParId('D-1041'), 'Acceptée', '', 'Test', DATE);
+    expect(aConfirmer([confirmee]).map((d) => d.client.nom)).toEqual(['Négoce Tréhault']);
+  });
+
+  it('dans l’outil, les règles 3 et 4 disent à la personne qui lit qu’elle doit décider, avec le seuil du simulateur', () => {
+    const textes = app.pour_qui_decide as Record<string, string>;
+    expect(textes['3']).toContain(`${seuils.depassement_max_pct} % au plus`);
+    for (const n of ['3', '4']) {
+      expect(textes[n]).toContain('à décider');
+      expect(textes[n]).not.toMatch(/analyste/);
+    }
   });
 });

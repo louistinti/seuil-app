@@ -19,8 +19,8 @@ export function faits(c: Client) {
   ];
 }
 
-/** « Règle 2 », ou « Par défaut » pour la règle 4. */
-export const nomRegle = (d: Decision) => (d.regle === 4 ? 'Par défaut' : `Règle ${d.regle}`);
+/** « Règle 2 », « Règle 4 ». « Par défaut » se lisait « en défaut de paiement » : le nom de la règle 4 reste sur l'écran Règles. */
+export const nomRegle = (d: Decision) => `Règle ${d.regle}`;
 
 /** Remplissage de la jauge, plafonné à 100 % au-delà de la limite. Vide sans limite. */
 export const largeurJauge = (d: Decision) => {

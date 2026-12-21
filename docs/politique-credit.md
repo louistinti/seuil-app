@@ -69,6 +69,8 @@ Les tables sont définies à un seul endroit, `politique.motif_requis` et `polit
 
 ## Taux de traitement de bout en bout
 
+À l'écran : « Décidées par les règles », plus clair pour qui découvre l'outil.
+
 Part des demandes reçues qui sont tranchées par les règles 1 et 2, sans renvoi à l'analyste.
 
 `taux = demandes tranchées par les règles 1 et 2 ÷ demandes reçues`

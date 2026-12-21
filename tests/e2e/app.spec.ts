@@ -95,6 +95,18 @@ test.describe('file des exceptions', () => {
     });
   }
 
+  test('une règle impossible n’est pas enregistrée, et la modification reste ouverte', async ({ page }) => {
+    await page.goto('/regles');
+    await page.getByRole('button', { name: 'Modifier' }).click();
+    await page.getByRole('combobox', { name: 'Mesure, condition 1' }).selectOption({ label: 'un retard en cours' });
+    await page.getByRole('combobox', { name: 'Comparaison, condition 1' }).selectOption({ label: 'dépasse' });
+    await page.getByRole('button', { name: 'Enregistrer' }).click();
+    await expect(page.getByRole('status')).toContainText("Règle impossible : rien n'est enregistré");
+    await expect(page.getByRole('status')).toContainText('Deux conditions sur « un retard en cours » se contredisent');
+    await expect(page.getByRole('button', { name: 'Enregistrer' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Demander la validation' })).toHaveCount(0);
+  });
+
   test('règle 3 : un double clic sur « Accepter la commande » ne décide rien, il ouvre le motif', async ({ page }) => {
     await page.goto('/exceptions');
     await ouvrir(page, 'Groupe Orvelle');
@@ -171,14 +183,18 @@ test.describe('file des exceptions', () => {
       await panneau(page).getByRole('button', { name: 'Confirmer le refus' }).click();
     }
     await accepterAvecMotif(panneau(page), MOTIF);
-    await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeFocused();
+    await expect(page.getByRole('heading', { name: 'Plus aucune demande dans la file.' })).toBeFocused();
     await expect(page.getByRole('link', { name: 'Voir le journal' })).toHaveAttribute('href', '/journal');
+    // Valdorre et Tréhault, tranchées par les règles, attendent encore une confirmation sur leur fiche.
+    await expect(page.locator('[data-a-confirmer]')).toContainText('Les règles ont tranché 2 autres demandes.');
+    await expect(page.getByRole('link', { name: 'Négoce Tréhault, refusée par la règle 1' })).toHaveAttribute('href', '/clients/trehault');
+    await expect(page.getByRole('link', { name: 'Menuiseries Valdorre, acceptée par la règle 2' })).toBeVisible();
     expect(await compteurs(page)).toEqual(['0', '0', '0']);
     expect(await axe(page)).toEqual([]);
 
     // Les décisions survivent à un rechargement, jusqu'à la réinitialisation.
     await page.reload();
-    await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Plus aucune demande dans la file.' })).toBeVisible();
     await reinitialiser(page);
     await expect(page.getByRole('status').filter({ hasText: 'Démo réinitialisée' })).toBeVisible();
     expect(await compteurs(page)).toEqual(['3', '2', '1']);
@@ -242,7 +258,7 @@ test.describe('file des exceptions', () => {
   test('traitement de bout en bout : le taux, sa formule et « fictif »', async ({ page }) => {
     await page.goto('/exceptions');
     await expect(page.locator('[data-taux]')).toHaveText(/^40,0\s%$/);
-    await expect(page.locator('.taux')).toContainText('Demandes tranchées par les règles 1 et 2 ÷ demandes reçues : 2 ÷ 5. Chiffre fictif.');
+    await expect(page.locator('.taux')).toContainText('Demandes décidées par les règles 1 et 2 ÷ demandes reçues : 2 ÷ 5. Chiffre fictif.');
   });
 
   test('stockage refusé par le navigateur : la décision est prise quand même', async ({ page }) => {
@@ -274,7 +290,7 @@ test.describe('fiche client', () => {
 
   test('envoyer à l’analyste demande un motif et ajoute la demande à la file', async ({ page }) => {
     await page.goto('/clients/valdorre');
-    await page.getByRole('button', { name: "Envoyer à l'analyste" }).click();
+    await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
     await page.getByLabel('Motif de votre décision').fill('Changement de dirigeant à vérifier.');
     await page.getByRole('button', { name: "Confirmer l'envoi à l'analyste" }).click();
     await page.getByRole('link', { name: 'Voir la demande dans la file' }).click();

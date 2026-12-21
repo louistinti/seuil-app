@@ -54,11 +54,15 @@ export function resumeFile(enFile: Demande[], journal: Entree[]): string {
   const s = (n: number) => (n > 1 ? 's' : '');
   const parties: string[] = [];
   if (regles > 0 || renvoyees === 0) {
-    parties.push(regles === 0 ? 'Aucune demande en attente' : `${regles} demande${s(regles)} que les règles n'ont pas tranchée${s(regles)}`);
+    parties.push(regles === 0 ? 'Aucune demande dans la file' : `${regles} demande${s(regles)} que les règles n'ont pas tranchée${s(regles)}`);
   }
   if (renvoyees > 0) parties.push(`${renvoyees} demande${s(renvoyees)} renvoyée${s(renvoyees)} depuis une fiche client`);
   return parties.join(', ');
 }
+
+/** Demandes tranchées par les règles 1 et 2 dont personne n'a encore confirmé ni renvoyé la décision, sur leur fiche client. */
+export const aConfirmer = (journal: Entree[], demandes: Demande[] = toutesLesDemandes): Demande[] =>
+  demandes.filter((d) => d.decision.regle <= 2 && !journal.some((e) => e.type === 'decision' && e.demande === d.id));
 
 export interface Taux {
   tranchees: number;

@@ -154,7 +154,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
                 <ChoixDecision id={demande.id} annonce={annonceMotif(d.regle, [d.resultat, "Envoyée à l'analyste"])}>
                   <button type="button" class="bouton bouton--principal bouton--compact" data-choix={d.resultat}>Confirmer<Icone nom="fleche" /></button>
                   <button type="button" class="bouton bouton--verre bouton--compact" data-choix="Envoyée à l'analyste" aria-describedby={`annonce-${demande.id}`}>
-                    Envoyer à l'analyste
+                    Renvoyer dans la file
                   </button>
                 </ChoixDecision>
                 <SaisieMotif id={demande.id} />

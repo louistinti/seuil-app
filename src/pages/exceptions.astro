@@ -27,11 +27,11 @@ const filtres = [
   <p slot="sous-titre" class="texte-secondaire" data-resume>{resumeFile(enFile, [])}</p>
   <div slot="actions" class="taux">
     <dl>
-      <dt>Traitement de bout en bout</dt>
+      <dt>Décidées par les règles</dt>
       <dd class="chiffres valeur" data-taux>{taux.affichage}</dd>
     </dl>
     <p class="formule chiffres">
-      Demandes tranchées par les règles 1 et 2 ÷ demandes reçues : <span data-tranchees>{taux.tranchees}</span> ÷ {taux.recues}. Chiffre fictif.
+      Demandes décidées par les règles 1 et 2 ÷ demandes reçues : <span data-tranchees>{taux.tranchees}</span> ÷ {taux.recues}. Chiffre fictif.
     </p>
   </div>
 
@@ -81,8 +81,24 @@ const filtres = [
   </div>
 
   <div class="vide-app" data-vide hidden>
-    <h2 class="titre-app" tabindex="-1" data-focus>Toutes les demandes sont traitées.</h2>
-    <p class="texte-secondaire petit">Chaque décision est au journal, avec sa règle et son motif.</p>
+    <h2 class="titre-app" tabindex="-1" data-focus data-vide-titre>Toutes les demandes sont traitées.</h2>
+    <p class="texte-secondaire petit" data-vide-journal>Chaque décision est au journal, avec sa règle, et son motif quand il est demandé.</p>
+    <div class="a-confirmer" data-a-confirmer hidden>
+      <p class="texte-secondaire petit" data-a-confirmer-texte></p>
+      <ul>
+        {
+          toutes
+            .filter((d) => d.decision.regle <= 2)
+            .map((d) => (
+              <li data-confirmer={d.id}>
+                <a class="lien-app" href={`/clients/${d.client.id}`}>
+                  {d.client.nom}, {d.decision.resultat.toLowerCase()} par la règle {d.decision.regle}
+                </a>
+              </li>
+            ))
+        }
+      </ul>
+    </div>
     <Bouton lien={{ libelle: 'Voir le journal', href: '/journal' }} />
   </div>
 </App>
@@ -91,7 +107,7 @@ const filtres = [
   import { brancherDecision, dejaDecidee } from '../lib/app/decision-dom';
   import { demandeParId } from '../lib/app/donnees';
   import { annoncer, effacerMessage, oublierDansAdresse } from '../lib/app/dom';
-  import { compteurs, correspond, file, resumeFile, suggestions, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
+  import { aConfirmer, compteurs, correspond, file, resumeFile, suggestions, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
   import { derniereDecision, type EntreeDecision } from '../lib/app/journal';
   import { refermer } from '../lib/app/mouvement';
   import { estVide, lireEtat, suivre } from '../lib/app/stockage';
@@ -156,6 +172,15 @@ const filtres = [
 
     const saisie = recherche.value.trim();
     $('[data-vide]').hidden = enFile.length > 0;
+    // File vide, mais des décisions des règles attendent encore une confirmation sur leur fiche : le dire, avec le lien.
+    const restantes = aConfirmer(journal);
+    $('[data-vide-titre]').textContent = restantes.length > 0 ? 'Plus aucune demande dans la file.' : 'Toutes les demandes sont traitées.';
+    $('[data-a-confirmer]').hidden = restantes.length === 0;
+    $('[data-a-confirmer-texte]').textContent =
+      restantes.length === 1
+        ? 'Les règles ont tranché 1 autre demande. Sa décision attend votre confirmation sur la fiche client :'
+        : `Les règles ont tranché ${restantes.length} autres demandes. Leur décision attend votre confirmation sur la fiche client :`;
+    for (const li of document.querySelectorAll<HTMLElement>('[data-confirmer]')) li.hidden = !restantes.some((d) => d.id === li.dataset.confirmer);
     $('[data-file]').hidden = montrees.length === 0;
     $('[data-sans-resultat]').hidden = enFile.length === 0 || montrees.length > 0;
     // Le client cherché attend peut-être une décision, mais le filtre le cache : le dire, et ouvrir sa demande.
@@ -279,6 +304,20 @@ const filtres = [
 </script>
 
 <style>
+  .a-confirmer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-100);
+  }
+  .a-confirmer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+
   .taux {
     display: flex;
     align-items: center;

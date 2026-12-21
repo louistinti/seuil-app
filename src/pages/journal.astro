@@ -70,7 +70,7 @@ const filtres = [
     champ('titre').textContent = `${e.client}, commande de ${euros(e.montant)}`;
     champ('recommandation').append(e.recommandation ? badge(e.recommandation) : "Aucune, les règles n'ont pas tranché");
     champ('decision').append(badge(e.decision));
-    champ('regle').textContent = [e.regle === 4 ? 'Par défaut' : `Règle ${e.regle}`, ...e.conditions].join('. ');
+    champ('regle').textContent = [`Règle ${e.regle}`, ...e.conditions].join('. ');
     champ('bloc-motif').hidden = !e.motif;
     champ('motif-titre').textContent = e.contredit ? 'Motif, décision contre la règle' : 'Motif';
     champ('motif').textContent = e.motif ?? '';
