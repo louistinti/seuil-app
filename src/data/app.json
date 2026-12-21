@@ -161,12 +161,18 @@
     }
   },
   "politique": {
-    "note": "Choix de l'analyste qui demandent un motif écrit, par règle. Défini ici seulement, décrit dans docs/politique-credit.md.",
+    "note": "Par règle : les choix qui demandent un motif écrit, et ceux qui vont contre ce que la règle a établi (classés « Contre la règle » au journal). Défini ici seulement, décrit dans docs/politique-credit.md.",
     "motif_requis": {
       "1": ["Acceptée", "Envoyée à l'analyste"],
       "2": ["Refusée", "Envoyée à l'analyste"],
-      "3": ["Refusée"],
+      "3": ["Acceptée", "Refusée"],
       "4": ["Acceptée", "Refusée"]
+    },
+    "contre_la_regle": {
+      "1": ["Acceptée", "Envoyée à l'analyste"],
+      "2": ["Refusée", "Envoyée à l'analyste"],
+      "3": ["Refusée"],
+      "4": []
     }
   },
   "regle_en_modification": {

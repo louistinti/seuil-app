@@ -1,7 +1,7 @@
 // Défauts trouvés par les deux relectures du 17 décembre 2026 : un parcours par défaut, pour qu'aucun ne revienne.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { reinitialiser } from './outils';
+import { accepterAvecMotif, reinitialiser } from './outils';
 
 const MOTIF = 'Litige confirmé, commande bloquée.';
 const panneau = (page: Page) => page.locator('[data-panneau]:visible');
@@ -26,7 +26,7 @@ test.describe('message après une action', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/exceptions');
     await ouvrir(page, 'Groupe Orvelle');
-    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    await accepterAvecMotif(panneau(page));
     const confirmation = message(page, 'Commande de Groupe Orvelle acceptée');
     await expect(confirmation).toBeInViewport({ ratio: 1 });
     // Le message ne recouvre pas le titre qui a le focus.
@@ -41,7 +41,7 @@ test.describe('message après une action', () => {
     await page.setViewportSize({ width: page.viewportSize()!.width, height: 500 });
     await page.goto('/exceptions');
     await ouvrir(page, 'Groupe Orvelle');
-    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    await accepterAvecMotif(panneau(page));
     const ligne = page.locator('table').getByRole('button', { name: 'Scierie du Haut-Lauzet' });
     // Le bouton est posé juste sous le haut de la fenêtre, là où se tient le message.
     await ligne.evaluate((b) => window.scrollTo(0, window.scrollY + b.getBoundingClientRect().top - 30));
@@ -53,7 +53,7 @@ test.describe('message après une action', () => {
   test('le message se ferme, et disparaît quand on passe à une autre demande', async ({ page }) => {
     await page.goto('/exceptions');
     await ouvrir(page, 'Groupe Orvelle');
-    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    await accepterAvecMotif(panneau(page));
     await page.getByRole('button', { name: 'Fermer le message' }).click();
     await expect(page.locator('.message-app')).toHaveText('');
     await expect(page.getByRole('button', { name: 'Fermer le message' })).toBeHidden();
@@ -136,7 +136,7 @@ test.describe('une demande, une décision', () => {
         await ouvrir(p, 'Groupe Orvelle');
       }
       await viser(page).focus();
-      await panneau(autre).getByRole('button', { name: 'Accepter la commande' }).click();
+      await accepterAvecMotif(panneau(autre));
 
       await expect(message(page, "La demande de Groupe Orvelle vient d'être décidée dans un autre onglet.")).toBeInViewport();
       await expect(page.locator('[data-annonce]')).not.toContainText('Groupe Orvelle');

@@ -2,6 +2,7 @@
 // L'horloge est figée : une décision inscrit la date et l'heure au journal et sur la fiche client.
 import { expect, test, type Page } from '@playwright/test';
 import { clientsNombreux } from '../clients-nombreux';
+import { accepterAvecMotif } from '../e2e/outils';
 import { animationsFinies, ouvrir } from './outils';
 
 const MOTIF = 'Virement reçu ce matin, retard soldé.';
@@ -83,7 +84,7 @@ test.describe('file des exceptions', () => {
     await refuser(page, 'Fonderie Brévanne');
     await capturer(page, 'exceptions-decision-prise');
     await refuser(page, 'Scierie du Haut-Lauzet');
-    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    await accepterAvecMotif(panneau(page));
     await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeVisible();
     await capturer(page, 'exceptions-vide');
     await ouvrir(page, '/journal');

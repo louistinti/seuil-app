@@ -40,12 +40,16 @@ export const MOTIF_MIN = 10;
 export const ERREUR_MOTIF = `Écrivez un motif d'au moins ${MOTIF_MIN} caractères.`;
 
 const MOTIF_REQUIS = data.politique.motif_requis as Record<`${NumeroRegle}`, Resultat[]>;
+const CONTRE_LA_REGLE = data.politique.contre_la_regle as Record<`${NumeroRegle}`, Resultat[]>;
 
 /**
  * Choix qui demande un motif écrit. La table est dans app.json (`politique`), décrite dans docs/politique-credit.md.
- * Règle 4 : les règles n'ont rien recommandé, le motif est demandé dans les deux sens.
+ * Règles 3 et 4 : une personne décide, le motif est demandé dans les deux sens.
  */
 export const motifRequis = (regle: NumeroRegle, choix: Resultat): boolean => MOTIF_REQUIS[`${regle}`].includes(choix);
+
+/** Le choix va contre ce que la règle a établi. En règle 3, seul le refus. En règle 4, aucun. */
+export const contreLaRegle = (regle: NumeroRegle, choix: Resultat): boolean => CONTRE_LA_REGLE[`${regle}`].includes(choix);
 
 /** Motif nettoyé, ou null s'il est trop court. */
 export function lireMotif(saisie: string): string | null {
@@ -69,6 +73,7 @@ export function annonceMotif(regle: NumeroRegle, choix: Resultat[]): string | nu
   const requis = choix.filter((c) => motifRequis(regle, c));
   if (requis.length === 0) return null;
   if (regle === 4) return "Les règles n'ont pas tranché. Un motif écrit sera demandé, que vous acceptiez ou refusiez.";
+  if (regle === 3 && requis.length > 1) return `La règle 3 vous laisse décider : ${ETABLI[3]}. Un motif écrit sera demandé, que vous acceptiez ou refusiez.`;
   return `Un motif écrit sera demandé ${requis.map((c) => SI[c]).join(' ou ')} : ${ETABLI[regle]}.`;
 }
 
@@ -90,7 +95,7 @@ export function entreeDecision(demande: Demande, choix: Resultat, saisie: string
     regle: d.regle,
     conditions: d.conditionsEchouees,
     decision: choix,
-    contredit: requis && d.regle !== 4,
+    contredit: contreLaRegle(d.regle, choix),
     motif,
   };
 }

@@ -1,7 +1,7 @@
 // Parcours du produit : décider au clavier, motif obligatoire, journal, états vides, chargement et erreur.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { reinitialiser } from './outils';
+import { accepterAvecMotif, reinitialiser } from './outils';
 
 const axe = async (page: Page) => {
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -31,6 +31,13 @@ test.describe('file des exceptions', () => {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('button', { name: 'Accepter la commande' })).toBeFocused();
     await page.keyboard.press('Enter');
+    // Règle 3 : accepter un dépassement demande un motif, comme le refuser.
+    await expect(panneau(page).getByLabel('Motif de votre décision')).toBeFocused();
+    expect(await compteurs(page)).toEqual(['3', '2', '1']);
+    await page.keyboard.type(MOTIF);
+    await page.keyboard.press('Tab');
+    await expect(panneau(page).getByRole('button', { name: "Confirmer l'acceptation" })).toBeFocused();
+    await page.keyboard.press('Enter');
 
     await expect(page.getByRole('status').filter({ hasText: "rien n'est envoyé" })).toContainText('Commande de Groupe Orvelle acceptée');
     expect(await compteurs(page)).toEqual(['2', '2', '0']);
@@ -44,6 +51,7 @@ test.describe('file des exceptions', () => {
     await expect(entree).toContainText('Règle 3');
     await expect(entree).toContainText("Envoyée à l'analyste");
     await expect(entree).toContainText('Acceptée');
+    await expect(entree).toContainText(MOTIF);
     expect(await axe(page)).toEqual([]);
   });
 
@@ -87,10 +95,36 @@ test.describe('file des exceptions', () => {
     });
   }
 
-  test('règle 3 : motif annoncé et exigé pour refuser seulement, filtré « Contre la règle »', async ({ page }) => {
+  test('règle 3 : un double clic sur « Accepter la commande » ne décide rien, il ouvre le motif', async ({ page }) => {
     await page.goto('/exceptions');
     await ouvrir(page, 'Groupe Orvelle');
-    await expect(panneau(page)).toContainText('Un motif écrit sera demandé si vous refusez : le dépassement est couvert, sans retard en cours.');
+    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).dblclick();
+    await expect(panneau(page).getByRole('heading', { name: 'Groupe Orvelle' })).toBeVisible();
+    await expect(panneau(page).getByLabel('Motif de votre décision')).toBeVisible();
+    await expect(panneau(page).getByRole('button', { name: "Confirmer l'acceptation" })).toBeVisible();
+    expect(await compteurs(page)).toEqual(['3', '2', '1']);
+  });
+
+  test('règle 3 : accepter demande aussi un motif, gardé au journal hors « Contre la règle »', async ({ page }) => {
+    await page.goto('/exceptions');
+    await ouvrir(page, 'Groupe Orvelle');
+    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    await expect(panneau(page)).toContainText("Vous acceptez un dépassement de limite couvert par l'assurance-crédit, sans retard en cours.");
+    await panneau(page).getByRole('button', { name: "Confirmer l'acceptation" }).click();
+    await expect(panneau(page)).toContainText("Écrivez un motif d'au moins 10 caractères.");
+    expect(await compteurs(page)).toEqual(['3', '2', '1']);
+    await panneau(page).getByLabel('Motif de votre décision').fill(MOTIF);
+    await panneau(page).getByRole('button', { name: "Confirmer l'acceptation" }).click();
+    await page.goto('/journal');
+    await expect(page.getByRole('listitem').filter({ hasText: 'Groupe Orvelle' })).toContainText(MOTIF);
+    await page.getByRole('button', { name: /^Contre la règle/ }).click();
+    await expect(page.getByRole('listitem').filter({ hasText: 'Groupe Orvelle' })).toHaveCount(0);
+  });
+
+  test('règle 3 : motif annoncé et exigé pour accepter et pour refuser, refus filtré « Contre la règle »', async ({ page }) => {
+    await page.goto('/exceptions');
+    await ouvrir(page, 'Groupe Orvelle');
+    await expect(panneau(page)).toContainText('La règle 3 vous laisse décider : le dépassement est couvert, sans retard en cours. Un motif écrit sera demandé, que vous acceptiez ou refusiez.');
     await panneau(page).getByRole('button', { name: 'Refuser' }).click();
     await panneau(page).getByLabel('Motif de votre décision').fill(MOTIF);
     await panneau(page).getByRole('button', { name: 'Confirmer le refus' }).click();
@@ -136,7 +170,7 @@ test.describe('file des exceptions', () => {
       await panneau(page).getByLabel('Motif de votre décision').fill(MOTIF);
       await panneau(page).getByRole('button', { name: 'Confirmer le refus' }).click();
     }
-    await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    await accepterAvecMotif(panneau(page), MOTIF);
     await expect(page.getByRole('heading', { name: 'Toutes les demandes sont traitées.' })).toBeFocused();
     await expect(page.getByRole('link', { name: 'Voir le journal' })).toHaveAttribute('href', '/journal');
     expect(await compteurs(page)).toEqual(['0', '0', '0']);
@@ -222,6 +256,8 @@ test.describe('file des exceptions', () => {
     await page.goto('/exceptions');
     await ouvrir(page, 'Groupe Orvelle');
     await panneau(page).getByRole('button', { name: 'Accepter la commande' }).click();
+    await panneau(page).getByLabel('Motif de votre décision').fill(MOTIF);
+    await panneau(page).getByRole('button', { name: "Confirmer l'acceptation" }).click();
     expect(await compteurs(page)).toEqual(['2', '2', '0']);
   });
 });
