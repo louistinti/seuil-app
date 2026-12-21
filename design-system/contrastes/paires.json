@@ -47,6 +47,7 @@
     { "theme": "clair", "type": "graphique", "avant": "--color-border-strong", "fonds": ["surface", "page"], "usage": "Bordure de champ, bouton secondaire" },
     { "theme": "clair", "type": "graphique", "avant": "--color-focus-ring", "fonds": ["page", "surface"], "usage": "Contour de focus" },
     { "theme": "clair", "type": "graphique", "avant": "--color-gauge-fill", "fonds": ["piste de jauge"], "usage": "Jauge (fiche : deux thèmes ; sans usage en clair sur le site)" },
+    { "theme": "clair", "type": "graphique", "avant": "--color-gauge-danger", "fonds": ["piste de jauge"], "usage": "Jauge au-delà de la limite (sans usage en clair aujourd'hui)" },
     { "theme": "clair", "type": "graphique", "avant": "--color-text-primary", "fonds": ["verre clair sur produit"], "usage": "Icône du bouton « revenir en haut » au-dessus d'un panneau sombre" },
     { "theme": "clair", "type": "exempté", "avant": "--color-disabled-text", "fonds": ["désactivé"], "usage": "Bouton désactivé" },
 
@@ -74,6 +75,7 @@
     { "theme": "produit", "type": "graphique", "avant": "--color-state-danger-text", "fonds": ["subtil"], "usage": "Bordure d'un champ en erreur" },
     { "theme": "produit", "type": "graphique", "avant": "--color-focus-ring", "fonds": ["page", "surface", "simulateur", "verre sur page"], "usage": "Contour de focus" },
     { "theme": "produit", "type": "graphique", "avant": "--color-gauge-fill", "fonds": ["piste de jauge"], "usage": "Jauge du simulateur" },
+    { "theme": "produit", "type": "graphique", "avant": "--color-gauge-danger", "fonds": ["piste de jauge"], "usage": "Jauge de la fiche client, encours au-delà de la limite" },
     { "theme": "produit", "type": "exempté", "avant": "--color-disabled-text", "fonds": ["désactivé"], "usage": "Bouton désactivé" }
   ]
 }

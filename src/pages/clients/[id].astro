@@ -15,7 +15,7 @@ import SaisieMotif from '../../components/app/SaisieMotif.astro';
 import { demandeParId, fiches } from '../../lib/app/donnees';
 import { annonceMotif } from '../../lib/app/journal';
 import { chiffresClient, sansHistorique, verdict, verifications } from '../../lib/app/fiche';
-import { euros } from '../../lib/simulateur';
+import { euros, seuils } from '../../lib/simulateur';
 
 export const getStaticPaths = () => Object.entries(fiches).map(([id, fiche]) => ({ params: { id }, props: { fiche } }));
 
@@ -48,9 +48,15 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   <div class="colonnes-app">
     <div class="pile-app">
       <dl class="cartes">
-        <CarteChiffre libelle="Encours" valeur={euros(client.encours)} precision={c.dansLaLimite ? `${c.usage} de la limite` : c.usage} jauge={client.limite === null ? undefined : c.jauge} cle="encours" />
+        <CarteChiffre libelle="Encours" valeur={euros(client.encours)} precision={c.dansLaLimite ? `${c.usage} de la limite` : c.usage} jauge={client.limite === null ? undefined : c.jauge} cle="encours" alertePrecision={client.limite !== null && !c.dansLaLimite} />
         <CarteChiffre libelle="Limite de crédit" valeur={client.limite === null ? 'À fixer' : euros(client.limite)} precision={client.limite === null ? 'Aucune limite fixée' : `Disponible : ${c.disponible}`} cle="limite" />
-        <CarteChiffre libelle="Retard en cours" valeur={client.retard_en_cours_jours === 0 ? 'Aucun' : jours(client.retard_en_cours_jours)} precision={nouveau ? pire : `Pire retard réglé : ${jours(client.pire_retard_12_mois_jours)}`} />
+        <CarteChiffre
+          libelle="Retard en cours"
+          valeur={client.retard_en_cours_jours === 0 ? 'Aucun' : jours(client.retard_en_cours_jours)}
+          precision={nouveau ? pire : `Pire retard réglé : ${jours(client.pire_retard_12_mois_jours)}`}
+          alerteValeur={client.retard_en_cours_jours > 0}
+          alertePrecision={!nouveau && client.pire_retard_12_mois_jours > seuils.pire_retard_12_mois_max_jours}
+        />
       </dl>
 
       <section class="carte-app" aria-labelledby="titre-historique">
@@ -241,6 +247,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     const demande = demandeParId(id);
     const textes = acceptee ? apresAccord(demande.client, demande.montant) : null;
     for (const p of precisions) p.el.textContent = textes ? textes[p.cle] : p.initial;
+    // Une commande acceptée au-delà de la limite : la carte Limite le signale comme l'encours.
+    precisions.find((p) => p.cle === 'limite')!.el.closest('.precision')!.toggleAttribute('data-alerte', Boolean(textes?.depasse));
   });
 
   // Une fois la demande décidée, la carte dit la décision, par qui et quand. La recommandation passe en rappel.
@@ -347,8 +355,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   .factures thead th {
     height: var(--size-row-header);
     color: var(--color-text-secondary);
-    font-size: var(--text-xs-size);
-    line-height: var(--text-xs-line);
+    font-size: var(--text-sm-size);
+    line-height: var(--text-sm-line);
     font-weight: 600;
   }
 

@@ -23,7 +23,8 @@
       "text": { "$value": "{cyan.800}" }
     },
     "gauge": {
-      "fill": { "$value": "{cyan.700}", "$description": "Remplissage de la jauge : 3:1 sur la piste, que l'accent clair n'atteint pas." }
+      "fill": { "$value": "{cyan.700}", "$description": "Remplissage de la jauge : 3:1 sur la piste, que l'accent clair n'atteint pas." },
+      "danger": { "$value": "{red.700}", "$description": "Jauge d'un encours au-delà de la limite. Toujours avec « Dépasse la limite de X € » et l'icône d'alerte." }
     },
     "focus": {
       "ring": { "$value": "{neutral.900}" }

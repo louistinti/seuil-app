@@ -67,9 +67,9 @@ export function chiffresClient(client: Client) {
  */
 export const acceptesNonFactures = (montant: number) => `+ ${euros(montant)} acceptés, non facturés`;
 
-export function apresAccord(client: Client, montant: number): { encours: string; limite: string } {
+export function apresAccord(client: Client, montant: number): { encours: string; limite: string; depasse: boolean } {
   const encours = acceptesNonFactures(montant);
-  if (client.limite === null) return { encours, limite: 'Aucune limite fixée' };
+  if (client.limite === null) return { encours, limite: 'Aucune limite fixée', depasse: false };
   const reste = client.limite - client.encours - montant;
-  return { encours, limite: reste < 0 ? `Dépasse la limite de ${euros(-reste)}` : `Disponible : ${euros(reste)}` };
+  return { encours, limite: reste < 0 ? `Dépasse la limite de ${euros(-reste)}` : `Disponible : ${euros(reste)}`, depasse: reste < 0 };
 }

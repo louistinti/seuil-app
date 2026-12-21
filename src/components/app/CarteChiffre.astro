@@ -1,5 +1,8 @@
 ---
 // Carte de chiffre : un libellé, une valeur, une ligne secondaire ou une jauge (toujours accompagnée de sa valeur en texte).
+// Une valeur ou une ligne en alerte (dépassement, retard) passe en rouge, avec l'icône d'alerte : jamais la couleur seule.
+import Icone from '../Icone.astro';
+
 interface Props {
   libelle: string;
   valeur: string;
@@ -8,14 +11,21 @@ interface Props {
   jauge?: number;
   /** Nom de la ligne secondaire, pour la mettre à jour côté navigateur (data-precision). */
   cle?: string;
+  /** La valeur signale un problème, par exemple un retard en cours. */
+  alerteValeur?: boolean;
+  /** La ligne secondaire signale un problème, par exemple « Dépasse la limite de X € ». Peut changer côté navigateur (data-alerte). */
+  alertePrecision?: boolean;
 }
-const { libelle, valeur, precision, jauge, cle } = Astro.props;
+const { libelle, valeur, precision, jauge, cle, alerteValeur = false, alertePrecision = false } = Astro.props;
 ---
 
 <div class="carte-app carte-chiffre">
   <dt>{libelle}</dt>
-  <dd class="valeur chiffres">{valeur}</dd>
-  <dd class="precision chiffres">
+  <dd class="valeur chiffres" data-alerte={alerteValeur ? '' : undefined}>
+    {alerteValeur && <Icone nom="alerte" taille={24} />}
+    <span>{valeur}</span>
+  </dd>
+  <dd class="precision chiffres" data-alerte={alertePrecision ? '' : undefined}>
     {
       jauge !== undefined && (
         <span class="jauge" aria-hidden="true">
@@ -23,7 +33,10 @@ const { libelle, valeur, precision, jauge, cle } = Astro.props;
         </span>
       )
     }
-    <span data-precision={cle}>{precision}</span>
+    <span class="ligne">
+      <span class="icone-alerte"><Icone nom="alerte" taille={14} /></span>
+      <span data-precision={cle}>{precision}</span>
+    </span>
   </dd>
 </div>
 
@@ -66,6 +79,35 @@ const { libelle, valeur, precision, jauge, cle } = Astro.props;
     height: 100%;
     border-radius: var(--radius-full);
     background: var(--color-gauge-fill);
+  }
+
+  .valeur[data-alerte] {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+    color: var(--color-state-danger-text);
+  }
+
+  .ligne {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-050);
+  }
+
+  .icone-alerte {
+    display: none;
+  }
+
+  .precision[data-alerte] {
+    color: var(--color-state-danger-text);
+  }
+
+  .precision[data-alerte] .icone-alerte {
+    display: inline-flex;
+  }
+
+  .precision[data-alerte] .jauge span {
+    background: var(--color-gauge-danger);
   }
 
   @media (max-width: 767px) {

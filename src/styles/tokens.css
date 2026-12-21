@@ -54,6 +54,7 @@
   --color-accent-hover: var(--cyan-600);
   --color-accent-text: var(--cyan-800);
   --color-gauge-fill: var(--cyan-700);
+  --color-gauge-danger: var(--red-700);
   --color-focus-ring: var(--neutral-900);
   --color-state-success-text: var(--green-700);
   --color-state-success-bg: var(--green-100);
@@ -200,7 +201,7 @@
   --color-bg-subtle: var(--neutral-700);
   --color-bg-glass: rgb(255 255 255 / 0.08);
   --color-text-primary: var(--neutral-50);
-  --color-text-secondary: var(--neutral-400);
+  --color-text-secondary: var(--neutral-300);
   --color-text-on-accent: var(--cyan-950);
   --color-border-default: var(--neutral-700);
   --color-border-strong: var(--neutral-500);
@@ -209,6 +210,7 @@
   --color-accent-hover: var(--cyan-200);
   --color-accent-text: var(--cyan-300);
   --color-gauge-fill: var(--cyan-300);
+  --color-gauge-danger: var(--red-300);
   --color-focus-ring: var(--neutral-0);
   --color-state-success-text: var(--green-300);
   --color-state-success-bg: rgb(95 224 168 / 0.14);
