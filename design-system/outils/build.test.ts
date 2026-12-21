@@ -2,7 +2,7 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { lireTokens, resoudre } from '../inventaire/inventaire.ts';
+import { enPx, lireTokens, resoudre } from '../inventaire/inventaire.ts';
 import { genererTokens } from './build.ts';
 
 const DS = join(import.meta.dirname, '..');
@@ -42,7 +42,8 @@ describe('tokens.css généré', () => {
 
   it.each(['clair', 'produit'])('donne la même valeur résolue à chaque token d\'avant, thème %s', async (theme) => {
     const apres = lireTokens((await genererTokens()).css);
-    const valeurs = (t: typeof avant) => Object.fromEntries([...avant.keys()].map((n) => [n, resoudre(t, n, theme)]));
+    // Une taille de texte passée en rem garde sa valeur : 1.5rem vaut 24px.
+    const valeurs = (t: typeof avant) => Object.fromEntries([...avant.keys()].map((n) => [n, enPx(resoudre(t, n, theme))]));
     expect(valeurs(apres)).toEqual(valeurs(avant));
   });
 
@@ -58,8 +59,19 @@ describe('tokens.css généré', () => {
 
   it('garde tels quels les autres tokens d\'avant, alias compris', async () => {
     const apres = lireTokens((await genererTokens()).css);
-    const sansEtats = (t: typeof avant) => Object.fromEntries([...avant.keys()].filter((n) => !n.startsWith('--color-state-')).map((n) => [n, t.get(n)]));
+    const enPxPartout = (v: Record<string, string> | undefined) => v && Object.fromEntries(Object.entries(v).map(([theme, x]) => [theme, enPx(x)]));
+    const sansEtats = (t: typeof avant) => Object.fromEntries([...avant.keys()].filter((n) => !n.startsWith('--color-state-')).map((n) => [n, enPxPartout(t.get(n))]));
     expect(sansEtats(apres)).toEqual(sansEtats(avant));
+  });
+
+  it('écrit les tailles et interlignes du texte en rem, et rien d\'autre', async () => {
+    const apres = lireTokens((await genererTokens()).css);
+    const enRem = [...apres].filter(([, v]) => /rem$/.test(v.clair)).map(([n]) => n);
+    expect(enRem).toEqual([...apres.keys()].filter((n) => /^--(display|title|text|figure)-[a-z]+-(size|line)$/.test(n)));
+    expect(enRem).toHaveLength(28);
+    expect(apres.get('--text-md-size')?.clair).toBe('1rem');
+    expect(apres.get('--display-xl-line')?.clair).toBe('5.5rem');
+    expect(apres.get('--text-xs-size')?.clair).toBe('0.75rem');
   });
 
   it('garde un seul bloc :root et un seul bloc produit, que partage.ts retrouve par leur texte', async () => {

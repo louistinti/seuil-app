@@ -290,8 +290,10 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
       background: var(--color-bg-glass);
     }
 
+    /* Texte agrandi dans le navigateur : la valeur passe sous son libellé plutôt que de sortir de la carte. */
     tbody td {
       display: flex;
+      flex-wrap: wrap;
       align-items: baseline;
       justify-content: space-between;
       gap: var(--space-200);
@@ -300,6 +302,9 @@ const jours = (n: number) => (n === 0 ? 'Aucun' : `${n} jour${n > 1 ? 's' : ''}`
     .libelle-mobile {
       display: inline;
       color: var(--color-text-secondary);
+      /* Largeur de départ nulle : la valeur ne passe sous le libellé que si elle ne tient pas à côté de son mot le plus long. */
+      flex: 1 1 0;
+      text-align: left;
       font-weight: var(--text-sm-weight);
     }
   }

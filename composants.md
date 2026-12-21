@@ -9,6 +9,7 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 - **États.** Chaque composant liste cinq états : défaut, survol, focus, désactivé, erreur. « Dessiné » signifie que l'état existe sur les planches. « À dériver » signifie qu'il n'a pas été dessiné et qu'il faut l'appliquer selon la règle indiquée. « Sans objet » signifie que l'état n'a pas de sens pour ce composant.
 - **Focus.** Partout le même : contour de 2 px `--color-focus-ring`, décalé de 2 px.
 - **Mobile.** Cible tactile de 44 px minimum (`--target-min`), 8 px entre deux cibles, bouton principal en pleine largeur.
+- **Texte agrandi.** Les tailles et interlignes du texte sont en rem dans `tokens.css` (en px dans les sources, ÷ 16) : le texte suit la taille de police choisie dans le navigateur. Vérifié à 200 %, à 390 et 1440 px : rien ne sort de l'écran ni de sa case. Deux plafonds, sur mobile seulement : les libellés du menu du bas s'arrêtent à 14 px, et les grands montants à la largeur de leur carte.
 - **Chiffres.** Tous les montants et pourcentages en Geist avec `font-variant-numeric: tabular-nums`. Urbanist n'a pas de chiffres tabulaires : ne pas l'utiliser pour un montant. Pourcentages calculés avec une décimale (88,2 %).
 - **Libellés de résultat.** Acceptée, Refusée, Envoyée à l'analyste. Jamais d'autre formulation.
 - **Halo.** Retiré du simulateur (audit du 20 novembre 2026) : vu à travers la carte de verre, il teintait le fond sous le texte. Les tokens `--color-halo` et `--blur-halo` restent, sans usage.
@@ -17,11 +18,11 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 ## Actions
 
 ### Bouton
-- **Variantes.** Principal (fond accent), secondaire (verre ou contour), tertiaire (lien fléché), icône (rond, 48 px, `aria-label` obligatoire). Tailles : 48 px par défaut, 40 px réservé au desktop dans le produit.
+- **Variantes.** Principal (fond accent), secondaire (verre ou contour), tertiaire (lien fléché), icône (rond, 48 px, `aria-label` obligatoire). Tailles : 48 px de hauteur minimale par défaut, 40 px réservé au desktop dans le produit.
 - **États du principal.** Défaut, survol, focus, désactivé : dessinés. Erreur : sans objet.
 - **États des autres variantes.** Défaut : dessiné. Survol : à dériver (secondaire : `--color-bg-subtle` ; tertiaire : soulignement). Focus : règle commune. Désactivé : à dériver avec `--color-disabled-*`.
 - **Tokens.** `--color-accent-default`, `--color-accent-hover`, `--color-text-on-accent`, `--color-accent-text`, `--color-bg-glass`, `--color-border-glass`, `--color-border-strong`, `--color-disabled-bg`, `--color-disabled-text`, `--radius-full`, `--text-md-*`, `--space-300`.
-- **Comportement.** Le libellé ne passe pas à la ligne. Pleine largeur sur mobile pour le principal.
+- **Comportement.** Le libellé tient sur une ligne à la taille de texte par défaut. Avec le texte agrandi dans le navigateur, il passe à la ligne et le bouton grandit, au lieu de sortir de l'écran. Pleine largeur sur mobile pour le principal.
 - **Sections.** hero, bénéfices par rôle, tarifs, appel à l'action.
 
 ### Chip de choix
@@ -71,6 +72,7 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 - **Variantes.** Avec jauge, avec ligne secondaire, sans.
 - **États.** Défaut : dessiné dans les deux thèmes. Non interactive.
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--blur-glass`, `--shadow-md`, `--radius-xl`, `--figure-lg-*`, `--text-sm-*`, `--color-text-primary`, `--color-text-secondary`, `--space-300`.
+- **Texte agrandi.** Sur mobile, le montant grandit avec le texte, mais jamais au-delà de la largeur de la carte : il reste entier, sur une ligne.
 - **Sections.** bloc fonctionnalité.
 
 ### Jauge
@@ -109,7 +111,7 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, données dans `src/data/app.json`. Thème produit sur toute la page.
 
 ### Navigation du produit
-- **Variantes.** Desktop : colonne d'icônes rondes de 48 px. Mobile (non dessinée) : barre basse fixe, 4 entrées, icône et libellé toujours visibles.
+- **Variantes.** Desktop : colonne d'icônes rondes de 48 px. Mobile (non dessinée) : barre basse fixe, 4 entrées, icône et libellé toujours visibles. Avec le texte agrandi, les libellés s'arrêtent à 14 px, comme une barre d'onglets : au-delà, « Exceptions » sortirait de sa case.
 - **États.** Défaut et page courante : dessinés sur desktop (fond `--color-text-primary`, icône `--color-bg-page`, `aria-current="page"`, ou `"true"` sur une fiche client). Survol : à dériver (`--color-bg-subtle`, et le nom de l'écran apparaît à droite, comme au focus). Focus : règle commune. Désactivé, erreur : sans objet.
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-bg-subtle`, `--color-text-primary`, `--color-bg-page`, `--color-border-strong`, `--radius-full`, `--radius-lg`, `--radius-sm`, `--text-xs-*`, `--space-100`, `--space-150`.
 - **Contraste forcé de Windows.** L'écran courant, le filtre actif et la bordure de la demande sélectionnée prennent la couleur de sélection du système (`Highlight`), et cette bordure passe à 3 px. Le bouton principal garde un contour.
@@ -125,7 +127,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** File des exceptions, liste des clients.
 
 ### Ligne de file
-- **Variantes.** Desktop : ligne de tableau sur 4 colonnes. Mobile : carte empilée, chaque valeur avec son libellé.
+- **Variantes.** Desktop : ligne de tableau sur 4 colonnes. Mobile : carte empilée, chaque valeur avec son libellé. Avec le texte agrandi, la valeur passe sous son libellé plutôt que de sortir de la carte (de même pour Ligne de client).
 - **États.** Défaut et sélectionnée (contour `--color-accent-default`, `aria-current="true"` sur le bouton) : dessinés. Survol : `--color-bg-subtle`. Focus : règle commune, autour de toute la ligne. Désactivé, erreur : sans objet.
 - **Contenu.** Nom du client (bouton qui couvre la ligne), Badge de priorité, règle et motif, commande, après commande / limite, usage ou dépassement, échéance. Au-delà de la limite : « Dépasse la limite de X € », jamais de pourcentage.
 - **Mouvement.** Une demande traitée se referme en 250 ms et les suivantes prennent sa place. La mise en page est finale tout de suite : seul le rendu glisse. Sur une colonne, les lignes sont coupées au bas de la liste : elles ne passent pas sur le panneau. Rien ne bouge quand on filtre, ni si l'appareil demande moins d'animations.

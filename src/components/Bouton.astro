@@ -28,14 +28,15 @@ const { lien, variante = 'principal', pleineLargeurMobile = variante === 'princi
     align-items: center;
     justify-content: center;
     gap: var(--space-100);
-    height: 48px;
+    /* Hauteur minimale, et non fixe : avec le texte agrandi dans le navigateur, un libellé long passe à la ligne dans le bouton. */
+    min-height: 48px;
     padding: 0 var(--space-300);
     border: 0;
     border-radius: var(--radius-full);
     font-family: var(--text-md-family);
     font-size: var(--text-md-size);
     line-height: var(--text-md-line);
-    white-space: nowrap;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
     transition: background-color 0.15s ease;
