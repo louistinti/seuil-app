@@ -32,8 +32,9 @@ html {
   font-weight: 500;
 }
 
-.titre-app:focus,
-[data-focus]:focus {
+/* Titre visé par le script : sans contour à la souris, avec le contour commun au clavier. */
+.titre-app:focus:not(:focus-visible),
+[data-focus]:focus:not(:focus-visible) {
   outline: none;
 }
 

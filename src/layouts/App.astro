@@ -114,6 +114,8 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
         if (!confirme) return;
         reinitialiser();
         annoncer('reussite', 'Démo réinitialisée', 'Décisions, journal et brouillon de règle sont effacés de ce navigateur.');
+        // La page remonte : le focus aussi, sinon il reste sur ce bouton, hors de l'écran.
+        document.querySelector<HTMLElement>('#contenu')?.focus({ preventScroll: true });
         window.scrollTo({ top: 0 });
       });
 
