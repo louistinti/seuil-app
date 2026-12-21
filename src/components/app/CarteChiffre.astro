@@ -6,8 +6,10 @@ interface Props {
   precision: string;
   /** Remplissage de la jauge, de 0 à 100. Absent : pas de jauge. */
   jauge?: number;
+  /** Nom de la ligne secondaire, pour la mettre à jour côté navigateur (data-precision). */
+  cle?: string;
 }
-const { libelle, valeur, precision, jauge } = Astro.props;
+const { libelle, valeur, precision, jauge, cle } = Astro.props;
 ---
 
 <div class="carte-app carte-chiffre">
@@ -21,7 +23,7 @@ const { libelle, valeur, precision, jauge } = Astro.props;
         </span>
       )
     }
-    {precision}
+    <span data-precision={cle}>{precision}</span>
   </dd>
 </div>
 

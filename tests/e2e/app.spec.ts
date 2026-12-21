@@ -300,6 +300,30 @@ test.describe('fiche client', () => {
     await expect(page.locator('[data-taux]')).toHaveText(/^20,0\s%$/);
     expect(await axe(page)).toEqual([]);
   });
+
+  test('après un accord, la commande acceptée s’affiche à part de l’encours et réduit le disponible', async ({ page }) => {
+    await page.goto('/clients/orvelle');
+    const precision = (cle: string) => page.locator(`[data-precision="${cle}"]`);
+    await expect(precision('encours')).toHaveText(/^91,6\s%\sde la limite$/);
+    await expect(precision('limite')).toHaveText(/^Disponible : 38\s000\s€$/);
+
+    await page.goto('/exceptions?demande=D-1040');
+    await accepterAvecMotif(panneau(page));
+    await expect(page.getByRole('status').filter({ hasText: "rien n'est envoyé" })).toBeVisible();
+
+    await page.goto('/clients/orvelle');
+    await expect(page.locator('.carte-chiffre').first()).toContainText(/412\s000\s€/);
+    await expect(precision('encours')).toHaveText(/^\+ 60\s000\s€ acceptés, non facturés$/);
+    await expect(precision('limite')).toHaveText(/^Dépasse la limite de 22\s000\s€$/);
+    expect(await axe(page)).toEqual([]);
+
+    await page.goto('/clients');
+    await expect(page.getByRole('row').filter({ hasText: 'Groupe Orvelle' })).toContainText(/\+ 60\s000\s€ acceptés, non facturés/);
+
+    await page.goto('/clients/orvelle');
+    await reinitialiser(page);
+    await expect(precision('limite')).toHaveText(/^Disponible : 38\s000\s€$/);
+  });
 });
 
 test.describe('éditeur de règles', () => {
