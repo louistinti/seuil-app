@@ -54,6 +54,8 @@ test('le brouillon supprimé, la règle en place reprend sa place et le journal 
   await page.goto('/journal?filtre=regles');
   await expect(page.locator('[data-entrees] > li')).toHaveCount(2);
   await expect(page.locator('[data-entrees] > li').first()).toContainText('Brouillon supprimé');
+  // L'entrée garde le texte du brouillon supprimé, pas celui de la règle en place.
+  await expect(page.locator('[data-entrees] > li').first()).toContainText(/60\sjours/);
 });
 
 test('en modification, sur une colonne, l’effet se lit dans la carte, sans défiler jusqu’au test', async ({ page, viewport }) => {

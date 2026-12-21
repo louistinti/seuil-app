@@ -37,7 +37,7 @@ export interface EntreeRegle {
 export type Entree = EntreeDecision | EntreeRegle;
 
 export const MOTIF_MIN = 10;
-export const ERREUR_MOTIF = `Écrivez un motif d'au moins ${MOTIF_MIN} caractères.`;
+export const ERREUR_MOTIF = `Écrivez un motif d'au moins ${MOTIF_MIN} lettres ou chiffres.`;
 
 const MOTIF_REQUIS = data.politique.motif_requis as Record<`${NumeroRegle}`, Resultat[]>;
 const CONTRE_LA_REGLE = data.politique.contre_la_regle as Record<`${NumeroRegle}`, Resultat[]>;
@@ -51,10 +51,10 @@ export const motifRequis = (regle: NumeroRegle, choix: Resultat): boolean => MOT
 /** Le choix va contre ce que la règle a établi. En règle 3, seul le refus. En règle 4, aucun. */
 export const contreLaRegle = (regle: NumeroRegle, choix: Resultat): boolean => CONTRE_LA_REGLE[`${regle}`].includes(choix);
 
-/** Motif nettoyé, ou null s'il est trop court. */
+/** Motif nettoyé, ou null s'il est trop court. Seuls les lettres et les chiffres comptent : « .......... » n'explique rien. */
 export function lireMotif(saisie: string): string | null {
   const motif = saisie.replace(/\s+/g, ' ').trim();
-  return motif.length >= MOTIF_MIN ? motif : null;
+  return motif.replace(/[^\p{L}\p{N}]/gu, '').length >= MOTIF_MIN ? motif : null;
 }
 
 const SI: Record<Resultat, string> = {

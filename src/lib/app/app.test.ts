@@ -7,7 +7,7 @@ import { affichageUsage, clients as clientsSimulateur, decider, seuils, type Cli
 import { clients, demandeParId, demandes, fiches } from './donnees';
 import { apresAccord, chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
 import { aConfirmer, apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, suggestions, tauxBoutEnBout, trouve } from './file';
-import { annonceMotif, entreeDecision, entreeRegle, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
+import { annonceMotif, entreeDecision, entreeRegle, ERREUR_MOTIF, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
 import { ajouterCondition, blocsLecture, blocsRegle, contradiction, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
 import { relire } from './stockage';
 
@@ -231,6 +231,14 @@ describe('motif et journal d’audit', () => {
   it('lireMotif nettoie les espaces et refuse un motif trop court', () => {
     expect(lireMotif('  Accord   de la direction ')).toBe('Accord de la direction');
     expect(lireMotif('trop tôt')).toBeNull();
+  });
+
+  it('un motif sans lettres ni chiffres est refusé : les signes ne comptent pas', () => {
+    expect(lireMotif('..........')).toBeNull();
+    expect(lireMotif('- - - - - - - - - -')).toBeNull();
+    expect(lireMotif('ok ok ok !!!')).toBeNull();
+    expect(lireMotif('Accord DG 21/12')).toBe('Accord DG 21/12');
+    expect(() => entreeDecision(demandeParId('D-1040'), 'Acceptée', '..........', 'Test', DATE)).toThrow(ERREUR_MOTIF);
   });
 });
 

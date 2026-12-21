@@ -172,7 +172,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 
 ### Saisie de motif
 - **Variantes.** Une seule : phrase qui rappelle ce que la règle a établi, champ de 3 lignes, bouton de confirmation et « Annuler ».
-- **États.** Défaut, focus, erreur : ceux du Champ texte. Erreur : « Écrivez un motif d'au moins 10 caractères. », `role="alert"`, focus rendu au champ. Désactivé : sans objet, le bouton reste actif et l'erreur explique.
+- **États.** Défaut, focus, erreur : ceux du Champ texte. Erreur : « Écrivez un motif d'au moins 10 lettres ou chiffres. » (les signes et les espaces ne comptent pas), `role="alert"`, focus rendu au champ. Désactivé : sans objet, le bouton reste actif et l'erreur explique.
 - **Comportement.** Remplace les boutons quand la politique demande un motif : choix contre la règle, ou tout choix en règle 4. Échap ou « Annuler » rend le focus au bouton d'origine et garde le texte, qui revient à la réouverture. Quitter la page avec un motif commencé demande une confirmation. Une décision ou une réinitialisation faite dans un autre onglet referme la saisie et efface le texte : le focus va au bouton d'origine, ou à ce qui l'a remplacé.
 - **Tokens.** `--color-bg-subtle`, `--color-border-strong`, `--color-text-primary`, `--color-state-danger-text`, `--radius-md`, `--text-sm-*`, `--text-xs-*`, `--space-100`, `--space-150`, `--space-200`.
 - **Sections.** File des exceptions, fiche client.
