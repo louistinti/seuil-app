@@ -1,6 +1,7 @@
 {
   "name": "seuil-app",
   "private": true,
+  "license": "UNLICENSED",
   "type": "module",
   "version": "0.1.0",
   "description": "Outil de décision de crédit de Seuil, entreprise fictive. Démonstration avec des données fictives.",

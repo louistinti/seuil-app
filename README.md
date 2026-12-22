@@ -63,3 +63,7 @@ npm run ds:inventaire  # inventaire des valeurs en dur de src/
 ## Mise en ligne
 
 Importer le repo dans Vercel suffit : aucune variable n'est obligatoire. `SITE_URL` fixe l'adresse canonique si un domaine est ajouté. Toutes les pages sont en `noindex`.
+
+## Droits
+
+© 2026 Louis Tintillier. Tous droits réservés. Ce dépôt est public pour être consulté. Aucune réutilisation n'est permise sans autorisation écrite : voir [LICENSE](LICENSE).

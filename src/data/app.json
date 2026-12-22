@@ -2,7 +2,8 @@
   "meta": {
     "note": "Données fictives des écrans du produit de l'outil. Aucun résultat, pourcentage ou dépassement ici : ils viennent de decider() et affichageUsage().",
     "reference": "Menuiseries Valdorre, Négoce Tréhault et Groupe Orvelle sont dans simulateur.json. Seuls les clients absents du simulateur sont décrits ici.",
-    "mention": "Seuil est une entreprise fictive, conçue comme démonstration."
+    "mention": "Seuil est une entreprise fictive, conçue comme démonstration.",
+    "droits": "© 2026 Louis Tintillier. Tous droits réservés."
   },
   "utilisateur": {
     "note": "Provisoire : nom repris des maquettes, à confirmer. Défini ici seulement.",

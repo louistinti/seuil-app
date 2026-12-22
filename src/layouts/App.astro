@@ -15,7 +15,7 @@ import Confirmation from '../components/app/Confirmation.astro';
 import EtatErreur from '../components/app/EtatErreur.astro';
 import NavigationApp from '../components/app/NavigationApp.astro';
 import Squelette from '../components/app/Squelette.astro';
-import { mention } from '../lib/app/donnees';
+import { droits, mention } from '../lib/app/donnees';
 import { ENTREES, type EcranApp } from '../lib/app/navigation';
 
 interface Props {
@@ -88,7 +88,10 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
         <div class="zone-etat zone-etat--erreur"><EtatErreur chemin={chemin ?? '/exceptions'} /></div>
       </main>
       <footer>
-        <p>{mention}</p>
+        <div>
+          <p>{mention}</p>
+          <p>{droits}</p>
+        </div>
         <div class="pied-actions">
           <button type="button" class="lien-app" data-reinitialiser>Réinitialiser la démo</button>
           <a class="lien-app" href="https://seuil.louistdesign.me">Retour au site</a>
