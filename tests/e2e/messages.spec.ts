@@ -44,8 +44,8 @@ async function verifierTon(page: Page, ton: 'success' | 'danger' | 'warning') {
 test('réussite : une décision inscrite est en vert, même quand elle refuse la commande', async ({ page }) => {
   await page.goto('/clients/trehault');
   await page.getByRole('button', { name: 'Confirmer', exact: true }).click();
-  await expect(titre(page)).toHaveText('Décision inscrite au journal');
-  await expect(detail(page)).toHaveText(/^Démonstration\s: rien n'est envoyé\.$/);
+  await expect(titre(page)).toHaveText('Commande de Négoce Tréhault refusée');
+  await expect(detail(page)).toHaveText(/^Décision inscrite au journal\. Démonstration\s: rien n'est envoyé\.$/);
   await verifierTon(page, 'success');
 });
 

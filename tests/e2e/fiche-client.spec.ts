@@ -9,3 +9,13 @@ for (const client of ['trehault', 'valdorre', 'brevanne']) {
     await expect(page.getByText('Conditions pour accepter (règle 2)')).toBeVisible();
   });
 }
+
+// La flèche annonce un changement d'écran : une décision ou un enregistrement restent sur place.
+test('flèche réservée aux liens qui changent d’écran', async ({ page }) => {
+  for (const chemin of ['/exceptions', '/clients/valdorre', '/regles']) {
+    await page.goto(chemin);
+    await expect(page.locator('main button:has(path[d="M3 8h10M9 4l4 4-4 4"])')).toHaveCount(0);
+  }
+  await page.goto('/clients/orvelle');
+  await expect(page.getByRole('link', { name: 'Décider dans la file' }).locator('svg')).toHaveCount(1);
+});

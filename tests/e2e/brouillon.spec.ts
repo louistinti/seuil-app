@@ -98,6 +98,17 @@ test('la phrase qui annonce un changement passe en orange, et redevient neutre s
   await expect(phrase).not.toHaveCSS('color', orange);
 });
 
+test('en lecture, les blocs de règle ne ressemblent pas à des boutons', async ({ page }) => {
+  const transparent = 'rgba(0, 0, 0, 0)';
+  await page.goto('/regles');
+  for (const bloc of await page.locator('.bloc').all()) {
+    await expect(bloc).toHaveCSS('background-color', transparent);
+    await expect(bloc).toHaveCSS('border-top-width', '0px');
+  }
+  await bouton(page, 'Modifier').click();
+  await expect(page.locator('.bloc--modifiable').first()).not.toHaveCSS('background-color', transparent);
+});
+
 test('ce qui change est marqué dans les blocs et écrit, sur la règle puis au journal', async ({ page }) => {
   const change = page.locator('[data-changements]');
   const marques = page.locator('.bloc--change');

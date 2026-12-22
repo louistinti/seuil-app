@@ -119,5 +119,9 @@ export function peutDecider(demande: string, choix: Resultat, journal: Entree[])
 
 const FORMAT = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 
+/** Titre du message après une décision : il dit l'issue à lui seul, dans la file comme sur la fiche. */
+export const issueCommande = ({ client, decision }: Pick<EntreeDecision, 'client' | 'decision'>) =>
+  `Commande de ${client} ${decision === 'Acceptée' ? 'acceptée' : 'refusée'}`;
+
 /** « 16 décembre 2026 à 14:32 ». */
 export const moment = (iso: string) => FORMAT.format(new Date(iso));
