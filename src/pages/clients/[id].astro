@@ -158,7 +158,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
             auxRegles ? (
               <>
                 <ChoixDecision id={demande.id} annonce={annonceMotif(d.regle, [d.resultat, "Envoyée à l'analyste"])}>
-                  <button type="button" class="bouton bouton--principal bouton--compact" data-choix={d.resultat}>Confirmer<Icone nom="fleche" /></button>
+                  <button type="button" class="bouton bouton--principal bouton--compact" data-choix={d.resultat}>Confirmer</button>
                   <button type="button" class="bouton bouton--verre bouton--compact" data-choix="Envoyée à l'analyste" aria-describedby={`annonce-${demande.id}`}>
                     Renvoyer dans la file
                   </button>
@@ -212,7 +212,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   import { annoncer, badge } from '../../lib/app/dom';
   import { demandeParId } from '../../lib/app/donnees';
   import { apresAccord, suiteVerdict } from '../../lib/app/fiche';
-  import { derniereDecision, moment, type EntreeDecision } from '../../lib/app/journal';
+  import { derniereDecision, issueCommande, moment, type EntreeDecision } from '../../lib/app/journal';
   import { suivre } from '../../lib/app/stockage';
   import { typo } from '../../lib/typo';
 
@@ -224,7 +224,7 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     const viserDecision = () => $('[data-suite-texte]').focus();
     const apres = (entree: EntreeDecision) => {
       if (entree.decision === "Envoyée à l'analyste") annoncer('reussite', 'Demande ajoutée à la file des exceptions', "Motif inscrit au journal. Démonstration : rien n'est envoyé.");
-      else annoncer('reussite', 'Décision inscrite au journal', "Démonstration : rien n'est envoyé.");
+      else annoncer('reussite', issueCommande(entree), "Décision inscrite au journal. Démonstration : rien n'est envoyé.");
       viserDecision();
     };
     brancherDecision(carte, id, apres, viserDecision);

@@ -3,7 +3,6 @@
 // Contre le biais d'automatisation : « Accepter » n'est en accent que s'il ne demande pas de motif.
 // En règle 4, les règles n'ont rien recommandé : les deux boutons ont le même poids.
 import Badge from '../Badge.astro';
-import Icone from '../Icone.astro';
 import BadgePriorite from './BadgePriorite.astro';
 import BlocRegle from './BlocRegle.astro';
 import ChoixDecision from './ChoixDecision.astro';
@@ -65,7 +64,7 @@ const annonce = annonceMotif(d.regle, ['Acceptée', 'Refusée']);
 
   <ChoixDecision id={demande.id} annonce={annonce}>
     <button type="button" class:list={['bouton', enAccent ? 'bouton--principal' : 'bouton--verre']} data-choix="Acceptée" aria-describedby={`annonce-${demande.id}`}>
-      Accepter la commande{enAccent && <Icone nom="fleche" />}
+      Accepter la commande
     </button>
     <button type="button" class="bouton bouton--verre" data-choix="Refusée" aria-describedby={`annonce-${demande.id}`}>Refuser</button>
   </ChoixDecision>

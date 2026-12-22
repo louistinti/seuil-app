@@ -3,7 +3,6 @@
 // Les écrans continuent d'appliquer les règles en place : un brouillon ne décide rien.
 import App from '../layouts/App.astro';
 import Etiquette from '../components/Etiquette.astro';
-import Icone from '../components/Icone.astro';
 import CarteRegle from '../components/app/CarteRegle.astro';
 import ListeFaits from '../components/app/ListeFaits.astro';
 import Badge from '../components/Badge.astro';
@@ -22,7 +21,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   <div slot="actions" class="actions-app actions-page">
     <span data-etat-brouillon hidden><Etiquette><span data-etat-brouillon-texte>Brouillon à valider</span></Etiquette></span>
     <a class="bouton bouton--verre bouton--compact" href="/journal?filtre=regles">Voir l'historique</a>
-    <button type="button" class="bouton bouton--principal bouton--compact" data-publier hidden>Demander la validation<Icone nom="fleche" /></button>
+    <button type="button" class="bouton bouton--principal bouton--compact" data-publier hidden>Demander la validation</button>
   </div>
 
   <div class="colonnes-app">
@@ -49,7 +48,6 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
                 <div class="actions-app">
                   <button type="button" class="bouton bouton--principal bouton--compact" data-enregistrer>
                     Enregistrer
-                    <Icone nom="fleche" />
                   </button>
                   <button type="button" class="bouton bouton--verre bouton--compact" data-annuler>
                     Annuler
@@ -64,7 +62,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
                   Revenir à la règle en place
                 </button>
                 <!-- En dernier, comme « Enregistrer » : le message qui suit un enregistrement ne le recouvre pas. -->
-                <button type="button" class="bouton bouton--principal bouton--compact publier-carte" data-publier hidden>Demander la validation<Icone nom="fleche" /></button>
+                <button type="button" class="bouton bouton--principal bouton--compact publier-carte" data-publier hidden>Demander la validation</button>
               </div>
             </CarteRegle>
           ) : (
@@ -160,12 +158,12 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     for (const b of blocsRegle(regle)) {
       if (b.type !== 'bloc') {
         retirer(derniere);
-        conteneur.append(element('span', { className: 'mot', textContent: b.texte }));
+        conteneur.append(element('span', { className: 'mot', textContent: b.texte }), ' ');
         continue;
       }
       derniere = b.index;
       if (!edition) {
-        conteneur.append(element('span', { className: `bloc${blocModifie(b) ? ' bloc--change' : ''}`, textContent: typo(b.libelle) }));
+        conteneur.append(element('span', { className: `bloc${blocModifie(b) ? ' bloc--change' : ''}`, textContent: typo(b.libelle) }), ' ');
         continue;
       }
       const bloc = element('span', { className: `bloc bloc--modifiable${blocModifie(b) ? ' bloc--change' : ''}` });
@@ -285,6 +283,8 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   $('[data-modifier]').addEventListener('click', () => {
     edition = true;
     afficher();
+    // La carte grandit : sur une colonne, la phrase qui dit l'effet du brouillon reste à l'écran. Le focus passe ensuite, il a priorité.
+    $('[data-resume-edition]').scrollIntoView({ block: 'nearest' });
     conteneur.querySelector<HTMLElement>('select')?.focus();
   });
   const supprimerBrouillon = () => {

@@ -108,7 +108,7 @@ const filtres = [
   import { demandeParId } from '../lib/app/donnees';
   import { annoncer, effacerMessage, oublierDansAdresse } from '../lib/app/dom';
   import { aConfirmer, compteurs, correspond, file, resumeFile, suggestions, tauxBoutEnBout, trouve, type Filtre } from '../lib/app/file';
-  import { derniereDecision, type EntreeDecision } from '../lib/app/journal';
+  import { derniereDecision, issueCommande, type EntreeDecision } from '../lib/app/journal';
   import { refermer } from '../lib/app/mouvement';
   import { estVide, lireEtat, suivre } from '../lib/app/stockage';
   import { brancherSuggestions } from '../lib/app/suggestions';
@@ -280,7 +280,7 @@ const filtres = [
     enchainer();
     annoncer(
       'reussite',
-      `Commande de ${entree.client} ${entree.decision === 'Acceptée' ? 'acceptée' : 'refusée'}`,
+      issueCommande(entree),
       "Décision inscrite au journal. Démonstration : rien n'est envoyé.",
     );
     viserTitre();
