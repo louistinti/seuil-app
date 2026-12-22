@@ -32,6 +32,8 @@ export interface EntreeRegle {
   action: 'Brouillon enregistré' | 'Brouillon supprimé' | 'Validation demandée';
   /** La règle en toutes lettres au moment de l'action. */
   texte: string;
+  /** Ce qui changeait par rapport à la règle en place. Absent des entrées enregistrées avant cet ajout. */
+  changements?: string[];
 }
 
 export type Entree = EntreeDecision | EntreeRegle;
@@ -100,8 +102,8 @@ export function entreeDecision(demande: Demande, choix: Resultat, saisie: string
   };
 }
 
-export function entreeRegle(action: EntreeRegle['action'], texte: string, auteur: string, quand: Date): EntreeRegle {
-  return { type: 'regle', id: `regle-${quand.getTime()}`, quand: quand.toISOString(), auteur, action, texte };
+export function entreeRegle(action: EntreeRegle['action'], texte: string, auteur: string, quand: Date, changements: string[] = []): EntreeRegle {
+  return { type: 'regle', id: `regle-${quand.getTime()}`, quand: quand.toISOString(), auteur, action, texte, changements };
 }
 
 /** Dernière décision prise par une personne sur une demande. */

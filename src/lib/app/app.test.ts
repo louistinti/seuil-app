@@ -8,7 +8,7 @@ import { clients, demandeParId, demandes, fiches } from './donnees';
 import { apresAccord, chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
 import { aConfirmer, apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, suggestions, tauxBoutEnBout, trouve } from './file';
 import { annonceMotif, entreeDecision, entreeRegle, ERREUR_MOTIF, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
-import { ajouterCondition, blocsLecture, blocsRegle, contradiction, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
+import { ajouterCondition, blocModifie, blocsLecture, blocsRegle, changements, contradiction, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
 import { relire } from './stockage';
 
 const plat = (s: string) => s.replace(/[  ]/g, ' ');
@@ -416,6 +416,27 @@ describe('éditeur de règles', () => {
     expect(retirerCondition(avec, 3)).toEqual(reglePubliee);
     expect(retirerCondition(avec, 0)).toBe(avec);
     expect(ajouterCondition(ajouterCondition(avec)).conditions).toHaveLength(5);
+  });
+
+  it('dit ce qui change par rapport à la règle en place, condition par condition', () => {
+    const lus = (r: Parameters<typeof changements>[0]) => changements(r).map(plat);
+    expect(changements(reglePubliee)).toEqual([]);
+    const seuil = modifier(reglePubliee, 2, 'seuil', 'j60');
+    expect(lus(seuil)).toEqual(['Le pire retard sur 12 mois : « 30 jours » devient « 60 jours »']);
+    expect(lus(modifier(reglePubliee, 0, 'comparaison', 'depasse'))).toEqual(['Encours + commande : « reste inférieur ou égal à » devient « dépasse »']);
+    expect(lus(modifier(reglePubliee, 1, 'condition', 'pire_retard_12_mois'))).toEqual(["« aucun retard n'est en cours » devient « aucun retard sur 12 mois »"]);
+    // Changer de mesure change aussi le seuil : la condition entière est redonnée.
+    expect(lus(modifier(reglePubliee, 0, 'mesure', 'retard_en_cours'))).toEqual([
+      '« encours + commande reste inférieur ou égal à la limite » devient « un retard en cours ne dépasse pas 30 jours »',
+    ]);
+    expect(lus(ajouterCondition(seuil))).toEqual([
+      'Le pire retard sur 12 mois : « 30 jours » devient « 60 jours »',
+      'Condition ajoutée : un retard en cours ne dépasse pas 30 jours',
+    ]);
+    // Revenu à la valeur en place : plus rien à signaler.
+    expect(changements(modifier(seuil, 2, 'seuil', 'j30'))).toEqual([]);
+    const marques = blocsRegle(ajouterCondition(seuil)).flatMap((b) => (b.type === 'bloc' && blocModifie(b) ? [`${b.index}-${b.role}`] : []));
+    expect(marques).toEqual(['2-seuil', '3-mesure', '3-comparaison', '3-seuil']);
   });
 
   it('blocs lus comme sur la maquette', () => {

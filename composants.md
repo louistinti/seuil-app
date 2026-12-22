@@ -180,7 +180,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Sections.** File des exceptions, fiche client.
 
 ### Entrée de journal
-- **Variantes.** Décision (recommandation des règles, règle citée et conditions, décision prise, motif), action sur une règle (brouillon enregistré ou supprimé, validation demandée, règle en toutes lettres).
+- **Variantes.** Décision (recommandation des règles, règle citée et conditions, décision prise, motif), action sur une règle (brouillon enregistré ou supprimé, validation demandée : ce qui change par rapport à la règle en place, puis la règle complète).
 - **États.** Statique : une entrée ne se modifie pas. État vide du journal : phrase et lien vers la file. Chaque filtre a le sien (« Aucune décision contre la règle. », « Aucune modification de règle. » avec un lien vers les règles), et « Voir tout le journal » quand le journal a d'autres entrées.
 - **Contenu.** Toujours qui et quand. En règles 3 et 4, la recommandation est du texte sans badge : « Aucune, la règle 3 laisse décider », « Aucune, les règles n'ont pas tranché ». Le titre du motif dit si la décision va contre la règle.
 - **Tokens.** Ceux de Carte de chiffre et de Badge d'état, `--text-sm-*`, `--text-xs-*`, `--color-text-secondary`, `--space-200`, `--space-300`.
@@ -188,9 +188,9 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 
 ### Carte de règle
 - **Variantes.** Lecture seule (règles 1, 3 et 4), modifiable (règle 2).
-- **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle en place : à dériver (étiquette et bouton « Modifier »). Avec un brouillon, la règle en place reste écrite sous les blocs, et « Revenir à la règle en place » supprime le brouillon après confirmation. Survol et focus des blocs : ceux du Rédacteur de règle.
+- **États.** Lecture et modification (contour `--color-accent-default`, étiquette « En cours de modification ») : dessinés. Brouillon enregistré et règle en place : à dériver (étiquette et bouton « Modifier »). Bloc modifié ou ajouté : contour `--color-state-warning-text`, et la liste « Ce qui change » dit l'avant et l'après sous les blocs, en modification comme en lecture. Avec un brouillon, la règle en place reste écrite sous les blocs, et « Revenir à la règle en place » supprime le brouillon après confirmation. Survol et focus des blocs : ceux du Rédacteur de règle.
 - **Comportement.** Blocs et vocabulaire du Rédacteur de règle. « Ajouter une condition » ajoute jusqu'à 2 conditions, chacune avec un bouton « Retirer ». Le brouillon est testé à sa place dans l'ordre des règles, sur la demande de chaque client. L'écran s'ouvre en lecture. « Brouillon à valider », puis « Validation demandée », n'apparaissent qu'avec un brouillon, et « Demander la validation » que s'il peut aboutir : brouillon enregistré, hors modification, validation pas encore demandée. Sur une colonne, « Demander la validation » est aussi dans la carte : après « Enregistrer », celui du haut est hors de vue. Pendant une modification, une phrase rappelle que le pire retard sur 12 mois ne compte que les factures réglées. Sur une colonne, la phrase qui résume le test est répétée sous les blocs. Elle passe en orange (`--color-state-warning-text`) dès qu'une décision change.
-- **Tokens.** Ceux des blocs du Rédacteur de règle, `--color-accent-default`, `--radius-sm`, `--radius-full`, `--space-400`.
+- **Tokens.** Ceux des blocs du Rédacteur de règle, `--color-accent-default`, `--color-state-warning-text`, `--radius-sm`, `--radius-full`, `--space-400`.
 - **Sections.** Éditeur de règles.
 
 ### Squelette

@@ -36,7 +36,16 @@ const { variante } = Astro.props;
             </div>
           </dl>
         ) : (
-          <p class="petit" data-champ="texte" />
+          <dl>
+            <div class="rangee" data-champ="bloc-changements">
+              <dt data-champ="changements-titre" />
+              <dd class="chiffres"><ul data-champ="changements" /></dd>
+            </div>
+            <div>
+              <dt>Règle complète</dt>
+              <dd class="chiffres" data-champ="texte" />
+            </div>
+          </dl>
         )
       }
     </div>
@@ -84,6 +93,7 @@ const { variante } = Astro.props;
     gap: var(--space-050);
   }
 
+  dl .rangee,
   dl div:last-child {
     grid-column: 1 / -1;
   }
@@ -102,6 +112,11 @@ const { variante } = Astro.props;
 
   .resultat {
     display: flex;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
   }
 
   @media (max-width: 1023px) {

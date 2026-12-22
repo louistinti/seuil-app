@@ -52,6 +52,33 @@ export const texteConditions = (r: RegleBrouillon) =>
 /** La règle en toutes lettres, pour le journal. */
 export const texteRegle = (r: RegleBrouillon) => `Règle ${ORDRE_BROUILLON} : ${texteConditions(r)}`;
 
+type BlocCondition = Extract<Bloc, { type: 'bloc' }>;
+const blocsCondition = (r: RegleBrouillon, index: number) => blocsRegle(r).filter((b): b is BlocCondition => b.type === 'bloc' && b.index === index);
+/** Le même bloc dans la règle en place, ou undefined si la condition a été ajoutée. */
+const blocEnPlace = (b: BlocCondition) => blocsCondition(reglePubliee, b.index).find((x) => x.role === b.role);
+
+/** Ce bloc diffère de la règle en place, ou appartient à une condition ajoutée. */
+export const blocModifie = (b: BlocCondition): boolean => blocEnPlace(b)?.valeur !== b.valeur;
+
+/**
+ * Ce qui change par rapport à la règle en place, une phrase par condition. Vide si rien ne change.
+ * Un seul bloc changé : la mesure, puis l'avant et l'après. Au-delà, la condition entière.
+ */
+export function changements(r: RegleBrouillon): string[] {
+  const texte = (liste: BlocCondition[]) => liste.map((b) => b.libelle).join(' ');
+  return r.conditions.flatMap((_, index) => {
+    const avant = blocsCondition(reglePubliee, index);
+    const apres = blocsCondition(r, index);
+    if (avant.length === 0) return [`Condition ajoutée : ${texte(apres)}`];
+    const modifies = apres.filter(blocModifie);
+    if (modifies.length === 0) return [];
+    const [seul] = modifies;
+    if (modifies.length > 1 || seul.role === 'mesure' || seul.role === 'condition') return [`« ${texte(avant)} » devient « ${texte(apres)} »`];
+    const mesure = apres[0].libelle;
+    return [`${mesure.charAt(0).toUpperCase()}${mesure.slice(1)} : « ${blocEnPlace(seul)!.libelle} » devient « ${seul.libelle} »`];
+  });
+}
+
 export type EtatBrouillon = 'aucun' | 'non_publie' | 'validation_demandee';
 
 /** La validation demandée vaut pour le texte exact du brouillon, et tant que rien n'a été enregistré après elle. */

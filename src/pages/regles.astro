@@ -35,6 +35,10 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
                 Le pire retard sur 12 mois ne compte que les factures réglées. Une facture encore impayée est un retard en cours.
               </p>
               <p class="petit resume-edition" data-resume-edition hidden></p>
+              <div class="petit chiffres" data-changements hidden>
+                <p><strong>Ce qui change :</strong></p>
+                <ul data-liste-changements></ul>
+              </div>
               <p class="texte-secondaire petit chiffres" data-publiee hidden>
                 <strong>Règle en place, celle qui décide :</strong> {minuscule(texteConditions(reglePubliee))}
               </p>
@@ -122,7 +126,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   import { annoncer, badge } from '../lib/app/dom';
   import { entreeRegle, type EntreeRegle } from '../lib/app/journal';
   import {
-    ajouterCondition, blocsRegle, contradiction, CONDITIONS_MAX, CONDITIONS_PUBLIEES, etatBrouillon, identiques, modifier, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle,
+    ajouterCondition, blocModifie, blocsRegle, changements, contradiction, CONDITIONS_MAX, CONDITIONS_PUBLIEES, etatBrouillon, identiques, modifier, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle,
   } from '../lib/app/regles';
   import { ajouter, estVide, garderBrouillon, lireEtat, suivre } from '../lib/app/stockage';
   import { svgIcone } from '../lib/icones';
@@ -161,10 +165,10 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
       }
       derniere = b.index;
       if (!edition) {
-        conteneur.append(element('span', { className: 'bloc', textContent: typo(b.libelle) }));
+        conteneur.append(element('span', { className: `bloc${blocModifie(b) ? ' bloc--change' : ''}`, textContent: typo(b.libelle) }));
         continue;
       }
-      const bloc = element('span', { className: 'bloc bloc--modifiable' });
+      const bloc = element('span', { className: `bloc bloc--modifiable${blocModifie(b) ? ' bloc--change' : ''}` });
       const visible = element('span', { textContent: typo(b.libelle) });
       visible.setAttribute('aria-hidden', 'true');
       const liste = element('select', {});
@@ -177,6 +181,12 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
       conteneur.append(bloc);
     }
     retirer(derniere);
+  };
+
+  const dessinerChangements = () => {
+    const liste = changements(regle);
+    $('[data-changements]').hidden = liste.length === 0;
+    $('[data-liste-changements]').replaceChildren(...liste.map((c) => element('li', { textContent: typo(c) })));
   };
 
   const dessinerTest = () => {
@@ -243,10 +253,11 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     $('[data-aide-retard]').hidden = !edition || !regle.conditions.some((c) => c.mesure === 'pire_retard_12_mois');
     $('[data-ajouter]').hidden = regle.conditions.length >= CONDITIONS_MAX;
     dessinerBlocs();
+    dessinerChangements();
     dessinerTest();
   };
 
-  const journaliser = (action: EntreeRegle['action'], texte = texteRegle(enregistree())) => ajouter(entreeRegle(action, texte, utilisateur.nom, new Date()));
+  const journaliser = (action: EntreeRegle['action'], r = enregistree()) => ajouter(entreeRegle(action, texteRegle(r), utilisateur.nom, new Date(), changements(r)));
 
   conteneur.addEventListener('change', (e) => {
     const liste = e.target as HTMLSelectElement;
@@ -278,9 +289,9 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   });
   const supprimerBrouillon = () => {
     // Le journal garde le texte du brouillon supprimé : à lire avant de l'effacer.
-    const texte = texteRegle(enregistree());
+    const supprime = enregistree();
     garderBrouillon(null);
-    journaliser('Brouillon supprimé', texte);
+    journaliser('Brouillon supprimé', supprime);
     annoncer('reussite', 'Brouillon supprimé', 'La carte montre de nouveau la règle en place.');
   };
   $('[data-revenir]').addEventListener('click', async () => {
@@ -359,6 +370,11 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     align-items: center;
     justify-content: space-between;
     gap: var(--space-100) var(--space-200);
+  }
+
+  [data-liste-changements] {
+    margin-top: var(--space-050);
+    padding-left: var(--space-300);
   }
 
   .lignes {
