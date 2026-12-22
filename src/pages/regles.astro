@@ -284,7 +284,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
     edition = true;
     afficher();
     // La carte grandit : sur une colonne, la phrase qui dit l'effet du brouillon reste à l'écran. Le focus passe ensuite, il a priorité.
-    $('[data-resume-edition]').scrollIntoView({ block: 'nearest' });
+    $('[data-resume-edition]').scrollIntoView({ block: 'nearest', behavior: 'instant' });
     conteneur.querySelector<HTMLElement>('select')?.focus();
   });
   const supprimerBrouillon = () => {
