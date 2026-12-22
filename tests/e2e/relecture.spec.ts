@@ -382,6 +382,24 @@ test.describe('clients', () => {
     await expect(trehault).toContainText('Décision prise');
   });
 
+  test('avant le chargement de app.css, la saisie du motif reste masquée et ses boutons ont un nom', async ({ page }) => {
+    await page.goto('/clients');
+    let liberer = () => {};
+    const retenue = new Promise<void>((resolve) => (liberer = resolve));
+    await page.route('**/*.css', async (route) => {
+      await retenue;
+      await route.continue();
+    });
+    await page.getByRole('link', { name: 'Négoce Tréhault' }).click({ noWaitAfter: true });
+    const motif = page.locator('[data-motif]');
+    await motif.waitFor({ state: 'attached' });
+    await expect(motif).toHaveCSS('display', 'none');
+    await expect(motif.locator('[data-motif-confirmer]')).toHaveText('Confirmer');
+    liberer();
+    await page.waitForLoadState('load');
+    await expect(motif).toBeHidden();
+  });
+
   test('Clients : une demande renvoyée dans la file attend encore une décision', async ({ page }) => {
     await page.goto('/clients/valdorre');
     await page.getByRole('button', { name: 'Renvoyer dans la file' }).click();
