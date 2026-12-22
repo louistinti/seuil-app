@@ -20,13 +20,14 @@ const { id } = Astro.props;
     <span>{ERREUR_MOTIF}</span>
   </p>
   <div class="actions-app">
-    <button type="submit" class="bouton bouton--principal" data-motif-confirmer></button>
+    <button type="submit" class="bouton bouton--principal" data-motif-confirmer>Confirmer</button>
     <button type="button" class="bouton bouton--verre" data-motif-annuler>Annuler</button>
   </div>
 </form>
 
 <style>
-  .motif {
+  /* Masqué, le formulaire le reste même si app.css n'est pas encore chargé. */
+  .motif:not([hidden]) {
     display: flex;
     flex-direction: column;
     gap: var(--space-100);
