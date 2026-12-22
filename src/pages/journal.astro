@@ -80,6 +80,10 @@ const filtres = [
     if (e.type === 'regle') {
       champ('titre').textContent = e.action;
       champ('texte').textContent = typo(e.texte);
+      const liste = e.changements ?? [];
+      champ('bloc-changements').hidden = liste.length === 0;
+      champ('changements-titre').textContent = e.action === 'Brouillon supprimé' ? 'Ce qui changeait' : 'Ce qui change';
+      champ('changements').append(...liste.map((c) => Object.assign(document.createElement('li'), { textContent: typo(c) })));
       return noeud;
     }
     champ('titre').textContent = `${e.client}, commande de ${euros(e.montant)}`;
