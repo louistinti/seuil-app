@@ -1,6 +1,6 @@
 ---
 // Navigation latérale du produit. Desktop : colonne d'icônes, le nom apparaît au survol et au focus.
-// Mobile (non dessiné) : barre basse, icône et libellé toujours visibles.
+// Mobile et tout écran tactile, tablette comprise (non dessiné) : barre basse, icône et libellé toujours visibles. Le doigt n'a pas de survol.
 import Icone from '../Icone.astro';
 import { ENTREES, type EcranApp } from '../../lib/app/navigation';
 
@@ -77,7 +77,7 @@ const { courant, chemin } = Astro.props;
   }
 
   /* Desktop : le nom reste lu par les lecteurs d'écran, il n'est visible qu'au survol et au focus. */
-  @media (min-width: 768px) {
+  @media (min-width: 768px) and (not (pointer: coarse)) {
     .nav-app {
       position: sticky;
       top: var(--space-300);
@@ -103,12 +103,12 @@ const { courant, chemin } = Astro.props;
     }
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) {
     .nav-app {
       position: fixed;
       inset: auto 0 0;
       z-index: 5;
-      padding: var(--space-100) var(--grid-mobile-margin) calc(var(--space-100) + env(safe-area-inset-bottom, 0px));
+      padding: var(--space-100) max(var(--grid-mobile-margin), var(--encart-droit)) calc(var(--space-100) + var(--encart-bas)) max(var(--grid-mobile-margin), var(--encart-gauche));
       border-top: 1px solid var(--color-border-default);
       background: var(--color-bg-page);
     }
@@ -117,6 +117,9 @@ const { courant, chemin } = Astro.props;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-100);
+      /* Sur tablette, les quatre entrées restent groupées au centre. */
+      max-width: calc(4 * var(--space-1600));
+      margin-inline: auto;
     }
 
     a {
@@ -134,6 +137,31 @@ const { courant, chemin } = Astro.props;
     .nav-libelle {
       font-size: min(var(--text-xs-size), 14px);
       line-height: min(var(--text-xs-line), 18px);
+    }
+  }
+
+  /* Petit téléphone (320 px) : « Exceptions » ne touche plus les bords de sa case. */
+  @media (max-width: 359px) {
+    .nav-app {
+      padding-inline: var(--space-100);
+    }
+
+    ul {
+      gap: var(--space-050);
+    }
+  }
+
+  /* Téléphone à l'horizontale : icône et libellé côte à côte, la barre laisse la hauteur au contenu. */
+  @media (max-height: 500px) and (pointer: coarse) {
+    .nav-app {
+      padding-top: var(--space-050);
+      padding-bottom: calc(var(--space-050) + var(--encart-bas));
+    }
+
+    a {
+      flex-direction: row;
+      gap: var(--space-100);
+      height: var(--target-min);
     }
   }
 </style>

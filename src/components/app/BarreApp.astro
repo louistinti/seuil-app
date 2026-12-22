@@ -206,14 +206,16 @@ const file = recherche === 'file';
     }
   }
 
-  /* Mobile : recherche en 16 px ; la personne se réduit à ses initiales, son nom reste lu. */
-  @media (max-width: 767px) {
-    /* Sous 16 px, un téléphone peut agrandir la page quand on touche le champ. */
+  /* Sous 16 px, un téléphone ou une tablette peut agrandir la page quand on touche le champ. */
+  @media (max-width: 767px), (pointer: coarse) {
     .recherche input {
       font-size: var(--text-md-size);
       line-height: var(--text-md-line);
     }
+  }
 
+  /* Mobile : la personne se réduit à ses initiales, son nom reste lu. */
+  @media (max-width: 767px) {
     .personne {
       padding: 0 var(--space-050);
     }
