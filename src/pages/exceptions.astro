@@ -380,7 +380,8 @@ const filtres = [
   table {
     --col-commande: calc(var(--space-800) + var(--space-100));
     --col-echeance: calc(var(--space-1600) + var(--space-100));
-    --colonnes-file: minmax(0, 1.3fr) var(--col-commande) minmax(0, 1fr) var(--col-echeance);
+    /* 152 px : « 472 000 € / 450 000 € » tient sur une ligne, à 1024 px aussi. */
+    --colonnes-file: minmax(0, 1.3fr) var(--col-commande) minmax(calc(var(--space-1600) + var(--space-300)), 1fr) var(--col-echeance);
   }
 
   /* Dès que la place le permet, l'usage aussi : nom, badge et motif tiennent sur une ligne, les lignes ont la même hauteur. */

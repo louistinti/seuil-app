@@ -5,12 +5,20 @@ html {
   color-scheme: dark;
 }
 
+/* Encoche et barre d'accueil de l'iPhone : ce que l'écran recouvre, de chaque côté. */
+:root {
+  --encart-bas: env(safe-area-inset-bottom, 0px);
+  --encart-gauche: env(safe-area-inset-left, 0px);
+  --encart-droit: env(safe-area-inset-right, 0px);
+}
+
 .app [hidden] {
   display: none !important;
 }
 
 .app {
-  min-height: 100vh;
+  /* dvh : la hauteur suit la barre d'adresse de Safari, qui se replie. */
+  min-height: 100dvh;
 }
 
 /* Carte de verre : la surface de tous les panneaux du produit. */
@@ -161,7 +169,7 @@ html {
    annoncée. Il flotte en haut de la fenêtre : la page ne bouge ni quand il arrive, ni quand il part. */
 .message-app:has([data-message]:not(:empty)) {
   position: fixed;
-  inset: var(--space-200) var(--grid-mobile-margin) auto;
+  inset: var(--space-200) max(var(--grid-mobile-margin), var(--encart-droit)) auto max(var(--grid-mobile-margin), var(--encart-gauche));
   z-index: 3;
   display: flex;
   align-items: center;
@@ -301,6 +309,13 @@ html:has([data-message]:not(:empty)) {
 [data-etat-demo='chargement'] .zone-etat--chargement,
 [data-etat-demo='erreur'] .zone-etat--erreur {
   display: block;
+}
+
+/* Au doigt, sur tablette : même hauteur que les autres boutons. */
+@media (pointer: coarse) {
+  .app .bouton--compact {
+    min-height: var(--space-600);
+  }
 }
 
 @media (max-width: 1023px) {

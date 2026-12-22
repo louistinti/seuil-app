@@ -142,7 +142,7 @@ const nom = (app.noms_regles as Record<string, string>)[regle.ordre] ?? regle.no
     background: var(--color-bg-subtle);
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (pointer: coarse) {
     /* La liste est à l'intérieur du contour de 1 px : on l'ajoute pour qu'elle fasse bien 44 px. */
     .blocs :global(.bloc--modifiable) {
       min-height: calc(var(--target-min) + 2px);

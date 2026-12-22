@@ -34,7 +34,7 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{`${titre} | Seuil`}</title>
     <meta name="description" content={description} />
     <!-- Démonstration : hors des moteurs de recherche. -->
@@ -152,9 +152,9 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
     grid-template-rows: auto 1fr auto;
     gap: var(--space-300);
     max-width: var(--grid-desktop-viewport);
-    min-height: 100vh;
+    min-height: 100dvh;
     margin: 0 auto;
-    padding: var(--space-300);
+    padding: var(--space-300) max(var(--space-300), var(--encart-droit)) var(--space-300) max(var(--space-300), var(--encart-gauche));
   }
 
   .cadre > :global(header) {
@@ -228,17 +228,8 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
 
   @media (max-width: 767px) {
     .cadre {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: 'barre' 'contenu' 'pied';
       gap: var(--space-200);
-      padding: var(--space-200) var(--grid-mobile-margin);
-      /* Dégage la barre basse : 56 px et ses marges. */
-      padding-bottom: calc(var(--space-1000) + var(--space-200) + env(safe-area-inset-bottom, 0px));
-    }
-
-    .zone-nav {
-      position: absolute;
-      padding: 0;
+      padding: var(--space-200) max(var(--grid-mobile-margin), var(--encart-droit)) var(--space-200) max(var(--grid-mobile-margin), var(--encart-gauche));
     }
 
     main {
@@ -258,10 +249,25 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
     .message-app:has([data-message]:empty) {
       margin-top: calc(-1 * var(--space-200));
     }
+  }
+
+  /* Navigation en barre basse : téléphone, et tout écran tactile. */
+  @media (max-width: 767px), (pointer: coarse) {
+    .cadre {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'barre' 'contenu' 'pied';
+      /* Dégage la barre basse : 56 px et ses marges. */
+      padding-bottom: calc(var(--space-1000) + var(--space-200) + var(--encart-bas));
+    }
+
+    .zone-nav {
+      position: absolute;
+      padding: 0;
+    }
 
     /* Le focus au clavier ne passe jamais sous la barre basse. */
     :global(html) {
-      scroll-padding-bottom: var(--space-1200);
+      scroll-padding-bottom: calc(var(--space-1200) + var(--encart-bas));
     }
   }
 </style>
