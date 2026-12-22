@@ -21,6 +21,7 @@ export interface Demande {
 }
 
 export const mention = data.meta.mention;
+export const droits = data.meta.droits;
 export const gouvernance = data.gouvernance;
 
 /** Utilisateur connecté, provisoire : défini dans app.json seulement. */
