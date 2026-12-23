@@ -52,7 +52,7 @@ npm run ds:tokens      # génère tokens.css et tokens.json depuis design-system
 npm run ds:test        # tests des outils du design system
 npm run ds:contrastes  # contrastes WCAG AA des deux thèmes
 npm run -s ds:verifier # valeurs en dur et tokens inconnus dans src/, en JSON
-npm run ds:ecarts      # échoue seulement sur un nouvel écart
+npm run ds:ecarts      # échoue seulement sur un nouvel écart ; les écarts admis ont leur raison dans exceptions.json
 npm run ds:inventaire  # inventaire des valeurs en dur de src/
 ```
 

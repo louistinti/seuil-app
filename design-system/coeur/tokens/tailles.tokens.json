@@ -5,6 +5,29 @@
       "header": { "$value": { "value": 40, "unit": "px" }, "$description": "En-tête de tableau." },
       "static": { "$value": { "value": 48, "unit": "px" }, "$description": "Ligne de tableau qu'on lit." },
       "interactive": { "$value": { "value": 56, "unit": "px" }, "$description": "Ligne de tableau qu'on ouvre. C'est un minimum : deux niveaux de texte la font grandir." }
+    },
+    "control": {
+      "2xs": { "$value": { "value": 24, "unit": "px" }, "$description": "Étiquette, badge de priorité." },
+      "xs": { "$value": { "value": 28, "unit": "px" }, "$description": "Badge d'état." },
+      "sm": { "$value": { "value": 32, "unit": "px" }, "$description": "Bloc de règle modifiable et son bouton de retrait." },
+      "md": { "$value": { "value": 40, "unit": "px" }, "$description": "Bouton compact, sur desktop." },
+      "lg": { "$value": { "value": 48, "unit": "px" }, "$description": "Bouton, champ de recherche, lien de navigation." },
+      "xl": { "$value": { "value": 56, "unit": "px" }, "$description": "Grande commande. Aucun composant ne le lit encore." }
+    },
+    "icon": {
+      "sm": { "$value": { "value": 14, "unit": "px" }, "$description": "Icône de badge." },
+      "md": { "$value": { "value": 16, "unit": "px" }, "$description": "Icône courante." },
+      "lg": { "$value": { "value": 20, "unit": "px" }, "$description": "Grande icône. Aucun composant ne la lit encore." }
     }
+  },
+  "measure": {
+    "$type": "dimension",
+    "title": { "$value": { "value": 880, "unit": "px" }, "$description": "Largeur maximale d'un titre." },
+    "text": { "$value": { "value": 640, "unit": "px" }, "$description": "Largeur maximale d'un texte courant." }
+  },
+  "layer": {
+    "$type": "number",
+    "menu": { "$value": 5, "$description": "Menu mobile." },
+    "floating": { "$value": 10, "$description": "Lien d'évitement." }
   }
 }

@@ -28,11 +28,11 @@ Le bouton, le champ et l'icône en font partie, bien qu'ils servent aussi au sit
 | Carte de chiffre | Cœur | Site et prototype | Deux variantes, nue et carte |
 | Jauge | Cœur | Site et prototype | Codée deux fois. Au-delà de sa borne, elle n'affiche jamais de pourcentage ; la phrase de remplacement vient de l'écran |
 | Panneau de données | Cœur | Site | Lit `--neutral-900` directement (écart 30). Garder le conteneur. Alertes et Portefeuille deviennent des exemples |
-| Liste de faits | Cœur | Prototype | Pas encore de fiche |
+| Liste de faits | Cœur | Prototype | Rien, la fiche est dans `composants.md` |
 | Bouton | Cœur | Site | Ne rend que des liens (écart 31). Trois tailles : 40, 44 et 48 px |
 | Champ texte et liste déroulante | Cœur | Site | Codé trois fois (écart 32). Ajouter le texte d'aide, la saisie sur plusieurs lignes et l'état désactivé |
 | Chip de choix | Cœur | Site | Rien |
-| Icône | Cœur | Site | Pas encore de fiche. Le prototype ajoute cinq tracés |
+| Icône | Cœur | Site | La fiche est dans `composants.md`. Le prototype ajoute cinq tracés |
 | Navigation latérale et barre du haut | Cœur | Prototype | Entrées, logo et personne connectée passés en paramètres |
 | Squelette | Cœur | Prototype | Formes à décrire par l'écran |
 | État vide et état d'erreur | Cœur | Prototype | Le texte d'erreur parle du journal : à passer en paramètre |

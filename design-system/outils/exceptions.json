@@ -1,0 +1,85 @@
+[
+  {
+    "raison": "Texte réservé aux lecteurs d'écran : la boîte de 1 px est la technique pour le masquer sans le retirer.",
+    "ecarts": [
+      "src/styles/base.css | valeur-en-dur | width: 1px",
+      "src/styles/base.css | valeur-en-dur | height: 1px",
+      "src/styles/base.css | valeur-en-dur | margin: -1px",
+      "src/components/app/BarreApp.astro | valeur-en-dur | width: 1px",
+      "src/components/app/BarreApp.astro | valeur-en-dur | height: 1px",
+      "src/pages/clients/[id].astro | valeur-en-dur | width: 1px",
+      "src/pages/clients/[id].astro | valeur-en-dur | height: 1px",
+      "src/pages/clients/index.astro | valeur-en-dur | width: 1px",
+      "src/pages/clients/index.astro | valeur-en-dur | height: 1px",
+      "src/pages/exceptions.astro | valeur-en-dur | width: 1px",
+      "src/pages/exceptions.astro | valeur-en-dur | height: 1px"
+    ]
+  },
+  {
+    "raison": "Focus décalé de 2 px, règle d'accessibilité du projet. Aucun token de décalage.",
+    "ecarts": [
+      "src/styles/base.css | valeur-en-dur | outline-offset: 2px",
+      "src/components/app/CarteRegle.astro | valeur-en-dur | outline-offset: 2px",
+      "src/components/app/LigneDemande.astro | valeur-en-dur | outline-offset: 2px",
+      "src/pages/clients/index.astro | valeur-en-dur | outline-offset: 2px"
+    ]
+  },
+  {
+    "raison": "@media et @container n'acceptent pas var(). Ruptures propres à un écran ou à un conteneur précis.",
+    "ecarts": [
+      "src/components/app/NavigationApp.astro | valeur-en-dur | media: 359px",
+      "src/components/app/NavigationApp.astro | valeur-en-dur | media: 500px",
+      "src/pages/exceptions.astro | valeur-en-dur | media: 700px"
+    ]
+  },
+  {
+    "raison": "Attribut SVG : var() n'y est pas lu.",
+    "ecarts": [
+      "src/components/Badge.astro | valeur-en-dur | 14",
+      "src/components/Icone.astro | valeur-en-dur | 16",
+      "src/components/app/NavigationApp.astro | valeur-en-dur | 18",
+      "src/components/app/CarteChiffre.astro | valeur-en-dur | 24"
+    ]
+  },
+  {
+    "raison": "Balise meta : var() n'y est pas lu.",
+    "ecarts": ["src/layouts/App.astro | valeur-en-dur | #121516"]
+  },
+  {
+    "raison": "Hauteur de l'écran, et non une taille du design.",
+    "ecarts": [
+      "src/layouts/App.astro | valeur-en-dur | min-height: 100dvh",
+      "src/styles/app.css | valeur-en-dur | min-height: 100dvh"
+    ]
+  },
+  {
+    "raison": "Taille fluide ou plafond d'un texte, propre à un composant, qui reste borné par un token de texte.",
+    "ecarts": [
+      "src/components/app/CarteChiffre.astro | valeur-en-dur | font-size: 2.6vw",
+      "src/components/app/CarteChiffre.astro | valeur-en-dur | font-size: 18cqi",
+      "src/components/app/NavigationApp.astro | valeur-en-dur | font-size: 14px",
+      "src/components/app/NavigationApp.astro | valeur-en-dur | line-height: 18px"
+    ]
+  },
+  {
+    "raison": "Largeur de départ d'une boîte souple, ou mesure en caractères : propre à la mise en page de ce bloc.",
+    "ecarts": [
+      "src/components/app/BarreApp.astro | valeur-en-dur | flex: 400px",
+      "src/components/app/BlocRegle.astro | valeur-en-dur | flex: 200px",
+      "src/pages/regles.astro | valeur-en-dur | flex: 160px",
+      "src/pages/exceptions.astro | valeur-en-dur | max-width: 36ch"
+    ]
+  },
+  {
+    "raison": "Pulsation du squelette de chargement, seule animation en boucle de l'outil.",
+    "ecarts": [
+      "src/components/app/Squelette.astro | valeur-en-dur | animation: 1.6s",
+      "src/components/app/Squelette.astro | valeur-en-dur | animation: ease-in-out",
+      "src/components/app/Squelette.astro | valeur-en-dur | opacity: 0.5"
+    ]
+  },
+  {
+    "raison": "Position hors de l'écran du lien d'évitement, tant qu'il n'a pas le focus.",
+    "ecarts": ["src/styles/base.css | valeur-en-dur | top: -100px"]
+  }
+]

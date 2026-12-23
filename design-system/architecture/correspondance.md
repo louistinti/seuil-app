@@ -6,8 +6,8 @@ Fichier généré par `npm run ds:correspondance` à partir de `src/styles/token
 - 151 gardent leur nom.
 - 6 sont devenus l'alias, au niveau métier, d'un nom neutre du cœur (`success`, `danger`, `warning`).
 - 8 sont marqués dépréciés, et restent en place.
-- 3 tokens ont été ajoutés, en plus de ces 6 noms neutres : 174 en tout.
-- 36 tokens restent à ajouter.
+- 35 tokens ont été ajoutés, en plus de ces 6 noms neutres : 206 en tout.
+- 5 tokens restent à ajouter.
 
 Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 
@@ -53,17 +53,17 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--font-display` | `Urbanist, 'Helvetica Neue', Arial, sans-serif` |  | `font.display` | fontFamily | le même | conservé | 0 |
 | `--font-text` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `font.text` | fontFamily | le même | conservé | 2 |
 | `--font-mono` | `'Geist Mono', ui-monospace, Menlo, monospace` |  | `font.mono` | fontFamily | le même | conservé | 0 |
-| `--space-050` | `4px` |  | `space.050` | dimension | le même | conservé | 34 |
-| `--space-100` | `8px` |  | `space.100` | dimension | le même | conservé | 53 |
+| `--space-050` | `4px` |  | `space.050` | dimension | le même | conservé | 37 |
+| `--space-100` | `8px` |  | `space.100` | dimension | le même | conservé | 55 |
 | `--space-200` | `16px` |  | `space.200` | dimension | le même | conservé | 44 |
-| `--space-300` | `24px` |  | `space.300` | dimension | le même | conservé | 28 |
-| `--space-400` | `32px` |  | `space.400` | dimension | le même | conservé | 8 |
-| `--space-500` | `40px` |  | `space.500` | dimension | le même | conservé | 6 |
-| `--space-600` | `48px` |  | `space.600` | dimension | le même | conservé | 11 |
+| `--space-300` | `24px` |  | `space.300` | dimension | le même | conservé | 31 |
+| `--space-400` | `32px` |  | `space.400` | dimension | le même | conservé | 5 |
+| `--space-500` | `40px` |  | `space.500` | dimension | le même | conservé | 5 |
+| `--space-600` | `48px` |  | `space.600` | dimension | le même | conservé | 7 |
 | `--space-800` | `64px` |  | `space.800` | dimension | le même | conservé | 4 |
 | `--space-1000` | `80px` |  | `space.1000` | dimension | le même | conservé | 1 |
 | `--space-1200` | `96px` |  | `space.1200` | dimension | le même | conservé | 2 |
-| `--space-1600` | `128px` |  | `space.1600` | dimension | le même | conservé | 7 |
+| `--space-1600` | `128px` |  | `space.1600` | dimension | le même | conservé | 9 |
 | `--radius-sm` | `8px` |  | `radius.sm` | dimension | le même | conservé | 5 |
 | `--radius-md` | `12px` |  | `radius.md` | dimension | le même | conservé | 4 |
 | `--radius-lg` | `16px` |  | `radius.lg` | dimension | le même | conservé | 6 |
@@ -85,7 +85,7 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--color-bg-subtle` | `#E8EAEA` | `#2F3537` | `color.bg.subtle` | color | le même | conservé | 15 |
 | `--color-bg-glass` | `rgb(255 255 255 / 0.60)` | `rgb(255 255 255 / 0.08)` | `color.bg.glass` | color | le même | conservé | 10 |
 | `--color-text-primary` | `#121516` | `#F3F4F4` | `color.text.primary` | color | le même | conservé | 20 |
-| `--color-text-secondary` | `#565D60` | `#A0A7AA` | `color.text.secondary` | color | le même | conservé | 21 |
+| `--color-text-secondary` | `#565D60` | `#BFC4C6` | `color.text.secondary` | color | le même | conservé | 21 |
 | `--color-text-on-accent` | `#03212A` | `#03212A` | `color.text.on-accent` | color | le même | conservé | 2 |
 | `--color-border-default` | `#D9DCDD` | `#2F3537` | `color.border.default` | color | le même | conservé | 12 |
 | `--color-border-strong` | `#7A8285` | `#7A8285` | `color.border.strong` | color | le même | conservé | 9 |
@@ -148,13 +148,13 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--text-md-family` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `text.md.family` | fontFamily | le même | conservé | 2 |
 | `--text-md-weight` | `400` |  | `text.md.weight` | fontWeight | le même | conservé | 0 |
 | `--text-md-tracking` | `0` |  | `text.md.tracking` | number | le même | conservé | 0 |
-| `--text-sm-size` | `0.875rem` |  | `text.sm.size` | dimension | le même | conservé | 23 |
-| `--text-sm-line` | `1.25rem` |  | `text.sm.line` | dimension | le même | conservé | 22 |
+| `--text-sm-size` | `0.875rem` |  | `text.sm.size` | dimension | le même | conservé | 27 |
+| `--text-sm-line` | `1.25rem` |  | `text.sm.line` | dimension | le même | conservé | 26 |
 | `--text-sm-family` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `text.sm.family` | fontFamily | le même | conservé | 0 |
 | `--text-sm-weight` | `400` |  | `text.sm.weight` | fontWeight | le même | conservé | 3 |
 | `--text-sm-tracking` | `0` |  | `text.sm.tracking` | number | le même | conservé | 0 |
-| `--text-xs-size` | `0.75rem` |  | `text.xs.size` | dimension | le même | conservé | 15 |
-| `--text-xs-line` | `1rem` |  | `text.xs.line` | dimension | le même | conservé | 15 |
+| `--text-xs-size` | `0.75rem` |  | `text.xs.size` | dimension | le même | conservé | 11 |
+| `--text-xs-line` | `1rem` |  | `text.xs.line` | dimension | le même | conservé | 11 |
 | `--text-xs-family` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `text.xs.family` | fontFamily | le même | conservé | 0 |
 | `--text-xs-weight` | `500` |  | `text.xs.weight` | fontWeight | le même | conservé | 1 |
 | `--text-xs-tracking` | `0` |  | `text.xs.tracking` | number | le même | conservé | 0 |
@@ -182,8 +182,8 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--grid-mobile-viewport` | `390px` |  | `grid.mobile.viewport` | dimension | le même | déprécié : sans usage, largeur de maquette | 0 |
 | `--grid-mobile-columns` | `4` |  | `grid.mobile.columns` | number | le même | déprécié : sans usage, décrit la maquette et non le site | 0 |
 | `--grid-mobile-gutter` | `16px` |  | `grid.mobile.gutter` | dimension | le même | déprécié : sans usage, égal à --space-200 | 0 |
-| `--grid-mobile-margin` | `16px` |  | `grid.mobile.margin` | dimension | le même | conservé | 4 |
-| `--target-min` | `44px` |  | `target.min` | dimension | le même | conservé | 10 |
+| `--grid-mobile-margin` | `16px` |  | `grid.mobile.margin` | dimension | le même | conservé | 7 |
+| `--target-min` | `44px` |  | `target.min` | dimension | le même | conservé | 11 |
 
 ## Couche composant
 
@@ -198,23 +198,15 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--size-row-header` | sémantique | dimension | `40px` | en-tête de tableau |
 | `--size-row-static` | sémantique | dimension | `48px` | ligne de tableau qu'on lit |
 | `--size-row-interactive` | sémantique | dimension | `56px` | ligne de tableau qu'on ouvre, en minimum |
-
-## Tokens à ajouter
-
-| Nom | Couche | Type | Valeur | Remplace |
-|---|---|---|---|---|
-| `--space-150` | primitive | dimension | `12px` | dérivé local de base.css, même nom |
-| `--space-250` | primitive | dimension | `20px` | dérivé local de base.css, même nom |
-| `--space-350` | primitive | dimension | `28px` | dérivé local de base.css, même nom |
+| `--color-gauge-danger` | composant | color | `#B3261E` | remplissage de la jauge au-delà de la limite |
+| `--space-150` | primitive | dimension | `12px` | 12 px des maquettes, avant dérivé de base.css |
+| `--space-250` | primitive | dimension | `20px` | 20 px des maquettes, avant dérivé de base.css |
+| `--space-350` | primitive | dimension | `28px` | 28 px des maquettes, avant dérivé de base.css |
 | `--weight-regular` | primitive | fontWeight | `400` | `font-weight: 400` |
 | `--weight-medium` | primitive | fontWeight | `500` | `font-weight: 500` |
 | `--weight-semibold` | primitive | fontWeight | `600` | `font-weight: 600` |
 | `--border-thin` | primitive | dimension | `1px` | bordures et filets de 1 px |
 | `--border-thick` | primitive | dimension | `2px` | focus, erreur, filet d'étape |
-| `--duration-fast` | primitive | duration | `150ms` | `0.15s` |
-| `--duration-base` | primitive | duration | `200ms` | `0.2s` |
-| `--duration-slow` | primitive | duration | `250ms` | `0.25s` |
-| `--easing-standard` | primitive | cubicBezier | `cubic-bezier(0.25, 0.1, 0.25, 1)` | `ease`, qui vaut exactement cette courbe |
 | `--alpha-white-08` | primitive | color | `rgb(255 255 255 / 0.08)` | fond de verre, produit |
 | `--alpha-white-14` | primitive | color | `rgb(255 255 255 / 0.14)` | bordure de verre, produit |
 | `--alpha-white-60` | primitive | color | `rgb(255 255 255 / 0.60)` | fond de verre, clair |
@@ -223,19 +215,28 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--alpha-green-300-14` | primitive | color | `rgb(95 224 168 / 0.14)` | fond de badge, produit |
 | `--alpha-red-300-14` | primitive | color | `rgb(255 138 128 / 0.14)` | fond de badge, produit |
 | `--alpha-amber-300-14` | primitive | color | `rgb(245 196 81 / 0.14)` | fond de badge, produit |
-| `--color-bg-inverse` | sémantique | color | clair `{neutral.900}`, produit `{neutral.50}` | `--neutral-900` de la navigation, fond des chips choisis |
-| `--color-text-inverse` | sémantique | color | clair `{neutral.50}`, produit `{neutral.900}` | `--neutral-50` de la navigation, texte des chips choisis |
-| `--size-control-2xs` | sémantique | dimension | `24px` | Étiquette, pastille d'étape |
-| `--size-control-xs` | sémantique | dimension | `28px` | Badge |
-| `--size-control-sm` | sémantique | dimension | `32px` | Badge et bloc de règle du rédacteur |
-| `--size-control-md` | sémantique | dimension | `40px` | lien de navigation, bouton compact |
-| `--size-control-lg` | sémantique | dimension | `48px` | Bouton, Champ |
-| `--size-control-xl` | sémantique | dimension | `56px` | pilule de navigation |
-| `--size-icon-sm` | sémantique | dimension | `14px` | icône de badge et d'erreur |
+| `--color-bg-inverse` | sémantique | color | `#121516` | fond inversé, aucun composant ne le lit encore |
+| `--color-text-inverse` | sémantique | color | `#F3F4F4` | texte sur fond inversé, aucun composant ne le lit encore |
+| `--size-control-2xs` | sémantique | dimension | `24px` | Étiquette, badge de priorité |
+| `--size-control-xs` | sémantique | dimension | `28px` | badge d'état |
+| `--size-control-sm` | sémantique | dimension | `32px` | bloc de règle modifiable et son bouton de retrait |
+| `--size-control-md` | sémantique | dimension | `40px` | bouton compact, sur desktop |
+| `--size-control-lg` | sémantique | dimension | `48px` | bouton, champ de recherche, lien de navigation |
+| `--size-control-xl` | sémantique | dimension | `56px` | grande commande, aucun composant ne le lit encore |
+| `--size-icon-sm` | sémantique | dimension | `14px` | icône de badge |
 | `--size-icon-md` | sémantique | dimension | `16px` | icône courante |
-| `--size-icon-lg` | sémantique | dimension | `20px` | icône de bouton rond |
-| `--measure-title` | sémantique | dimension | `880px` | `--mesure-titre` de base.css, gardé en alias |
-| `--measure-text` | sémantique | dimension | `640px` | `--mesure-texte` de base.css, gardé en alias |
-| `--tracking-caps` | sémantique | number | `0.08em` | `--tracking-capitales` de base.css, gardé en alias |
+| `--size-icon-lg` | sémantique | dimension | `20px` | grande icône, aucun composant ne la lit encore |
+| `--measure-title` | sémantique | dimension | `880px` | largeur maximale d'un titre |
+| `--measure-text` | sémantique | dimension | `640px` | largeur maximale d'un texte courant |
 | `--layer-menu` | sémantique | number | `5` | `z-index` du menu mobile |
-| `--layer-floating` | sémantique | number | `10` | `z-index` du lien d'évitement et du bouton « revenir en haut » |
+| `--layer-floating` | sémantique | number | `10` | `z-index` du lien d'évitement |
+
+## Tokens à ajouter
+
+| Nom | Couche | Type | Valeur | Remplace |
+|---|---|---|---|---|
+| `--duration-fast` | primitive | duration | `150ms` | `0.15s` |
+| `--duration-base` | primitive | duration | `200ms` | `0.2s` |
+| `--duration-slow` | primitive | duration | `250ms` | `0.25s` |
+| `--easing-standard` | primitive | cubicBezier | `cubic-bezier(0.25, 0.1, 0.25, 1)` | `ease`, qui vaut exactement cette courbe |
+| `--tracking-caps` | sémantique | number | `0.08em` | interlettrage des capitales |

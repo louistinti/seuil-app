@@ -392,7 +392,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   }
 
   .lignes :global(li + li) {
-    border-top: 1px solid var(--color-border-default);
+    border-top: var(--border-thin) solid var(--color-border-default);
   }
 
   .lignes :global(.badge) {
@@ -406,7 +406,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
   .lignes :global(.client) {
     font-size: var(--text-sm-size);
     line-height: var(--text-sm-line);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
 
   .lignes :global(.second) {
@@ -421,7 +421,7 @@ const minuscule = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
   strong {
     color: var(--color-text-primary);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
 
   /* Même orange que le rappel « Avec les règles en place » : on voit que la phrase vient de changer. */

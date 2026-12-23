@@ -38,18 +38,28 @@
   --amber-300: #F5C451;
   --amber-500: #C98A0A;
   --amber-700: #8A5A00;
+  --alpha-white-08: rgb(255 255 255 / 0.08);
+  --alpha-white-14: rgb(255 255 255 / 0.14);
+  --alpha-white-60: rgb(255 255 255 / 0.60);
+  --alpha-white-80: rgb(255 255 255 / 0.80);
+  --alpha-neutral-900-92: rgb(18 21 22 / 0.92);
+  --alpha-green-300-14: rgb(95 224 168 / 0.14);
+  --alpha-red-300-14: rgb(255 138 128 / 0.14);
+  --alpha-amber-300-14: rgb(245 196 81 / 0.14);
 
   /* Sémantiques, site clair */
   --color-bg-page: var(--neutral-50);
   --color-bg-surface: var(--neutral-0);
   --color-bg-subtle: var(--neutral-100);
-  --color-bg-glass: rgb(255 255 255 / 0.60);
+  --color-bg-glass: var(--alpha-white-60);
+  --color-bg-inverse: var(--neutral-900);
   --color-text-primary: var(--neutral-900);
   --color-text-secondary: var(--neutral-600);
   --color-text-on-accent: var(--cyan-950);
+  --color-text-inverse: var(--neutral-50);
   --color-border-default: var(--neutral-200);
   --color-border-strong: var(--neutral-500);
-  --color-border-glass: rgb(255 255 255 / 0.80);
+  --color-border-glass: var(--alpha-white-80);
   --color-accent-default: var(--cyan-500);
   --color-accent-hover: var(--cyan-600);
   --color-accent-text: var(--cyan-800);
@@ -151,8 +161,11 @@
   /* Espacements, base 8 avec demi-pas de 4 */
   --space-050: 4px;
   --space-100: 8px;
+  --space-150: 12px;
   --space-200: 16px;
+  --space-250: 20px;
   --space-300: 24px;
+  --space-350: 28px;
   --space-400: 32px;
   --space-500: 40px;
   --space-600: 48px;
@@ -176,10 +189,32 @@
   --blur-glass: 24px;
   --blur-halo: 40px;
 
-  /* Tailles : lignes de tableau */
+  /* Traits, graisses et mouvement */
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Tailles : lignes, contrôles, icônes et mesures de texte */
   --size-row-header: 40px;
   --size-row-static: 48px;
   --size-row-interactive: 56px;
+  --size-control-2xs: 24px;
+  --size-control-xs: 28px;
+  --size-control-sm: 32px;
+  --size-control-md: 40px;
+  --size-control-lg: 48px;
+  --size-control-xl: 56px;
+  --size-icon-sm: 14px;
+  --size-icon-md: 16px;
+  --size-icon-lg: 20px;
+  --measure-title: 880px;
+  --measure-text: 640px;
+
+  /* Interlettrage et plans */
+  --layer-menu: 5;
+  --layer-floating: 10;
 
   /* Grille */
   --grid-desktop-viewport: 1440px;
@@ -199,13 +234,15 @@
   --color-bg-page: var(--neutral-900);
   --color-bg-surface: var(--neutral-800);
   --color-bg-subtle: var(--neutral-700);
-  --color-bg-glass: rgb(255 255 255 / 0.08);
+  --color-bg-glass: var(--alpha-white-08);
+  --color-bg-inverse: var(--neutral-50);
   --color-text-primary: var(--neutral-50);
   --color-text-secondary: var(--neutral-300);
   --color-text-on-accent: var(--cyan-950);
+  --color-text-inverse: var(--neutral-900);
   --color-border-default: var(--neutral-700);
   --color-border-strong: var(--neutral-500);
-  --color-border-glass: rgb(255 255 255 / 0.14);
+  --color-border-glass: var(--alpha-white-14);
   --color-accent-default: var(--cyan-300);
   --color-accent-hover: var(--cyan-200);
   --color-accent-text: var(--cyan-300);
@@ -213,11 +250,11 @@
   --color-gauge-danger: var(--red-300);
   --color-focus-ring: var(--neutral-0);
   --color-state-success-text: var(--green-300);
-  --color-state-success-bg: rgb(95 224 168 / 0.14);
+  --color-state-success-bg: var(--alpha-green-300-14);
   --color-state-danger-text: var(--red-300);
-  --color-state-danger-bg: rgb(255 138 128 / 0.14);
+  --color-state-danger-bg: var(--alpha-red-300-14);
   --color-state-warning-text: var(--amber-300);
-  --color-state-warning-bg: rgb(245 196 81 / 0.14);
+  --color-state-warning-bg: var(--alpha-amber-300-14);
   --color-state-accepted-text: var(--color-state-success-text);
   --color-state-accepted-bg: var(--color-state-success-bg);
   --color-state-refused-text: var(--color-state-danger-text);

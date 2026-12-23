@@ -19,6 +19,16 @@ export function compter(erreurs: Pick<Erreur, 'fichier' | 'regle' | 'trouve'>[])
   return Object.fromEntries(Object.entries(n).sort(([a], [b]) => (a < b ? -1 : 1)));
 }
 
+/** Les écarts admis, groupés par raison. Les autres écarts connus sont à reprendre. */
+export interface Exception { raison: string; ecarts: string[] }
+
+/** Partage les écarts en ceux qui ont une raison écrite et ceux qui restent à reprendre. */
+export function partager(actuels: Ecarts, exceptions: Exception[]): { admis: number; aReprendre: string[] } {
+  const admises = new Set(exceptions.flatMap((e) => e.ecarts));
+  const cles = Object.keys(actuels);
+  return { admis: cles.filter((c) => admises.has(c)).reduce((s, c) => s + actuels[c], 0), aReprendre: cles.filter((c) => !admises.has(c)) };
+}
+
 /** Écarts présents plus souvent dans `actuels` que dans `reference`. */
 export const enPlus = (actuels: Ecarts, reference: Ecarts): string[] => Object.keys(actuels).filter((c) => actuels[c] > (reference[c] ?? 0));
 
@@ -34,6 +44,9 @@ if (import.meta.main) {
     const corriges = enPlus(reference, actuels);
     console.log(`${total(actuels)} écarts, dont ${nouveaux.length} nouveau${nouveaux.length > 1 ? 'x' : ''}.`);
     for (const c of nouveaux) console.log(`  nouveau : ${c}`);
+    const { admis, aReprendre } = partager(actuels, JSON.parse(readFileSync(join(import.meta.dirname, 'exceptions.json'), 'utf8')));
+    console.log(`${admis} admis, avec leur raison dans exceptions.json. ${total(actuels) - admis} à reprendre.`);
+    for (const c of aReprendre) console.log(`  à reprendre : ${c}`);
     if (corriges.length) console.log(`${corriges.length} corrigé${corriges.length > 1 ? 's' : ''} : lancer npm run ds:ecarts -- --maj.`);
     if (nouveaux.length) process.exitCode = 1;
   }

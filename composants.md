@@ -31,6 +31,12 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-text-primary`, `--radius-full`, `--text-sm-*`. Sélectionné : fond `--color-text-primary`, texte `--color-bg-page`.
 - **Sections.** hero (dans le simulateur). Même composant pour les filtres de la file des exceptions.
 
+### Icône
+- **Variantes.** Tracés de `src/lib/icones.ts`, dessinés sur une grille de 16 : en trait, sauf « alerte », pleine. 16 px par défaut, 14 px dans un badge, 18 px dans la navigation, 24 px pour une alerte sur une Carte de chiffre.
+- **États.** Défaut : dessiné. Non interactive : survol, focus, désactivé, erreur sans objet.
+- **Tokens.** Aucun dans le composant : la couleur est celle du texte voisin (`currentColor`). La taille est un attribut du SVG, que `var()` ne peut pas porter.
+- **Règle d'usage.** Toujours décorative (`aria-hidden`) : le sens est porté par le texte voisin, ou par le nom du bouton qui la contient. Côté script, `svgIcone()` donne le même SVG.
+
 ## Saisie
 
 ### Champ texte et liste déroulante
@@ -74,6 +80,13 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 - **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--blur-glass`, `--shadow-md`, `--radius-xl`, `--figure-lg-*`, `--text-sm-*`, `--color-text-primary`, `--color-text-secondary`, `--space-300`.
 - **Texte agrandi.** Sur mobile, le montant grandit avec le texte, mais jamais au-delà de la largeur de la carte : il reste entier, sur une ligne.
 - **Sections.** bloc fonctionnalité.
+
+### Liste de faits
+- **Variantes.** Une seule : libellé à gauche, valeur à droite, un filet entre les lignes. Un titre facultatif nomme la liste pour les lecteurs d'écran, sans s'afficher.
+- **États.** Défaut : dessiné. Non interactive.
+- **Tokens.** `--color-text-secondary` pour le libellé, `--color-border-default` et `--border-thin` pour le filet, `--text-sm-*`, `--figure-sm-weight` pour la valeur, `--space-100`, `--space-200`.
+- **Règle d'usage.** Des faits courts, à lire. Une liste qu'on trie ou qu'on ouvre est un Tableau.
+- **Écrans.** Panneau de demande, fiche client, règles.
 
 ### Jauge
 - **Variantes.** Une seule, 8 px de haut. Toujours accompagnée de sa valeur en texte, y compris après un accord : la commande acceptée (« + X € acceptés, non facturés ») s'écrit sur sa propre ligne, en plus.

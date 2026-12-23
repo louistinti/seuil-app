@@ -29,7 +29,7 @@ const { lien, variante = 'principal', pleineLargeurMobile = variante === 'princi
     justify-content: center;
     gap: var(--space-100);
     /* Hauteur minimale, et non fixe : avec le texte agrandi dans le navigateur, un libellé long passe à la ligne dans le bouton. */
-    min-height: 48px;
+    min-height: var(--size-control-lg);
     padding: 0 var(--space-300);
     border: 0;
     border-radius: var(--radius-full);
@@ -45,7 +45,7 @@ const { lien, variante = 'principal', pleineLargeurMobile = variante === 'princi
   .bouton--principal {
     background: var(--color-accent-default);
     color: var(--color-text-on-accent);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
   }
 
   .bouton--principal:hover {
@@ -70,9 +70,9 @@ const { lien, variante = 'principal', pleineLargeurMobile = variante === 'princi
   /* Secondaire à contour. Survol à dériver : --color-bg-subtle. */
   .bouton--secondaire {
     background: transparent;
-    border: 1px solid var(--color-border-strong);
+    border: var(--border-thin) solid var(--color-border-strong);
     color: var(--color-text-primary);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
 
   .bouton--secondaire:hover {
