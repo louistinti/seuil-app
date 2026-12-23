@@ -36,7 +36,7 @@ const { id } = Astro.props;
   label {
     font-size: var(--text-sm-size);
     line-height: var(--text-sm-line);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
 
   textarea {
@@ -44,7 +44,7 @@ const { id } = Astro.props;
     min-height: var(--space-1200);
     padding: var(--space-150) var(--space-200);
     border-radius: var(--radius-md);
-    border: 1px solid var(--color-border-strong);
+    border: var(--border-thin) solid var(--color-border-strong);
     background: var(--color-bg-subtle);
     color: var(--color-text-primary);
     font: inherit;
@@ -56,7 +56,7 @@ const { id } = Astro.props;
   }
 
   textarea[aria-invalid='true'] {
-    border: 2px solid var(--color-state-danger-text);
+    border: var(--border-thick) solid var(--color-state-danger-text);
   }
 
   .erreur-motif {

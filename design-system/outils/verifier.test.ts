@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -50,6 +50,27 @@ describe('échantillon dont la réponse est connue', () => {
     for (const e of erreurs) expect(Boolean(e.note), `ligne ${e.ligne}`).toBe(e.utiliser.length !== 1);
     expect(erreurs.find((e) => e.ligne === 13)!.note).toContain('--space-600');
     expect(erreurs.find((e) => e.ligne === 18)!.note).toMatch(/--color-bg-page.*produit/);
+  });
+
+  it('propose les traits et graisses quand le thème les déclare, et cite les plans et tailles sans les imposer', async () => {
+    const copie = mkdtempSync(join(tmpdir(), 'ds-'));
+    try {
+      cpSync(ECHANTILLON, copie, { recursive: true });
+      const tokens = join(copie, 'src/styles/tokens.css');
+      writeFileSync(tokens, readFileSync(tokens, 'utf8').replace(':root {', ':root {\n  --border-thin: 1px;\n  --layer-floating: 10;\n  --weight-semibold: 600;\n  --size-control-lg: 48px;'));
+      writeFileSync(join(copie, 'src/components/Nouveaux.astro'), '<style>\n  .a { border-top: 1px solid var(--color-text-primary); }\n  .b { z-index: 10; }\n  .c { font-weight: 600; }\n  .d { height: 48px; }\n</style>\n');
+      const { erreurs } = await verifier(copie, ['src/components/Nouveaux.astro']);
+      expect(erreurs.map((e) => [e.trouve, e.utiliser])).toEqual([
+        ['border-top: 1px', ['--border-thin']],
+        ['z-index: 10', []],
+        ['font-weight: 600', ['--weight-semibold']],
+        ['height: 48px', []],
+      ]);
+      expect(erreurs[1].note).toContain('--layer-floating');
+      expect(erreurs.at(-1)!.note).toContain('--size-control-lg');
+    } finally {
+      rmSync(copie, { recursive: true, force: true });
+    }
   });
 
   it('admet les ruptures documentées et les compte', async () => {
@@ -110,6 +131,6 @@ it('rapporte toutes les valeurs en dur et primitives de l\'inventaire du site, r
   const declares = new Set(inv.tokens.map((t) => t.nom));
   for (const nom of erreurs.flatMap((e) => e.utiliser)) {
     expect(declares.has(nom), nom).toBe(true);
-    expect(nom).not.toMatch(/^--(neutral|cyan|green|red|amber|grid|halo)-/);
+    expect(nom).not.toMatch(/^--(neutral|cyan|green|red|amber|alpha|grid|halo)-/);
   }
 });

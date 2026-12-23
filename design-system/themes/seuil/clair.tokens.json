@@ -5,17 +5,19 @@
       "page": { "$value": "{neutral.50}", "$description": "Fond de la page." },
       "surface": { "$value": "{neutral.0}" },
       "subtle": { "$value": "{neutral.100}" },
-      "glass": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.6, "hex": "#FFFFFF" } }
+      "glass": { "$value": "{alpha.white-60}" },
+      "inverse": { "$value": "{neutral.900}", "$description": "Fond inversé. Aucun composant ne le lit encore." }
     },
     "text": {
       "primary": { "$value": "{neutral.900}" },
       "secondary": { "$value": "{neutral.600}" },
-      "on-accent": { "$value": "{cyan.950}" }
+      "on-accent": { "$value": "{cyan.950}" },
+      "inverse": { "$value": "{neutral.50}", "$description": "Texte sur le fond inversé." }
     },
     "border": {
       "default": { "$value": "{neutral.200}" },
       "strong": { "$value": "{neutral.500}" },
-      "glass": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.8, "hex": "#FFFFFF" } }
+      "glass": { "$value": "{alpha.white-80}" }
     },
     "accent": {
       "default": { "$value": "{cyan.500}" },

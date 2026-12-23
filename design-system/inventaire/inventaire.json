@@ -42,7 +42,7 @@
    "valeurs": {
     "clair": "#BFC4C6"
    },
-   "statut": "jamais utilisé",
+   "statut": "par alias",
    "usages": 0
   },
   {
@@ -51,7 +51,7 @@
    "valeurs": {
     "clair": "#A0A7AA"
    },
-   "statut": "par alias",
+   "statut": "jamais utilisé",
    "usages": 0
   },
   {
@@ -316,6 +316,78 @@
    "usages": 0
   },
   {
+   "nom": "--alpha-white-08",
+   "famille": "primitive couleur",
+   "valeurs": {
+    "clair": "rgb(255 255 255 / 0.08)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--alpha-white-14",
+   "famille": "primitive couleur",
+   "valeurs": {
+    "clair": "rgb(255 255 255 / 0.14)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--alpha-white-60",
+   "famille": "primitive couleur",
+   "valeurs": {
+    "clair": "rgb(255 255 255 / 0.60)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--alpha-white-80",
+   "famille": "primitive couleur",
+   "valeurs": {
+    "clair": "rgb(255 255 255 / 0.80)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--alpha-neutral-900-92",
+   "famille": "primitive couleur",
+   "valeurs": {
+    "clair": "rgb(18 21 22 / 0.92)"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--alpha-green-300-14",
+   "famille": "primitive couleur",
+   "valeurs": {
+    "clair": "rgb(95 224 168 / 0.14)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--alpha-red-300-14",
+   "famille": "primitive couleur",
+   "valeurs": {
+    "clair": "rgb(255 138 128 / 0.14)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
+   "nom": "--alpha-amber-300-14",
+   "famille": "primitive couleur",
+   "valeurs": {
+    "clair": "rgb(245 196 81 / 0.14)"
+   },
+   "statut": "par alias",
+   "usages": 0
+  },
+  {
    "nom": "--color-bg-page",
    "famille": "sémantique couleur",
    "valeurs": {
@@ -323,7 +395,7 @@
     "produit": "var(--neutral-900)"
    },
    "statut": "utilisé",
-   "usages": 6
+   "usages": 7
   },
   {
    "nom": "--color-bg-surface",
@@ -333,7 +405,7 @@
     "produit": "var(--neutral-800)"
    },
    "statut": "utilisé",
-   "usages": 2
+   "usages": 7
   },
   {
    "nom": "--color-bg-subtle",
@@ -343,17 +415,27 @@
     "produit": "var(--neutral-700)"
    },
    "statut": "utilisé",
-   "usages": 13
+   "usages": 15
   },
   {
    "nom": "--color-bg-glass",
    "famille": "sémantique couleur",
    "valeurs": {
-    "clair": "rgb(255 255 255 / 0.60)",
-    "produit": "rgb(255 255 255 / 0.08)"
+    "clair": "var(--alpha-white-60)",
+    "produit": "var(--alpha-white-08)"
    },
    "statut": "utilisé",
-   "usages": 9
+   "usages": 10
+  },
+  {
+   "nom": "--color-bg-inverse",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--neutral-900)",
+    "produit": "var(--neutral-50)"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
   },
   {
    "nom": "--color-text-primary",
@@ -363,17 +445,17 @@
     "produit": "var(--neutral-50)"
    },
    "statut": "utilisé",
-   "usages": 19
+   "usages": 20
   },
   {
    "nom": "--color-text-secondary",
    "famille": "sémantique couleur",
    "valeurs": {
     "clair": "var(--neutral-600)",
-    "produit": "var(--neutral-400)"
+    "produit": "var(--neutral-300)"
    },
    "statut": "utilisé",
-   "usages": 20
+   "usages": 21
   },
   {
    "nom": "--color-text-on-accent",
@@ -384,6 +466,16 @@
    },
    "statut": "utilisé",
    "usages": 2
+  },
+  {
+   "nom": "--color-text-inverse",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--neutral-50)",
+    "produit": "var(--neutral-900)"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
   },
   {
    "nom": "--color-border-default",
@@ -403,14 +495,14 @@
     "produit": "var(--neutral-500)"
    },
    "statut": "utilisé",
-   "usages": 8
+   "usages": 9
   },
   {
    "nom": "--color-border-glass",
    "famille": "sémantique couleur",
    "valeurs": {
-    "clair": "rgb(255 255 255 / 0.80)",
-    "produit": "rgb(255 255 255 / 0.14)"
+    "clair": "var(--alpha-white-80)",
+    "produit": "var(--alpha-white-14)"
    },
    "statut": "utilisé",
    "usages": 7
@@ -456,6 +548,16 @@
    "usages": 2
   },
   {
+   "nom": "--color-gauge-danger",
+   "famille": "sémantique couleur",
+   "valeurs": {
+    "clair": "var(--red-700)",
+    "produit": "var(--red-300)"
+   },
+   "statut": "utilisé",
+   "usages": 1
+  },
+  {
    "nom": "--color-focus-ring",
    "famille": "sémantique couleur",
    "valeurs": {
@@ -463,7 +565,7 @@
     "produit": "var(--neutral-0)"
    },
    "statut": "utilisé",
-   "usages": 4
+   "usages": 5
   },
   {
    "nom": "--color-state-success-text",
@@ -473,17 +575,17 @@
     "produit": "var(--green-300)"
    },
    "statut": "utilisé",
-   "usages": 1
+   "usages": 4
   },
   {
    "nom": "--color-state-success-bg",
    "famille": "sémantique couleur",
    "valeurs": {
     "clair": "var(--green-100)",
-    "produit": "rgb(95 224 168 / 0.14)"
+    "produit": "var(--alpha-green-300-14)"
    },
-   "statut": "par alias",
-   "usages": 0
+   "statut": "utilisé",
+   "usages": 2
   },
   {
    "nom": "--color-state-danger-text",
@@ -493,17 +595,17 @@
     "produit": "var(--red-300)"
    },
    "statut": "utilisé",
-   "usages": 5
+   "usages": 11
   },
   {
    "nom": "--color-state-danger-bg",
    "famille": "sémantique couleur",
    "valeurs": {
     "clair": "var(--red-100)",
-    "produit": "rgb(255 138 128 / 0.14)"
+    "produit": "var(--alpha-red-300-14)"
    },
-   "statut": "par alias",
-   "usages": 0
+   "statut": "utilisé",
+   "usages": 2
   },
   {
    "nom": "--color-state-warning-text",
@@ -513,17 +615,17 @@
     "produit": "var(--amber-300)"
    },
    "statut": "utilisé",
-   "usages": 1
+   "usages": 7
   },
   {
    "nom": "--color-state-warning-bg",
    "famille": "sémantique couleur",
    "valeurs": {
     "clair": "var(--amber-100)",
-    "produit": "rgb(245 196 81 / 0.14)"
+    "produit": "var(--alpha-amber-300-14)"
    },
-   "statut": "par alias",
-   "usages": 0
+   "statut": "utilisé",
+   "usages": 2
   },
   {
    "nom": "--color-state-accepted-text",
@@ -646,7 +748,7 @@
    "nom": "--display-xl-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "80px"
+    "clair": "5rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -655,7 +757,7 @@
    "nom": "--display-xl-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "88px"
+    "clair": "5.5rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -691,7 +793,7 @@
    "nom": "--display-lg-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "72px"
+    "clair": "4.5rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -700,7 +802,7 @@
    "nom": "--display-lg-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "80px"
+    "clair": "5rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -736,7 +838,7 @@
    "nom": "--display-md-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "56px"
+    "clair": "3.5rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -745,7 +847,7 @@
    "nom": "--display-md-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "64px"
+    "clair": "4rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -781,7 +883,7 @@
    "nom": "--title-xl-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "48px"
+    "clair": "3rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -790,7 +892,7 @@
    "nom": "--title-xl-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "56px"
+    "clair": "3.5rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -826,7 +928,7 @@
    "nom": "--title-lg-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "40px"
+    "clair": "2.5rem"
    },
    "statut": "utilisé",
    "usages": 1
@@ -835,7 +937,7 @@
    "nom": "--title-lg-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "48px"
+    "clair": "3rem"
    },
    "statut": "utilisé",
    "usages": 1
@@ -871,7 +973,7 @@
    "nom": "--title-md-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "32px"
+    "clair": "2rem"
    },
    "statut": "utilisé",
    "usages": 2
@@ -880,7 +982,7 @@
    "nom": "--title-md-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "40px"
+    "clair": "2.5rem"
    },
    "statut": "utilisé",
    "usages": 2
@@ -916,19 +1018,19 @@
    "nom": "--title-sm-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "24px"
+    "clair": "1.5rem"
    },
    "statut": "utilisé",
-   "usages": 2
+   "usages": 3
   },
   {
    "nom": "--title-sm-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "32px"
+    "clair": "2rem"
    },
    "statut": "utilisé",
-   "usages": 2
+   "usages": 3
   },
   {
    "nom": "--title-sm-family",
@@ -937,7 +1039,7 @@
     "clair": "var(--font-display)"
    },
    "statut": "utilisé",
-   "usages": 2
+   "usages": 3
   },
   {
    "nom": "--title-sm-weight",
@@ -946,7 +1048,7 @@
     "clair": "600"
    },
    "statut": "utilisé",
-   "usages": 2
+   "usages": 4
   },
   {
    "nom": "--title-sm-tracking",
@@ -954,14 +1056,14 @@
    "valeurs": {
     "clair": "0"
    },
-   "statut": "jamais utilisé",
-   "usages": 0
+   "statut": "utilisé",
+   "usages": 1
   },
   {
    "nom": "--text-lg-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "20px"
+    "clair": "1.25rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -970,7 +1072,7 @@
    "nom": "--text-lg-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "28px"
+    "clair": "1.75rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -1006,19 +1108,19 @@
    "nom": "--text-md-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "16px"
+    "clair": "1rem"
    },
    "statut": "utilisé",
-   "usages": 7
+   "usages": 10
   },
   {
    "nom": "--text-md-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "24px"
+    "clair": "1.5rem"
    },
    "statut": "utilisé",
-   "usages": 8
+   "usages": 11
   },
   {
    "nom": "--text-md-family",
@@ -1051,19 +1153,19 @@
    "nom": "--text-sm-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "14px"
+    "clair": "0.875rem"
    },
    "statut": "utilisé",
-   "usages": 22
+   "usages": 27
   },
   {
    "nom": "--text-sm-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "20px"
+    "clair": "1.25rem"
    },
    "statut": "utilisé",
-   "usages": 21
+   "usages": 26
   },
   {
    "nom": "--text-sm-family",
@@ -1096,19 +1198,19 @@
    "nom": "--text-xs-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "12px"
+    "clair": "0.75rem"
    },
    "statut": "utilisé",
-   "usages": 14
+   "usages": 11
   },
   {
    "nom": "--text-xs-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "16px"
+    "clair": "1rem"
    },
    "statut": "utilisé",
-   "usages": 14
+   "usages": 11
   },
   {
    "nom": "--text-xs-family",
@@ -1141,7 +1243,7 @@
    "nom": "--figure-lg-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "40px"
+    "clair": "2.5rem"
    },
    "statut": "utilisé",
    "usages": 2
@@ -1150,7 +1252,7 @@
    "nom": "--figure-lg-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "48px"
+    "clair": "3rem"
    },
    "statut": "utilisé",
    "usages": 1
@@ -1186,7 +1288,7 @@
    "nom": "--figure-md-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "24px"
+    "clair": "1.5rem"
    },
    "statut": "utilisé",
    "usages": 2
@@ -1195,7 +1297,7 @@
    "nom": "--figure-md-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "32px"
+    "clair": "2rem"
    },
    "statut": "utilisé",
    "usages": 1
@@ -1231,7 +1333,7 @@
    "nom": "--figure-sm-size",
    "famille": "typographie",
    "valeurs": {
-    "clair": "14px"
+    "clair": "0.875rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -1240,7 +1342,7 @@
    "nom": "--figure-sm-line",
    "famille": "typographie",
    "valeurs": {
-    "clair": "20px"
+    "clair": "1.25rem"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -1288,7 +1390,7 @@
     "clair": "4px"
    },
    "statut": "utilisé",
-   "usages": 28
+   "usages": 37
   },
   {
    "nom": "--space-100",
@@ -1297,7 +1399,16 @@
     "clair": "8px"
    },
    "statut": "utilisé",
-   "usages": 49
+   "usages": 55
+  },
+  {
+   "nom": "--space-150",
+   "famille": "primitive",
+   "valeurs": {
+    "clair": "12px"
+   },
+   "statut": "utilisé",
+   "usages": 23
   },
   {
    "nom": "--space-200",
@@ -1306,7 +1417,16 @@
     "clair": "16px"
    },
    "statut": "utilisé",
-   "usages": 42
+   "usages": 44
+  },
+  {
+   "nom": "--space-250",
+   "famille": "primitive",
+   "valeurs": {
+    "clair": "20px"
+   },
+   "statut": "utilisé",
+   "usages": 1
   },
   {
    "nom": "--space-300",
@@ -1315,7 +1435,16 @@
     "clair": "24px"
    },
    "statut": "utilisé",
-   "usages": 27
+   "usages": 31
+  },
+  {
+   "nom": "--space-350",
+   "famille": "primitive",
+   "valeurs": {
+    "clair": "28px"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
   },
   {
    "nom": "--space-400",
@@ -1324,7 +1453,7 @@
     "clair": "32px"
    },
    "statut": "utilisé",
-   "usages": 7
+   "usages": 5
   },
   {
    "nom": "--space-500",
@@ -1333,7 +1462,7 @@
     "clair": "40px"
    },
    "statut": "utilisé",
-   "usages": 4
+   "usages": 5
   },
   {
    "nom": "--space-600",
@@ -1342,7 +1471,7 @@
     "clair": "48px"
    },
    "statut": "utilisé",
-   "usages": 11
+   "usages": 7
   },
   {
    "nom": "--space-800",
@@ -1378,7 +1507,7 @@
     "clair": "128px"
    },
    "statut": "utilisé",
-   "usages": 5
+   "usages": 9
   },
   {
    "nom": "--radius-sm",
@@ -1387,7 +1516,7 @@
     "clair": "8px"
    },
    "statut": "utilisé",
-   "usages": 4
+   "usages": 5
   },
   {
    "nom": "--radius-md",
@@ -1396,7 +1525,7 @@
     "clair": "12px"
    },
    "statut": "utilisé",
-   "usages": 3
+   "usages": 4
   },
   {
    "nom": "--radius-lg",
@@ -1414,7 +1543,7 @@
     "clair": "24px"
    },
    "statut": "utilisé",
-   "usages": 1
+   "usages": 2
   },
   {
    "nom": "--radius-2xl",
@@ -1432,7 +1561,7 @@
     "clair": "999px"
    },
    "statut": "utilisé",
-   "usages": 16
+   "usages": 17
   },
   {
    "nom": "--shadow-sm",
@@ -1458,8 +1587,8 @@
    "valeurs": {
     "clair": "0 24px 56px rgb(18 21 22 / 0.16)"
    },
-   "statut": "jamais utilisé",
-   "usages": 0
+   "statut": "utilisé",
+   "usages": 3
   },
   {
    "nom": "--blur-glass",
@@ -1467,8 +1596,8 @@
    "valeurs": {
     "clair": "24px"
    },
-   "statut": "jamais utilisé",
-   "usages": 0
+   "statut": "utilisé",
+   "usages": 1
   },
   {
    "nom": "--blur-halo",
@@ -1480,8 +1609,53 @@
    "usages": 0
   },
   {
+   "nom": "--border-thin",
+   "famille": "primitive",
+   "valeurs": {
+    "clair": "1px"
+   },
+   "statut": "utilisé",
+   "usages": 26
+  },
+  {
+   "nom": "--border-thick",
+   "famille": "primitive",
+   "valeurs": {
+    "clair": "2px"
+   },
+   "statut": "utilisé",
+   "usages": 6
+  },
+  {
+   "nom": "--weight-regular",
+   "famille": "primitive",
+   "valeurs": {
+    "clair": "400"
+   },
+   "statut": "utilisé",
+   "usages": 5
+  },
+  {
+   "nom": "--weight-medium",
+   "famille": "primitive",
+   "valeurs": {
+    "clair": "500"
+   },
+   "statut": "utilisé",
+   "usages": 15
+  },
+  {
+   "nom": "--weight-semibold",
+   "famille": "primitive",
+   "valeurs": {
+    "clair": "600"
+   },
+   "statut": "utilisé",
+   "usages": 14
+  },
+  {
    "nom": "--size-row-header",
-   "famille": "grille et cibles",
+   "famille": "tailles et plans",
    "valeurs": {
     "clair": "40px"
    },
@@ -1490,21 +1664,138 @@
   },
   {
    "nom": "--size-row-static",
-   "famille": "grille et cibles",
+   "famille": "tailles et plans",
    "valeurs": {
     "clair": "48px"
    },
    "statut": "utilisé",
-   "usages": 1
+   "usages": 3
   },
   {
    "nom": "--size-row-interactive",
-   "famille": "grille et cibles",
+   "famille": "tailles et plans",
    "valeurs": {
     "clair": "56px"
    },
    "statut": "utilisé",
    "usages": 2
+  },
+  {
+   "nom": "--size-control-2xs",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "24px"
+   },
+   "statut": "utilisé",
+   "usages": 2
+  },
+  {
+   "nom": "--size-control-xs",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "28px"
+   },
+   "statut": "utilisé",
+   "usages": 1
+  },
+  {
+   "nom": "--size-control-sm",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "32px"
+   },
+   "statut": "utilisé",
+   "usages": 3
+  },
+  {
+   "nom": "--size-control-md",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "40px"
+   },
+   "statut": "utilisé",
+   "usages": 1
+  },
+  {
+   "nom": "--size-control-lg",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "48px"
+   },
+   "statut": "utilisé",
+   "usages": 6
+  },
+  {
+   "nom": "--size-control-xl",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "56px"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--size-icon-sm",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "14px"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--size-icon-md",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "16px"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--size-icon-lg",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "20px"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--measure-title",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "880px"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--measure-text",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "640px"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--layer-menu",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "5"
+   },
+   "statut": "utilisé",
+   "usages": 1
+  },
+  {
+   "nom": "--layer-floating",
+   "famille": "tailles et plans",
+   "valeurs": {
+    "clair": "10"
+   },
+   "statut": "utilisé",
+   "usages": 1
   },
   {
    "nom": "--grid-desktop-viewport",
@@ -1585,7 +1876,7 @@
     "clair": "16px"
    },
    "statut": "utilisé",
-   "usages": 2
+   "usages": 7
   },
   {
    "nom": "--target-min",
@@ -1594,23 +1885,239 @@
     "clair": "44px"
    },
    "statut": "utilisé",
-   "usages": 9
+   "usages": 11
   }
  ],
  "usages": [
+  {
+   "nom": "--blur-glass",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 33,
+     "selecteur": ".confirmation::backdrop",
+     "propriete": "backdrop-filter"
+    }
+   ]
+  },
+  {
+   "nom": "--border-thick",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 124,
+     "selecteur": ".blocs :global(.bloc--modifiable:focus-within)",
+     "propriete": "outline"
+    },
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 127,
+     "selecteur": "button:focus-visible::after",
+     "propriete": "outline"
+    },
+    {
+     "fichier": "src/components/app/SaisieMotif.astro",
+     "ligne": 59,
+     "selecteur": "textarea[aria-invalid='true']",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 270,
+     "selecteur": "a:focus-visible::after",
+     "propriete": "outline"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 214,
+     "selecteur": ".message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']):has([data-message]:not(:empty))",
+     "propriete": "border-width"
+    },
+    {
+     "fichier": "src/styles/base.css",
+     "ligne": 59,
+     "selecteur": ":focus-visible",
+     "propriete": "outline"
+    }
+   ]
+  },
+  {
+   "nom": "--border-thin",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/Bouton.astro",
+     "ligne": 73,
+     "selecteur": ".bouton--secondaire",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/Etiquette.astro",
+     "ligne": 19,
+     "selecteur": ".etiquette",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 88,
+     "selecteur": ".recherche input, .suggestions",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 178,
+     "selecteur": ".personne",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/BlocRegle.astro",
+     "ligne": 40,
+     "selecteur": ".bloc-regle",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 92,
+     "selecteur": ".blocs :global(.bloc--modifiable)",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 148,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .blocs :global(.bloc--modifiable)",
+     "propriete": "min-height"
+    },
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 58,
+     "selecteur": ".ligne-demande",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/ListeFaits.astro",
+     "ligne": 37,
+     "selecteur": ".faits-app div + div",
+     "propriete": "border-top"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 47,
+     "selecteur": "a",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 93,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 112,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
+     "propriete": "border-top"
+    },
+    {
+     "fichier": "src/components/app/SaisieMotif.astro",
+     "ligne": 47,
+     "selecteur": "textarea",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 217,
+     "selecteur": "footer",
+     "propriete": "border-top"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 337,
+     "selecteur": ".factures th, .factures td",
+     "propriete": "border-bottom"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 437,
+     "selecteur": ".rappel",
+     "propriete": "border-top"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 473,
+     "selecteur": "@media (max-width: 767px) .factures tbody tr",
+     "propriete": "border-bottom"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 194,
+     "selecteur": "thead tr",
+     "propriete": "border-bottom"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 226,
+     "selecteur": "tbody tr",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/pages/exceptions.astro",
+     "ligne": 407,
+     "selecteur": "thead tr",
+     "propriete": "border-bottom"
+    },
+    {
+     "fichier": "src/pages/regles.astro",
+     "ligne": 395,
+     "selecteur": ".lignes :global(li + li)",
+     "propriete": "border-top"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 32,
+     "selecteur": ".carte-app",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 85,
+     "selecteur": ".app .bouton--verre",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 138,
+     "selecteur": ".chip-app",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 182,
+     "selecteur": ".message-app:has([data-message]:not(:empty))",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 296,
+     "selecteur": ".vide-app",
+     "propriete": "border"
+    }
+   ]
+  },
   {
    "nom": "--col-commande",
    "declare": "local",
    "lieux": [
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 262,
+     "ligne": 384,
      "selecteur": "table",
      "propriete": "--colonnes-file"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 268,
+     "ligne": 390,
      "selecteur": "@container (min-width: 700px) table",
      "propriete": "--colonnes-file"
     }
@@ -1622,13 +2129,13 @@
    "lieux": [
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 262,
+     "ligne": 384,
      "selecteur": "table",
      "propriete": "--colonnes-file"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 268,
+     "ligne": 390,
      "selecteur": "@container (min-width: 700px) table",
      "propriete": "--colonnes-file"
     }
@@ -1640,7 +2147,7 @@
    "lieux": [
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 139,
+     "ligne": 186,
      "selecteur": "tr",
      "propriete": "grid-template-columns"
     }
@@ -1658,7 +2165,7 @@
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 280,
+     "ligne": 402,
      "selecteur": "thead tr",
      "propriete": "grid-template-columns"
     }
@@ -1670,19 +2177,19 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 45,
+     "ligne": 46,
      "selecteur": ".bouton--principal",
      "propriete": "background"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 48,
+     "ligne": 63,
      "selecteur": ".logo-app",
      "propriete": "background"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 37,
+     "ligne": 41,
      "selecteur": ".regle-app[data-edition]",
      "propriete": "border-color"
     },
@@ -1700,7 +2207,7 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 51,
+     "ligne": 52,
      "selecteur": ".bouton--principal:hover",
      "propriete": "background"
     }
@@ -1712,13 +2219,13 @@
    "lieux": [
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 43,
+     "ligne": 47,
      "selecteur": ".numero",
      "propriete": "color"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 98,
+     "ligne": 112,
      "selecteur": ".lien-app",
      "propriete": "color"
     }
@@ -1730,14 +2237,20 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 77,
+     "ligne": 96,
      "selecteur": ".recherche input",
      "propriete": "background"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 110,
+     "ligne": 179,
      "selecteur": ".personne",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 32,
+     "selecteur": ".confirmation::backdrop",
      "propriete": "background"
     },
     {
@@ -1748,7 +2261,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 168,
+     "ligne": 176,
      "selecteur": "@media (max-width: 767px) .ligne-demande",
      "propriete": "background"
     },
@@ -1760,25 +2273,25 @@
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 273,
+     "ligne": 333,
      "selecteur": "@media (max-width: 1023px) tbody tr",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 20,
+     "ligne": 33,
      "selecteur": ".carte-app",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 72,
+     "ligne": 86,
      "selecteur": ".app .bouton--verre",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 125,
+     "ligne": 139,
      "selecteur": ".chip-app",
      "propriete": "background"
     }
@@ -1802,25 +2315,31 @@
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 102,
-     "selecteur": "@media (max-width: 767px) .nav-app",
+     "ligne": 113,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 141,
+     "ligne": 155,
      "selecteur": ".chip-app[aria-pressed='true']",
      "propriete": "color"
     },
     {
+     "fichier": "src/styles/app.css",
+     "ligne": 223,
+     "selecteur": ".message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']) [data-message-icone]",
+     "propriete": "color"
+    },
+    {
      "fichier": "src/styles/base.css",
-     "ligne": 30,
+     "ligne": 23,
      "selecteur": "body",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 90,
+     "ligne": 83,
      "selecteur": ".lien-evitement",
      "propriete": "color"
     }
@@ -1832,31 +2351,43 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 70,
+     "ligne": 79,
      "selecteur": ".bouton--secondaire:hover",
      "propriete": "background"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 124,
+     "ligne": 143,
+     "selecteur": ".suggestions :global([role='option']:hover)",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 148,
+     "selecteur": ".suggestions :global([aria-selected='true'])",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 193,
      "selecteur": ".initiales",
      "propriete": "background"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 58,
+     "ligne": 62,
      "selecteur": ".numero",
      "propriete": "background"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 83,
-     "selecteur": ".blocs :global(.bloc)",
+     "ligne": 94,
+     "selecteur": ".blocs :global(.bloc--modifiable)",
      "propriete": "background"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 124,
+     "ligne": 142,
      "selecteur": ".blocs :global(.retirer:hover)",
      "propriete": "background"
     },
@@ -1874,7 +2405,7 @@
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 47,
+     "ligne": 48,
      "selecteur": "textarea",
      "propriete": "background"
     },
@@ -1886,25 +2417,25 @@
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 186,
+     "ligne": 233,
      "selecteur": "tbody tr:hover",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 78,
+     "ligne": 92,
      "selecteur": ".app .bouton--verre:hover",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 135,
+     "ligne": 149,
      "selecteur": ".chip-app:hover",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 193,
+     "ligne": 280,
      "selecteur": ".message-app button:hover",
      "propriete": "background"
     }
@@ -1915,15 +2446,45 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 124,
+     "selecteur": ".suggestions",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 26,
+     "selecteur": ".confirmation",
+     "propriete": "background"
+    },
+    {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 83,
-     "selecteur": "@media (min-width: 768px) .nav-libelle",
+     "ligne": 94,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 157,
+     "ligne": 183,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 228,
+     "selecteur": ".message-app[data-ton='reussite']:has([data-message]:not(:empty))",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 241,
+     "selecteur": ".message-app[data-ton='echec']:has([data-message]:not(:empty))",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 254,
+     "selecteur": ".message-app[data-ton='attention']:has([data-message]:not(:empty))",
      "propriete": "background"
     }
    ]
@@ -1940,7 +2501,7 @@
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 57,
+     "ligne": 77,
      "selecteur": ".jauge",
      "propriete": "background"
     },
@@ -1952,55 +2513,55 @@
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 101,
-     "selecteur": "@media (max-width: 767px) .nav-app",
+     "ligne": 112,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
      "propriete": "border-top"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 172,
+     "ligne": 217,
      "selecteur": "footer",
      "propriete": "border-top"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 296,
+     "ligne": 319,
      "selecteur": ".barre-mois--zero",
      "propriete": "background"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 314,
+     "ligne": 337,
      "selecteur": ".factures th, .factures td",
      "propriete": "border-bottom"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 409,
+     "ligne": 437,
      "selecteur": ".rappel",
      "propriete": "border-top"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 445,
+     "ligne": 473,
      "selecteur": "@media (max-width: 767px) .factures tbody tr",
      "propriete": "border-bottom"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 147,
+     "ligne": 194,
      "selecteur": "thead tr",
      "propriete": "border-bottom"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 285,
+     "ligne": 407,
      "selecteur": "thead tr",
      "propriete": "border-bottom"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 320,
+     "ligne": 395,
      "selecteur": ".lignes :global(li + li)",
      "propriete": "border-top"
     }
@@ -2012,13 +2573,13 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 109,
+     "ligne": 178,
      "selecteur": ".personne",
      "propriete": "border"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 167,
+     "ligne": 175,
      "selecteur": "@media (max-width: 767px) .ligne-demande",
      "propriete": "border-color"
     },
@@ -2030,25 +2591,25 @@
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 272,
+     "ligne": 332,
      "selecteur": "@media (max-width: 1023px) tbody tr",
      "propriete": "border-color"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 19,
+     "ligne": 32,
      "selecteur": ".carte-app",
      "propriete": "border"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 71,
+     "ligne": 85,
      "selecteur": ".app .bouton--verre",
      "propriete": "border"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 124,
+     "ligne": 138,
      "selecteur": ".chip-app",
      "propriete": "border"
     }
@@ -2060,49 +2621,55 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 64,
+     "ligne": 73,
      "selecteur": ".bouton--secondaire",
      "propriete": "border"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 76,
-     "selecteur": ".recherche input",
+     "ligne": 88,
+     "selecteur": ".recherche input, .suggestions",
      "propriete": "border"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 36,
+     "ligne": 40,
      "selecteur": ".bloc-regle",
      "propriete": "border"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 88,
+     "ligne": 92,
      "selecteur": ".blocs :global(.bloc--modifiable)",
      "propriete": "border"
     },
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 25,
+     "selecteur": ".confirmation",
+     "propriete": "border"
+    },
+    {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 82,
-     "selecteur": "@media (min-width: 768px) .nav-libelle",
+     "ligne": 93,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
      "propriete": "border"
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 46,
+     "ligne": 47,
      "selecteur": "textarea",
      "propriete": "border"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 156,
+     "ligne": 182,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
      "propriete": "border"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 209,
+     "ligne": 296,
      "selecteur": ".vide-app",
      "propriete": "border"
     }
@@ -2114,7 +2681,7 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 56,
+     "ligne": 57,
      "selecteur": ".bouton--principal:disabled, .bouton--principal[aria-disabled='true']",
      "propriete": "background"
     }
@@ -2126,7 +2693,7 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 57,
+     "ligne": 58,
      "selecteur": ".bouton--principal:disabled, .bouton--principal[aria-disabled='true']",
      "propriete": "color"
     }
@@ -2137,28 +2704,46 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 149,
+     "selecteur": ".suggestions :global([aria-selected='true'])",
+     "propriete": "outline"
+    },
+    {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 106,
+     "ligne": 124,
      "selecteur": ".blocs :global(.bloc--modifiable:focus-within)",
      "propriete": "outline"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 119,
+     "ligne": 127,
      "selecteur": "button:focus-visible::after",
      "propriete": "outline"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 223,
+     "ligne": 270,
      "selecteur": "a:focus-visible::after",
      "propriete": "outline"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 66,
+     "ligne": 59,
      "selecteur": ":focus-visible",
      "propriete": "outline"
+    }
+   ]
+  },
+  {
+   "nom": "--color-gauge-danger",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/CarteChiffre.astro",
+     "ligne": 114,
+     "selecteur": ".precision[data-alerte] .jauge span",
+     "propriete": "background"
     }
    ]
   },
@@ -2168,13 +2753,13 @@
    "lieux": [
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 65,
+     "ligne": 85,
      "selecteur": ".jauge span",
      "propriete": "background"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 292,
+     "ligne": 315,
      "selecteur": ".barre-mois",
      "propriete": "background"
     }
@@ -2186,7 +2771,7 @@
    "lieux": [
     {
      "fichier": "src/styles/base.css",
-     "ligne": 124,
+     "ligne": 117,
      "selecteur": ".badge[data-etat='accepted']",
      "propriete": "background"
     }
@@ -2198,9 +2783,27 @@
    "lieux": [
     {
      "fichier": "src/styles/base.css",
-     "ligne": 125,
+     "ligne": 118,
      "selecteur": ".badge[data-etat='accepted']",
      "propriete": "color"
+    }
+   ]
+  },
+  {
+   "nom": "--color-state-danger-bg",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 241,
+     "selecteur": ".message-app[data-ton='echec']:has([data-message]:not(:empty))",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 241,
+     "selecteur": ".message-app[data-ton='echec']:has([data-message]:not(:empty))",
+     "propriete": "background"
     }
    ]
   },
@@ -2209,6 +2812,18 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/CarteChiffre.astro",
+     "ligne": 92,
+     "selecteur": ".valeur[data-alerte]",
+     "propriete": "color"
+    },
+    {
+     "fichier": "src/components/app/CarteChiffre.astro",
+     "ligne": 106,
+     "selecteur": ".precision[data-alerte]",
+     "propriete": "color"
+    },
+    {
      "fichier": "src/components/app/EtatErreur.astro",
      "ligne": 22,
      "selecteur": ".erreur-titre",
@@ -2216,27 +2831,51 @@
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 58,
+     "ligne": 59,
      "selecteur": "textarea[aria-invalid='true']",
      "propriete": "border"
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 65,
+     "ligne": 66,
      "selecteur": ".erreur-motif",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 327,
+     "ligne": 350,
      "selecteur": ".echue",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 380,
+     "ligne": 408,
      "selecteur": ".verifications li[data-ok='non'] :global(svg)",
      "propriete": "color"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 280,
+     "selecteur": ".alerte, .usage[data-alerte]",
+     "propriete": "color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 240,
+     "selecteur": ".message-app[data-ton='echec']:has([data-message]:not(:empty))",
+     "propriete": "border-color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 245,
+     "selecteur": ".message-app[data-ton='echec'] [data-message-titre]",
+     "propriete": "color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 249,
+     "selecteur": ".message-app[data-ton='echec'] [data-message-icone]",
+     "propriete": "background"
     }
    ]
   },
@@ -2246,7 +2885,7 @@
    "lieux": [
     {
      "fichier": "src/styles/base.css",
-     "ligne": 134,
+     "ligne": 127,
      "selecteur": ".badge[data-etat='pending']",
      "propriete": "background"
     }
@@ -2258,7 +2897,7 @@
    "lieux": [
     {
      "fichier": "src/styles/base.css",
-     "ligne": 135,
+     "ligne": 128,
      "selecteur": ".badge[data-etat='pending']",
      "propriete": "color"
     }
@@ -2270,7 +2909,7 @@
    "lieux": [
     {
      "fichier": "src/styles/base.css",
-     "ligne": 129,
+     "ligne": 122,
      "selecteur": ".badge[data-etat='refused']",
      "propriete": "background"
     }
@@ -2282,9 +2921,27 @@
    "lieux": [
     {
      "fichier": "src/styles/base.css",
-     "ligne": 130,
+     "ligne": 123,
      "selecteur": ".badge[data-etat='refused']",
      "propriete": "color"
+    }
+   ]
+  },
+  {
+   "nom": "--color-state-success-bg",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 228,
+     "selecteur": ".message-app[data-ton='reussite']:has([data-message]:not(:empty))",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 228,
+     "selecteur": ".message-app[data-ton='reussite']:has([data-message]:not(:empty))",
+     "propriete": "background"
     }
    ]
   },
@@ -2294,9 +2951,45 @@
    "lieux": [
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 376,
+     "ligne": 404,
      "selecteur": ".verifications li :global(svg)",
      "propriete": "color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 227,
+     "selecteur": ".message-app[data-ton='reussite']:has([data-message]:not(:empty))",
+     "propriete": "border-color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 232,
+     "selecteur": ".message-app[data-ton='reussite'] [data-message-titre]",
+     "propriete": "color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 236,
+     "selecteur": ".message-app[data-ton='reussite'] [data-message-icone]",
+     "propriete": "background"
+    }
+   ]
+  },
+  {
+   "nom": "--color-state-warning-bg",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 254,
+     "selecteur": ".message-app[data-ton='attention']:has([data-message]:not(:empty))",
+     "propriete": "background"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 254,
+     "selecteur": ".message-app[data-ton='attention']:has([data-message]:not(:empty))",
+     "propriete": "background"
     }
    ]
   },
@@ -2305,10 +2998,46 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 105,
+     "selecteur": ".blocs :global(.bloc--change:not(.bloc--modifiable))",
+     "propriete": "text-decoration-color"
+    },
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 110,
+     "selecteur": ".blocs :global(.bloc--change.bloc--modifiable)",
+     "propriete": "border-color"
+    },
+    {
      "fichier": "src/pages/regles.astro",
-     "ligne": 344,
+     "ligne": 419,
      "selecteur": ".lignes :global(.changement)",
      "propriete": "color"
+    },
+    {
+     "fichier": "src/pages/regles.astro",
+     "ligne": 429,
+     "selecteur": "[data-change]",
+     "propriete": "color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 253,
+     "selecteur": ".message-app[data-ton='attention']:has([data-message]:not(:empty))",
+     "propriete": "border-color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 258,
+     "selecteur": ".message-app[data-ton='attention'] [data-message-titre]",
+     "propriete": "color"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 262,
+     "selecteur": ".message-app[data-ton='attention'] [data-message-icone]",
+     "propriete": "background"
     }
    ]
   },
@@ -2318,13 +3047,13 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 46,
+     "ligne": 47,
      "selecteur": ".bouton--principal",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 49,
+     "ligne": 64,
      "selecteur": ".logo-app",
      "propriete": "color"
     }
@@ -2336,7 +3065,7 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 65,
+     "ligne": 74,
      "selecteur": ".bouton--secondaire",
      "propriete": "color"
     },
@@ -2348,25 +3077,31 @@
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 88,
+     "ligne": 107,
      "selecteur": ".recherche input:hover",
      "propriete": "border-color"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 61,
+     "ligne": 65,
      "selecteur": ".conditions",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 92,
+     "ligne": 98,
      "selecteur": ".blocs :global(.bloc--modifiable:hover)",
      "propriete": "border-color"
     },
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 27,
+     "selecteur": ".confirmation",
+     "propriete": "color"
+    },
+    {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 128,
+     "ligne": 136,
      "selecteur": ".motif-ligne strong",
      "propriete": "color"
     },
@@ -2384,67 +3119,67 @@
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 84,
-     "selecteur": "@media (min-width: 768px) .nav-libelle",
+     "ligne": 95,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 48,
+     "ligne": 49,
      "selecteur": "textarea",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 54,
+     "ligne": 55,
      "selecteur": "textarea:hover",
      "propriete": "border-color"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 204,
+     "ligne": 251,
      "selecteur": "a",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 348,
+     "ligne": 423,
      "selecteur": "strong",
      "propriete": "color"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 73,
+     "ligne": 87,
      "selecteur": ".app .bouton--verre",
      "propriete": "color"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 126,
+     "ligne": 140,
      "selecteur": ".chip-app",
      "propriete": "color"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 139,
+     "ligne": 153,
      "selecteur": ".chip-app[aria-pressed='true']",
      "propriete": "background"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 140,
+     "ligne": 154,
      "selecteur": ".chip-app[aria-pressed='true']",
      "propriete": "border-color"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 31,
+     "ligne": 24,
      "selecteur": "body",
      "propriete": "color"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 89,
+     "ligne": 82,
      "selecteur": ".lien-evitement",
      "propriete": "background"
     }
@@ -2462,49 +3197,55 @@
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 67,
+     "ligne": 82,
      "selecteur": ".recherche :global(svg)",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 83,
+     "ligne": 102,
      "selecteur": ".recherche input::placeholder",
      "propriete": "color"
     },
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 155,
+     "selecteur": ".suggestions :global(.detail)",
+     "propriete": "color"
+    },
+    {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 37,
+     "ligne": 41,
      "selecteur": ".bloc-regle",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 35,
+     "ligne": 55,
      "selecteur": "dt, .precision",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 72,
+     "ligne": 77,
      "selecteur": ".blocs :global(.mot)",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 92,
+     "ligne": 102,
      "selecteur": "dt",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 124,
+     "ligne": 132,
      "selecteur": ".motif-ligne",
      "propriete": "color"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 190,
+     "ligne": 203,
      "selecteur": "@media (max-width: 767px) .libelle-mobile",
      "propriete": "color"
     },
@@ -2522,57 +3263,147 @@
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 173,
+     "ligne": 218,
      "selecteur": "footer",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 300,
+     "ligne": 323,
      "selecteur": ".barre-libelle",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 336,
+     "ligne": 359,
      "selecteur": ".factures thead th",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 148,
+     "ligne": 195,
      "selecteur": "thead tr",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 228,
+     "ligne": 288,
      "selecteur": ".second",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 285,
+     "ligne": 347,
      "selecteur": "@media (max-width: 1023px) .libelle-mobile",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 216,
+     "ligne": 337,
      "selecteur": ".taux dt, .formule",
      "propriete": "color"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 286,
+     "ligne": 408,
      "selecteur": "thead tr",
      "propriete": "color"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 100,
+     "ligne": 93,
      "selecteur": ".texte-secondaire",
      "propriete": "color"
+    }
+   ]
+  },
+  {
+   "nom": "--encart-bas",
+   "declare": "local",
+   "lieux": [
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 111,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 158,
+     "selecteur": "@media (max-height: 500px) and (pointer: coarse) .nav-app",
+     "propriete": "padding-bottom"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 260,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .cadre",
+     "propriete": "padding-bottom"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 270,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) :global(html)",
+     "propriete": "scroll-padding-bottom"
+    }
+   ]
+  },
+  {
+   "nom": "--encart-droit",
+   "declare": "local",
+   "lieux": [
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 111,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 157,
+     "selecteur": ".cadre",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 232,
+     "selecteur": "@media (max-width: 767px) .cadre",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 172,
+     "selecteur": ".message-app:has([data-message]:not(:empty))",
+     "propriete": "inset"
+    }
+   ]
+  },
+  {
+   "nom": "--encart-gauche",
+   "declare": "local",
+   "lieux": [
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 111,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 157,
+     "selecteur": ".cadre",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 232,
+     "selecteur": "@media (max-width: 767px) .cadre",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 172,
+     "selecteur": ".message-app:has([data-message]:not(:empty))",
+     "propriete": "inset"
     }
    ]
   },
@@ -2582,7 +3413,7 @@
    "lieux": [
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 46,
+     "ligne": 66,
      "selecteur": ".valeur",
      "propriete": "line-height"
     }
@@ -2594,13 +3425,13 @@
    "lieux": [
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 45,
+     "ligne": 65,
      "selecteur": ".valeur",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 70,
+     "ligne": 120,
      "selecteur": "@media (max-width: 767px) .valeur",
      "propriete": "font-size"
     }
@@ -2612,7 +3443,7 @@
    "lieux": [
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 48,
+     "ligne": 68,
      "selecteur": ".valeur",
      "propriete": "letter-spacing"
     }
@@ -2624,7 +3455,7 @@
    "lieux": [
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 47,
+     "ligne": 67,
      "selecteur": ".valeur",
      "propriete": "font-weight"
     }
@@ -2636,7 +3467,7 @@
    "lieux": [
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 236,
+     "ligne": 357,
      "selecteur": ".valeur",
      "propriete": "line-height"
     }
@@ -2648,13 +3479,13 @@
    "lieux": [
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 45,
+     "ligne": 65,
      "selecteur": ".valeur",
      "propriete": "font-size"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 235,
+     "ligne": 356,
      "selecteur": ".valeur",
      "propriete": "font-size"
     }
@@ -2666,7 +3497,7 @@
    "lieux": [
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 237,
+     "ligne": 358,
      "selecteur": ".valeur",
      "propriete": "font-weight"
     }
@@ -2678,7 +3509,7 @@
    "lieux": [
     {
      "fichier": "src/styles/base.css",
-     "ligne": 105,
+     "ligne": 98,
      "selecteur": ".chiffres",
      "propriete": "font-variant-numeric"
     }
@@ -2690,13 +3521,13 @@
    "lieux": [
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 135,
+     "ligne": 143,
      "selecteur": ".montant",
      "propriete": "font-weight"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 142,
+     "ligne": 150,
      "selecteur": ".double",
      "propriete": "font-weight"
     },
@@ -2708,7 +3539,7 @@
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 196,
+     "ligne": 243,
      "selecteur": "tbody td",
      "propriete": "font-weight"
     }
@@ -2720,13 +3551,13 @@
    "lieux": [
     {
      "fichier": "src/styles/base.css",
-     "ligne": 32,
+     "ligne": 25,
      "selecteur": "body",
      "propriete": "font-family"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 104,
+     "ligne": 97,
      "selecteur": ".chiffres",
      "propriete": "font-family"
     }
@@ -2738,7 +3569,7 @@
    "lieux": [
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 109,
+     "ligne": 154,
      "selecteur": ".cadre",
      "propriete": "max-width"
     }
@@ -2749,16 +3580,70 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 20,
+     "selecteur": ".confirmation",
+     "propriete": "width"
+    },
+    {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 100,
-     "selecteur": "@media (max-width: 767px) .nav-app",
+     "ligne": 111,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 111,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
      "propriete": "padding"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 189,
+     "ligne": 232,
      "selecteur": "@media (max-width: 767px) .cadre",
      "propriete": "padding"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 232,
+     "selecteur": "@media (max-width: 767px) .cadre",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 172,
+     "selecteur": ".message-app:has([data-message]:not(:empty))",
+     "propriete": "inset"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 172,
+     "selecteur": ".message-app:has([data-message]:not(:empty))",
+     "propriete": "inset"
+    }
+   ]
+  },
+  {
+   "nom": "--layer-floating",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/styles/base.css",
+     "ligne": 79,
+     "selecteur": ".lien-evitement",
+     "propriete": "z-index"
+    }
+   ]
+  },
+  {
+   "nom": "--layer-menu",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 110,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
+     "propriete": "z-index"
     }
    ]
   },
@@ -2768,7 +3653,7 @@
    "lieux": [
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 290,
+     "ligne": 313,
      "selecteur": ".barre-mois",
      "propriete": "height"
     }
@@ -2780,7 +3665,7 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 34,
+     "ligne": 35,
      "selecteur": ".bouton",
      "propriete": "border-radius"
     },
@@ -2792,49 +3677,49 @@
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 47,
+     "ligne": 62,
      "selecteur": ".logo-app",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 75,
+     "ligne": 95,
      "selecteur": ".recherche input",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 108,
+     "ligne": 177,
      "selecteur": ".personne",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 123,
+     "ligne": 192,
      "selecteur": ".initiales",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 56,
+     "ligne": 76,
      "selecteur": ".jauge",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 64,
+     "ligne": 84,
      "selecteur": ".jauge span",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 57,
+     "ligne": 61,
      "selecteur": ".numero",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 118,
+     "ligne": 136,
      "selecteur": ".blocs :global(.retirer)",
      "propriete": "border-radius"
     },
@@ -2852,25 +3737,31 @@
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 123,
+     "ligne": 137,
      "selecteur": ".chip-app",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 183,
+     "ligne": 222,
+     "selecteur": ".message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']) [data-message-icone]",
+     "propriete": "border-radius"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 274,
      "selecteur": ".message-app button",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 88,
+     "ligne": 81,
      "selecteur": ".lien-evitement",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 116,
+     "ligne": 109,
      "selecteur": ".badge",
      "propriete": "border-radius"
     }
@@ -2888,31 +3779,31 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 110,
+     "ligne": 118,
      "selecteur": "button::after",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 116,
-     "selecteur": "@media (max-width: 767px) a",
+     "ligne": 130,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) a",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 180,
+     "ligne": 227,
      "selecteur": "tbody tr",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 215,
+     "ligne": 262,
      "selecteur": "a::after",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 208,
+     "ligne": 295,
      "selecteur": ".vide-app",
      "propriete": "border-radius"
     }
@@ -2923,20 +3814,26 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 123,
+     "selecteur": ".suggestions",
+     "propriete": "border-radius"
+    },
+    {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 35,
+     "ligne": 39,
      "selecteur": ".bloc-regle",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 45,
+     "ligne": 46,
      "selecteur": "textarea",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 155,
+     "ligne": 181,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
      "propriete": "border-radius"
     }
@@ -2953,15 +3850,21 @@
      "propriete": "border-radius"
     },
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 136,
+     "selecteur": ".suggestions :global([role='option'])",
+     "propriete": "border-radius"
+    },
+    {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 82,
-     "selecteur": ".blocs :global(.bloc)",
+     "ligne": 93,
+     "selecteur": ".blocs :global(.bloc--modifiable)",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 81,
-     "selecteur": "@media (min-width: 768px) .nav-libelle",
+     "ligne": 92,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
      "propriete": "border-radius"
     },
     {
@@ -2977,10 +3880,148 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 23,
+     "selecteur": ".confirmation",
+     "propriete": "border-radius"
+    },
+    {
      "fichier": "src/styles/app.css",
-     "ligne": 18,
+     "ligne": 31,
      "selecteur": ".carte-app",
      "propriete": "border-radius"
+    }
+   ]
+  },
+  {
+   "nom": "--shadow-lg",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 125,
+     "selecteur": ".suggestions",
+     "propriete": "box-shadow"
+    },
+    {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 28,
+     "selecteur": ".confirmation",
+     "propriete": "box-shadow"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 184,
+     "selecteur": ".message-app:has([data-message]:not(:empty))",
+     "propriete": "box-shadow"
+    }
+   ]
+  },
+  {
+   "nom": "--size-control-2xs",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/Etiquette.astro",
+     "ligne": 16,
+     "selecteur": ".etiquette",
+     "propriete": "height"
+    },
+    {
+     "fichier": "src/components/app/BadgePriorite.astro",
+     "ligne": 11,
+     "selecteur": ".badge-priorite",
+     "propriete": "height"
+    }
+   ]
+  },
+  {
+   "nom": "--size-control-lg",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/Bouton.astro",
+     "ligne": 32,
+     "selecteur": ".bouton",
+     "propriete": "min-height"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 93,
+     "selecteur": ".recherche input",
+     "propriete": "height"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 44,
+     "selecteur": "a",
+     "propriete": "width"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 45,
+     "selecteur": "a",
+     "propriete": "height"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 317,
+     "selecteur": "@media (pointer: coarse) .app .bouton--compact",
+     "propriete": "min-height"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 338,
+     "selecteur": "@media (max-width: 767px) .app .bouton--compact",
+     "propriete": "min-height"
+    }
+   ]
+  },
+  {
+   "nom": "--size-control-md",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 97,
+     "selecteur": ".app .bouton--compact",
+     "propriete": "min-height"
+    }
+   ]
+  },
+  {
+   "nom": "--size-control-sm",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 90,
+     "selecteur": ".blocs :global(.bloc--modifiable)",
+     "propriete": "min-height"
+    },
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 132,
+     "selecteur": ".blocs :global(.retirer)",
+     "propriete": "width"
+    },
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 133,
+     "selecteur": ".blocs :global(.retirer)",
+     "propriete": "height"
+    }
+   ]
+  },
+  {
+   "nom": "--size-control-xs",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/styles/base.css",
+     "ligne": 107,
+     "selecteur": ".badge",
+     "propriete": "height"
     }
    ]
   },
@@ -2990,19 +4031,19 @@
    "lieux": [
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 335,
+     "ligne": 358,
      "selecteur": ".factures thead th",
      "propriete": "height"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 146,
+     "ligne": 193,
      "selecteur": "thead tr",
      "propriete": "height"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 283,
+     "ligne": 405,
      "selecteur": "thead tr",
      "propriete": "height"
     }
@@ -3020,7 +4061,7 @@
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 177,
+     "ligne": 224,
      "selecteur": "tbody tr",
      "propriete": "min-height"
     }
@@ -3031,8 +4072,20 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 117,
+     "selecteur": ".suggestions",
+     "propriete": "max-height"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 134,
+     "selecteur": ".suggestions :global([role='option'])",
+     "propriete": "min-height"
+    },
+    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 312,
+     "ligne": 335,
      "selecteur": ".factures th, .factures td",
      "propriete": "height"
     }
@@ -3043,70 +4096,136 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/Bouton.astro",
+     "ligne": 66,
+     "selecteur": "@media (forced-colors: active) .bouton--principal",
+     "propriete": "border"
+    },
+    {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 107,
+     "ligne": 119,
+     "selecteur": ".suggestions",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 149,
+     "selecteur": ".suggestions :global([aria-selected='true'])",
+     "propriete": "outline"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 150,
+     "selecteur": ".suggestions :global([aria-selected='true'])",
+     "propriete": "outline-offset"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 176,
      "selecteur": ".personne",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 143,
+     "ligne": 220,
      "selecteur": "@media (max-width: 767px) .personne",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 33,
+     "ligne": 37,
      "selecteur": ".bloc-regle",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 58,
+     "ligne": 62,
      "selecteur": ".conditions",
      "propriete": "gap"
     },
     {
-     "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 79,
-     "selecteur": ".blocs :global(.bloc)",
+     "fichier": "src/components/app/CarteChiffre.astro",
+     "ligne": 98,
+     "selecteur": ".ligne",
      "propriete": "gap"
     },
     {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 89,
+     "selecteur": ".blocs :global(.bloc--modifiable)",
+     "propriete": "gap"
+    },
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 106,
+     "selecteur": ".blocs :global(.bloc--change:not(.bloc--modifiable))",
+     "propriete": "text-underline-offset"
+    },
+    {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 25,
+     "selecteur": ".confirmation",
+     "propriete": "border"
+    },
+    {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 56,
+     "ligne": 65,
      "selecteur": ".qui-quand",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 84,
+     "ligne": 93,
      "selecteur": "dl div",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 76,
+     "ligne": 77,
+     "selecteur": "@media (forced-colors: active) .ligne-demande:has(button[aria-current='true'])",
+     "propriete": "border"
+    },
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 84,
      "selecteur": "th",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 91,
+     "ligne": 99,
      "selecteur": ".nom",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 141,
+     "ligne": 149,
      "selecteur": ".double",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 113,
-     "selecteur": "@media (max-width: 767px) a",
+     "ligne": 127,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) a",
      "propriete": "gap"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 150,
+     "selecteur": "@media (max-width: 359px) ul",
+     "propriete": "gap"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 157,
+     "selecteur": "@media (max-height: 500px) and (pointer: coarse) .nav-app",
+     "propriete": "padding-top"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 158,
+     "selecteur": "@media (max-height: 500px) and (pointer: coarse) .nav-app",
+     "propriete": "padding-bottom"
     },
     {
      "fichier": "src/components/app/PanneauDemande.astro",
@@ -3116,99 +4235,87 @@
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 64,
+     "ligne": 65,
      "selecteur": ".erreur-motif",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 283,
+     "ligne": 306,
      "selecteur": ".barres li",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 290,
+     "ligne": 313,
      "selecteur": ".barre-mois",
      "propriete": "height"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 291,
+     "ligne": 314,
      "selecteur": ".barre-mois",
      "propriete": "border-radius"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 326,
+     "ligne": 349,
      "selecteur": ".echue",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 375,
+     "ligne": 403,
      "selecteur": ".verifications li :global(svg)",
      "propriete": "margin-top"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 395,
+     "ligne": 423,
      "selecteur": ".suite",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 423,
+     "ligne": 451,
      "selecteur": "@media (max-width: 767px) .barres",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 238,
+     "ligne": 279,
+     "selecteur": ".alerte, .usage[data-alerte]",
+     "propriete": "gap"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 298,
      "selecteur": ".double",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 343,
+     "ligne": 376,
+     "selecteur": "[data-liste-changements]",
+     "propriete": "margin-top"
+    },
+    {
+     "fichier": "src/pages/regles.astro",
+     "ligne": 418,
      "selecteur": ".lignes :global(.changement)",
      "propriete": "margin-top"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 93,
+     "ligne": 107,
      "selecteur": ".lien-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 154,
+     "ligne": 180,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
      "propriete": "padding"
-    },
-    {
-     "fichier": "src/styles/app.css",
-     "ligne": 171,
-     "selecteur": ".message-app svg",
-     "propriete": "margin-top"
-    },
-    {
-     "fichier": "src/styles/base.css",
-     "ligne": 5,
-     "selecteur": ":root",
-     "propriete": "--space-150"
-    },
-    {
-     "fichier": "src/styles/base.css",
-     "ligne": 6,
-     "selecteur": ":root",
-     "propriete": "--space-250"
-    },
-    {
-     "fichier": "src/styles/base.css",
-     "ligne": 7,
-     "selecteur": ":root",
-     "propriete": "--space-350"
     }
    ]
   },
@@ -3235,39 +4342,63 @@
      "propriete": "padding"
     },
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 113,
+     "selecteur": ".suggestions",
+     "propriete": "top"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 135,
+     "selecteur": ".suggestions :global([role='option'])",
+     "propriete": "padding"
+    },
+    {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 52,
+     "ligne": 56,
      "selecteur": ".corps",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 30,
+     "ligne": 49,
      "selecteur": ".carte-chiffre",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 54,
+     "ligne": 74,
      "selecteur": ".jauge",
      "propriete": "height"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 55,
+     "ligne": 75,
      "selecteur": ".jauge",
      "propriete": "margin-bottom"
     },
     {
+     "fichier": "src/components/app/CarteChiffre.astro",
+     "ligne": 91,
+     "selecteur": ".valeur[data-alerte]",
+     "propriete": "gap"
+    },
+    {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 44,
+     "ligne": 48,
      "selecteur": ".nom",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 68,
-     "selecteur": ".blocs",
+     "ligne": 73,
+     "selecteur": ".regle-app[data-edition] .blocs",
+     "propriete": "gap"
+    },
+    {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 39,
+     "selecteur": "form",
      "propriete": "gap"
     },
     {
@@ -3278,13 +4409,13 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 91,
+     "ligne": 99,
      "selecteur": ".nom",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 155,
+     "ligne": 163,
      "selecteur": ".echeance",
      "propriete": "gap"
     },
@@ -3296,39 +4427,51 @@
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 78,
-     "selecteur": "@media (min-width: 768px) .nav-libelle",
+     "ligne": 90,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
      "propriete": "left"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 80,
-     "selecteur": "@media (min-width: 768px) .nav-libelle",
+     "ligne": 91,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 100,
-     "selecteur": "@media (max-width: 767px) .nav-app",
+     "ligne": 111,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 100,
-     "selecteur": "@media (max-width: 767px) .nav-app",
+     "ligne": 111,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 108,
-     "selecteur": "@media (max-width: 767px) ul",
+     "ligne": 119,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) ul",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 115,
-     "selecteur": "@media (max-width: 767px) a",
+     "ligne": 129,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) a",
      "propriete": "height"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 146,
+     "selecteur": "@media (max-width: 359px) .nav-app",
+     "propriete": "padding-inline"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 163,
+     "selecteur": "@media (max-height: 500px) and (pointer: coarse) a",
+     "propriete": "gap"
     },
     {
      "fichier": "src/components/app/PanneauDemande.astro",
@@ -3344,169 +4487,169 @@
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 32,
-     "selecteur": ".motif",
+     "ligne": 33,
+     "selecteur": ".motif:not([hidden])",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 71,
+     "ligne": 72,
      "selecteur": ".actions-app",
      "propriete": "margin-top"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 147,
+     "ligne": 192,
      "selecteur": ".entete-textes",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 256,
+     "ligne": 279,
      "selecteur": ".etiquettes",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 361,
+     "ligne": 383,
+     "selecteur": ".titre-verifications",
+     "propriete": "margin-bottom"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 389,
      "selecteur": ".verifications",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 370,
+     "ligne": 398,
      "selecteur": ".verifications li",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 407,
+     "ligne": 435,
      "selecteur": ".rappel",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 171,
+     "ligne": 218,
      "selecteur": "tbody",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 172,
+     "ligne": 219,
      "selecteur": "tbody",
      "propriete": "padding-top"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 206,
+     "ligne": 316,
+     "selecteur": ".a-confirmer ul",
+     "propriete": "gap"
+    },
+    {
+     "fichier": "src/pages/exceptions.astro",
+     "ligne": 327,
      "selecteur": ".taux",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 245,
+     "ligne": 366,
      "selecteur": ".barre-filtres",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 260,
+     "ligne": 381,
      "selecteur": "table",
      "propriete": "--col-commande"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 261,
+     "ligne": 382,
      "selecteur": "table",
      "propriete": "--col-echeance"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 304,
+     "ligne": 426,
      "selecteur": "tbody",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 305,
+     "ligne": 427,
      "selecteur": "tbody",
      "propriete": "padding-top"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 302,
+     "ligne": 372,
      "selecteur": ".pied-regle",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 315,
+     "ligne": 390,
      "selecteur": ".lignes :global(li)",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 60,
+     "ligne": 74,
      "selecteur": ".entete-carte",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 114,
+     "ligne": 128,
      "selecteur": ".chips-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 120,
+     "ligne": 134,
      "selecteur": ".chip-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 153,
+     "ligne": 179,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 165,
-     "selecteur": ".message-app [data-message]:not(:empty)",
-     "propriete": "gap"
-    },
-    {
-     "fichier": "src/styles/app.css",
-     "ligne": 206,
+     "ligne": 293,
      "selecteur": ".vide-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 213,
+     "ligne": 300,
      "selecteur": ".vide-app .bouton",
      "propriete": "margin-top"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 251,
+     "ligne": 345,
      "selecteur": "@media (max-width: 767px) .actions-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 5,
-     "selecteur": ":root",
-     "propriete": "--space-150"
-    },
-    {
-     "fichier": "src/styles/base.css",
-     "ligne": 87,
+     "ligne": 80,
      "selecteur": ".lien-evitement",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 113,
+     "ligne": 106,
      "selecteur": ".badge",
      "propriete": "gap"
     }
@@ -3518,8 +4661,8 @@
    "lieux": [
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 191,
-     "selecteur": "@media (max-width: 767px) .cadre",
+     "ligne": 260,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .cadre",
      "propriete": "padding-bottom"
     }
    ]
@@ -3530,56 +4673,62 @@
    "lieux": [
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 43,
+     "ligne": 44,
      "selecteur": "textarea",
      "propriete": "min-height"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 214,
-     "selecteur": "@media (max-width: 767px) :global(html)",
+     "ligne": 270,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) :global(html)",
      "propriete": "scroll-padding-bottom"
     }
    ]
   },
   {
    "nom": "--space-150",
-   "declare": "local",
+   "declare": "tokens.css",
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 94,
+     "ligne": 135,
+     "selecteur": ".suggestions :global([role='option'])",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 163,
      "selecteur": ".compte",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 105,
+     "ligne": 174,
      "selecteur": ".personne",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 33,
+     "ligne": 37,
      "selecteur": ".bloc-regle",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 34,
+     "ligne": 38,
      "selecteur": ".bloc-regle",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 44,
+     "ligne": 48,
      "selecteur": ".nom",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 81,
-     "selecteur": ".blocs :global(.bloc)",
+     "ligne": 91,
+     "selecteur": ".blocs :global(.bloc--modifiable)",
      "propriete": "padding"
     },
     {
@@ -3590,7 +4739,7 @@
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 114,
+     "ligne": 129,
      "selecteur": "@media (max-width: 1023px) .entree",
      "propriete": "gap"
     },
@@ -3602,7 +4751,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 166,
+     "ligne": 174,
      "selecteur": "@media (max-width: 767px) .ligne-demande",
      "propriete": "gap"
     },
@@ -3614,61 +4763,67 @@
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 80,
-     "selecteur": "@media (min-width: 768px) .nav-libelle",
+     "ligne": 91,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 44,
+     "ligne": 45,
      "selecteur": "textarea",
      "propriete": "padding"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 121,
+     "ligne": 166,
      "selecteur": ".zone-nav",
      "propriete": "padding-top"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 444,
+     "ligne": 472,
      "selecteur": "@media (max-width: 767px) .factures tbody tr",
      "propriete": "padding"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 141,
+     "ligne": 188,
      "selecteur": "tr",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 282,
+     "ligne": 404,
      "selecteur": "thead tr",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 316,
+     "ligne": 391,
      "selecteur": ".lignes :global(li)",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 66,
+     "ligne": 80,
      "selecteur": ".actions-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 166,
+     "ligne": 192,
+     "selecteur": ".message-app [data-message]:not(:empty)",
+     "propriete": "gap"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 193,
      "selecteur": ".message-app [data-message]:not(:empty)",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 115,
+     "ligne": 108,
      "selecteur": ".badge",
      "propriete": "padding"
     }
@@ -3679,32 +4834,56 @@
    "declare": "tokens.css",
    "lieux": [
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 21,
+     "selecteur": ".confirmation",
+     "propriete": "max-width"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 121,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) ul",
+     "propriete": "max-width"
+    },
+    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 284,
+     "ligne": 307,
      "selecteur": ".barres li",
      "propriete": "height"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 128,
+     "ligne": 175,
      "selecteur": "table",
      "propriete": "--colonnes-clients"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 261,
+     "ligne": 382,
      "selecteur": "table",
      "propriete": "--col-echeance"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 268,
+     "ligne": 384,
+     "selecteur": "table",
+     "propriete": "--colonnes-file"
+    },
+    {
+     "fichier": "src/pages/exceptions.astro",
+     "ligne": 390,
      "selecteur": "@container (min-width: 700px) table",
      "propriete": "--colonnes-file"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 198,
+     "ligne": 177,
+     "selecteur": ".message-app:has([data-message]:not(:empty))",
+     "propriete": "max-width"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 285,
      "selecteur": "html:has([data-message]:not(:empty))",
      "propriete": "scroll-padding-top"
     }
@@ -3716,43 +4895,55 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 66,
+     "ligne": 81,
      "selecteur": ".recherche :global(svg)",
      "propriete": "left"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 74,
+     "ligne": 94,
      "selecteur": ".recherche input",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 107,
+     "ligne": 133,
+     "selecteur": ".suggestions :global([role='option'])",
+     "propriete": "gap"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 176,
      "selecteur": ".personne",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 131,
+     "ligne": 200,
      "selecteur": "@media (max-width: 1023px) .barre",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 34,
+     "ligne": 38,
      "selecteur": ".bloc-regle",
      "propriete": "padding"
     },
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 51,
+     "selecteur": ".actions-app",
+     "propriete": "margin-top"
+    },
+    {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 68,
+     "ligne": 77,
      "selecteur": ".objet",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 75,
+     "ligne": 84,
      "selecteur": "dl",
      "propriete": "gap"
     },
@@ -3764,7 +4955,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 175,
+     "ligne": 185,
      "selecteur": "@media (max-width: 767px) td",
      "propriete": "gap"
     },
@@ -3776,7 +4967,7 @@
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 44,
+     "ligne": 45,
      "selecteur": "textarea",
      "propriete": "padding"
     },
@@ -3788,181 +4979,181 @@
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 141,
+     "ligne": 186,
      "selecteur": ".entete-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 171,
+     "ligne": 216,
      "selecteur": "footer",
      "propriete": "padding-top"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 188,
+     "ligne": 231,
      "selecteur": "@media (max-width: 767px) .cadre",
      "propriete": "gap"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 189,
+     "ligne": 232,
      "selecteur": "@media (max-width: 767px) .cadre",
      "propriete": "padding"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 191,
+     "ligne": 232,
      "selecteur": "@media (max-width: 767px) .cadre",
-     "propriete": "padding-bottom"
+     "propriete": "padding"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 200,
+     "ligne": 236,
      "selecteur": "@media (max-width: 767px) main",
      "propriete": "gap"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 209,
+     "ligne": 250,
      "selecteur": "@media (max-width: 767px) .message-app:has([data-message]:empty)",
      "propriete": "margin-top"
     },
     {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 260,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .cadre",
+     "propriete": "padding-bottom"
+    },
+    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 270,
+     "ligne": 293,
      "selecteur": ".barres",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 408,
+     "ligne": 436,
      "selecteur": ".rappel",
      "propriete": "padding-top"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 419,
+     "ligne": 447,
      "selecteur": "@media (max-width: 767px) .cartes",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 123,
+     "ligne": 170,
      "selecteur": ".carte-clients",
      "propriete": "padding"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 142,
+     "ligne": 189,
      "selecteur": "tr",
      "propriete": "padding"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 178,
+     "ligne": 225,
      "selecteur": "tbody tr",
      "propriete": "padding"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 280,
+     "ligne": 342,
      "selecteur": "@media (max-width: 1023px) tbody td",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 255,
+     "ligne": 376,
      "selecteur": ".carte-file",
      "propriete": "padding"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 284,
+     "ligne": 406,
      "selecteur": "thead tr",
      "propriete": "padding"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 315,
+     "ligne": 437,
      "selecteur": "@media (max-width: 767px) .barre-filtres",
      "propriete": "margin-bottom"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 302,
+     "ligne": 372,
      "selecteur": ".pied-regle",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 15,
+     "ligne": 28,
      "selecteur": ".carte-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 60,
+     "ligne": 74,
      "selecteur": ".entete-carte",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 84,
+     "ligne": 98,
      "selecteur": ".app .bouton--compact",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 122,
+     "ligne": 136,
      "selecteur": ".chip-app",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 148,
+     "ligne": 172,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
-     "propriete": "top"
+     "propriete": "inset"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 154,
+     "ligne": 180,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 235,
+     "ligne": 329,
      "selecteur": "@media (max-width: 767px) .carte-app",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 240,
+     "ligne": 334,
      "selecteur": "@media (max-width: 767px) .colonnes-app, .pile-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 6,
-     "selecteur": ":root",
-     "propriete": "--space-250"
-    },
-    {
-     "fichier": "src/styles/base.css",
-     "ligne": 84,
+     "ligne": 77,
      "selecteur": ".lien-evitement",
      "propriete": "left"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 87,
+     "ligne": 80,
      "selecteur": ".lien-evitement",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 96,
+     "ligne": 89,
      "selecteur": ".lien-evitement:focus",
      "propriete": "top"
     }
@@ -3970,7 +5161,7 @@
   },
   {
    "nom": "--space-250",
-   "declare": "local",
+   "declare": "tokens.css",
    "lieux": [
     {
      "fichier": "src/components/app/PanneauDemande.astro",
@@ -3986,38 +5177,38 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 32,
+     "ligne": 33,
      "selecteur": ".bouton",
      "propriete": "padding"
     },
     {
-     "fichier": "src/components/app/BadgePriorite.astro",
-     "ligne": 11,
-     "selecteur": ".badge-priorite",
-     "propriete": "height"
-    },
-    {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 37,
+     "ligne": 52,
      "selecteur": ".barre",
      "propriete": "gap"
     },
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 22,
+     "selecteur": ".confirmation",
+     "propriete": "padding"
+    },
+    {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 50,
+     "ligne": 59,
      "selecteur": ".entree",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 75,
+     "ligne": 84,
      "selecteur": "dl",
      "propriete": "gap"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 73,
-     "selecteur": "@media (min-width: 768px) .nav-app",
+     "ligne": 83,
+     "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-app",
      "propriete": "top"
     },
     {
@@ -4028,121 +5219,145 @@
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 108,
+     "ligne": 153,
      "selecteur": ".cadre",
      "propriete": "gap"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 112,
+     "ligne": 157,
      "selecteur": ".cadre",
      "propriete": "padding"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 132,
+     "ligne": 157,
+     "selecteur": ".cadre",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 157,
+     "selecteur": ".cadre",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 157,
+     "selecteur": ".cadre",
+     "propriete": "padding"
+    },
+    {
+     "fichier": "src/layouts/App.astro",
+     "ligne": 177,
      "selecteur": "main",
      "propriete": "gap"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 141,
+     "ligne": 186,
      "selecteur": ".entete-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 161,
+     "ligne": 206,
      "selecteur": ".message-app:has([data-message]:empty)",
      "propriete": "margin-top"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 170,
+     "ligne": 215,
      "selecteur": "footer",
      "propriete": "gap"
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 181,
+     "ligne": 226,
      "selecteur": ".pied-actions",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 262,
+     "ligne": 285,
      "selecteur": ".cartes",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 206,
+     "ligne": 327,
      "selecteur": ".taux",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 245,
+     "ligne": 366,
      "selecteur": ".barre-filtres",
      "propriete": "gap"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 246,
+     "ligne": 367,
      "selecteur": ".barre-filtres",
      "propriete": "margin-bottom"
     },
     {
+     "fichier": "src/pages/exceptions.astro",
+     "ligne": 384,
+     "selecteur": "table",
+     "propriete": "--colonnes-file"
+    },
+    {
      "fichier": "src/pages/journal.astro",
-     "ligne": 108,
+     "ligne": 135,
      "selecteur": ".entrees",
      "propriete": "margin-top"
     },
     {
      "fichier": "src/pages/journal.astro",
-     "ligne": 114,
-     "selecteur": "[data-sans-resultat]",
+     "ligne": 141,
+     "selecteur": "[data-filtres]:not([hidden]) ~ .vide-app",
      "propriete": "margin-top"
     },
     {
+     "fichier": "src/pages/regles.astro",
+     "ligne": 377,
+     "selecteur": "[data-liste-changements]",
+     "propriete": "padding-left"
+    },
+    {
      "fichier": "src/styles/app.css",
-     "ligne": 17,
+     "ligne": 30,
      "selecteur": ".carte-app",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 45,
+     "ligne": 59,
      "selecteur": ".colonnes-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 51,
+     "ligne": 65,
      "selecteur": ".pile-app",
      "propriete": "gap"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 207,
+     "ligne": 294,
      "selecteur": ".vide-app",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 245,
+     "ligne": 339,
      "selecteur": "@media (max-width: 767px) .app .bouton--compact",
      "propriete": "padding"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 7,
-     "selecteur": ":root",
-     "propriete": "--space-350"
-    },
-    {
-     "fichier": "src/styles/base.css",
-     "ligne": 19,
+     "ligne": 12,
      "selecteur": "html",
      "propriete": "scroll-padding-top"
     }
@@ -4154,32 +5369,14 @@
    "lieux": [
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 55,
+     "ligne": 59,
      "selecteur": ".numero",
      "propriete": "width"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 56,
+     "ligne": 60,
      "selecteur": ".numero",
-     "propriete": "height"
-    },
-    {
-     "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 80,
-     "selecteur": ".blocs :global(.bloc)",
-     "propriete": "min-height"
-    },
-    {
-     "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 114,
-     "selecteur": ".blocs :global(.retirer)",
-     "propriete": "width"
-    },
-    {
-     "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 115,
-     "selecteur": ".blocs :global(.retirer)",
      "propriete": "height"
     },
     {
@@ -4190,9 +5387,15 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 289,
+     "ligne": 312,
      "selecteur": ".barre-mois",
      "propriete": "max-width"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 285,
+     "selecteur": "html:has([data-message]:not(:empty))",
+     "propriete": "scroll-padding-top"
     }
    ]
   },
@@ -4202,26 +5405,32 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 121,
+     "ligne": 190,
      "selecteur": ".initiales",
      "propriete": "width"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 122,
+     "ligne": 191,
      "selecteur": ".initiales",
      "propriete": "height"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 268,
+     "ligne": 390,
      "selecteur": "@container (min-width: 700px) table",
      "propriete": "--colonnes-file"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 83,
-     "selecteur": ".app .bouton--compact",
+     "ligne": 220,
+     "selecteur": ".message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']) [data-message-icone]",
+     "propriete": "width"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 221,
+     "selecteur": ".message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']) [data-message-icone]",
      "propriete": "height"
     }
    ]
@@ -4232,50 +5441,32 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 45,
+     "ligne": 60,
      "selecteur": ".logo-app",
      "propriete": "width"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 46,
+     "ligne": 61,
      "selecteur": ".logo-app",
      "propriete": "height"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 73,
-     "selecteur": ".recherche input",
-     "propriete": "height"
-    },
-    {
-     "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 74,
+     "ligne": 94,
      "selecteur": ".recherche input",
      "propriete": "padding"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 106,
+     "ligne": 175,
      "selecteur": ".personne",
      "propriete": "height"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 44,
-     "selecteur": "a",
-     "propriete": "width"
-    },
-    {
-     "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 45,
-     "selecteur": "a",
-     "propriete": "height"
-    },
-    {
-     "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 115,
-     "selecteur": "@media (max-width: 767px) a",
+     "ligne": 129,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) a",
      "propriete": "height"
     },
     {
@@ -4286,15 +5477,9 @@
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 102,
+     "ligne": 147,
      "selecteur": ".cadre",
      "propriete": "grid-template-columns"
-    },
-    {
-     "fichier": "src/styles/app.css",
-     "ligne": 244,
-     "selecteur": "@media (max-width: 767px) .app .bouton--compact",
-     "propriete": "height"
     }
    ]
   },
@@ -4310,19 +5495,19 @@
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 290,
+     "ligne": 313,
      "selecteur": ".barre-mois",
      "propriete": "height"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 128,
+     "ligne": 175,
      "selecteur": "table",
      "propriete": "--colonnes-clients"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 260,
+     "ligne": 381,
      "selecteur": "table",
      "propriete": "--col-commande"
     }
@@ -4334,55 +5519,67 @@
    "lieux": [
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 130,
-     "selecteur": "@media (max-width: 767px) .blocs :global(.bloc--modifiable)",
+     "ligne": 148,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .blocs :global(.bloc--modifiable)",
      "propriete": "min-height"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 134,
-     "selecteur": "@media (max-width: 767px) .blocs :global(.retirer)",
+     "ligne": 152,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .blocs :global(.retirer)",
      "propriete": "min-height"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 138,
-     "selecteur": "@media (max-width: 767px) .blocs :global(.retirer)",
+     "ligne": 156,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .blocs :global(.retirer)",
      "propriete": "width"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 95,
+     "ligne": 103,
      "selecteur": "button",
      "propriete": "min-height"
     },
     {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 164,
+     "selecteur": "@media (max-height: 500px) and (pointer: coarse) a",
+     "propriete": "height"
+    },
+    {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 203,
+     "ligne": 250,
      "selecteur": "a",
      "propriete": "min-height"
     },
     {
+     "fichier": "src/pages/exceptions.astro",
+     "ligne": 321,
+     "selecteur": ".a-confirmer a",
+     "propriete": "min-height"
+    },
+    {
      "fichier": "src/styles/app.css",
-     "ligne": 94,
+     "ligne": 108,
      "selecteur": ".lien-app",
      "propriete": "min-height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 121,
+     "ligne": 135,
      "selecteur": ".chip-app",
      "propriete": "height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 179,
+     "ligne": 270,
      "selecteur": ".message-app button",
      "propriete": "width"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 180,
+     "ligne": 271,
      "selecteur": ".message-app button",
      "propriete": "height"
     }
@@ -4394,13 +5591,13 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 35,
+     "ligne": 36,
      "selecteur": ".bouton",
      "propriete": "font-family"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 24,
+     "ligne": 37,
      "selecteur": ".titre-app",
      "propriete": "font-family"
     }
@@ -4412,49 +5609,67 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 37,
+     "ligne": 38,
      "selecteur": ".bouton",
      "propriete": "line-height"
     },
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 138,
+     "selecteur": ".suggestions :global([role='option'])",
+     "propriete": "line-height"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 213,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .recherche input",
+     "propriete": "line-height"
+    },
+    {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 61,
+     "ligne": 70,
      "selecteur": ".auteur",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 100,
+     "ligne": 108,
      "selecteur": "button",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 134,
+     "ligne": 142,
      "selecteur": ".montant",
      "propriete": "line-height"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 206,
+     "ligne": 253,
      "selecteur": "a",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 26,
+     "ligne": 39,
      "selecteur": ".titre-app",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 247,
+     "ligne": 208,
+     "selecteur": ".message-app [data-message-titre]",
+     "propriete": "line-height"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 341,
      "selecteur": "@media (max-width: 767px) .app .bouton--compact",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 34,
+     "ligne": 27,
      "selecteur": "body",
      "propriete": "line-height"
     }
@@ -4466,43 +5681,61 @@
    "lieux": [
     {
      "fichier": "src/components/Bouton.astro",
-     "ligne": 36,
+     "ligne": 37,
      "selecteur": ".bouton",
      "propriete": "font-size"
     },
     {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 137,
+     "selecteur": ".suggestions :global([role='option'])",
+     "propriete": "font-size"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 212,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .recherche input",
+     "propriete": "font-size"
+    },
+    {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 99,
+     "ligne": 107,
      "selecteur": "button",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 133,
+     "ligne": 141,
      "selecteur": ".montant",
      "propriete": "font-size"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 205,
+     "ligne": 252,
      "selecteur": "a",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 25,
+     "ligne": 38,
      "selecteur": ".titre-app",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 246,
+     "ligne": 207,
+     "selecteur": ".message-app [data-message-titre]",
+     "propriete": "font-size"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 340,
      "selecteur": "@media (max-width: 767px) .app .bouton--compact",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 33,
+     "ligne": 26,
      "selecteur": "body",
      "propriete": "font-size"
     }
@@ -4514,37 +5747,43 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 79,
+     "ligne": 98,
      "selecteur": ".recherche input",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 112,
+     "ligne": 157,
+     "selecteur": ".suggestions :global(.detail)",
+     "propriete": "line-height"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 181,
      "selecteur": ".personne",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 39,
+     "ligne": 43,
      "selecteur": ".bloc-regle",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 37,
+     "ligne": 57,
      "selecteur": "dt, .precision",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 60,
+     "ligne": 64,
      "selecteur": ".numero",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 78,
+     "ligne": 87,
      "selecteur": "dl",
      "propriete": "line-height"
     },
@@ -4556,7 +5795,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 180,
+     "ligne": 190,
      "selecteur": "@media (max-width: 767px) .montant",
      "propriete": "line-height"
     },
@@ -4568,73 +5807,97 @@
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 37,
+     "ligne": 38,
      "selecteur": "label",
      "propriete": "line-height"
     },
     {
+     "fichier": "src/components/app/SaisieMotif.astro",
+     "ligne": 68,
+     "selecteur": ".erreur-motif",
+     "propriete": "line-height"
+    },
+    {
      "fichier": "src/layouts/App.astro",
-     "ligne": 175,
+     "ligne": 220,
      "selecteur": "footer",
      "propriete": "line-height"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 307,
+     "ligne": 330,
      "selecteur": ".factures",
      "propriete": "line-height"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 365,
+     "ligne": 361,
+     "selecteur": ".factures thead th",
+     "propriete": "line-height"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 393,
      "selecteur": ".verifications",
      "propriete": "line-height"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 182,
+     "ligne": 197,
+     "selecteur": "thead tr",
+     "propriete": "line-height"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 229,
      "selecteur": "tbody tr",
      "propriete": "line-height"
     },
     {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 290,
+     "selecteur": ".second",
+     "propriete": "line-height"
+    },
+    {
      "fichier": "src/pages/regles.astro",
-     "ligne": 333,
+     "ligne": 408,
      "selecteur": ".lignes :global(.client)",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 37,
+     "ligne": 51,
      "selecteur": ".petit",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 86,
+     "ligne": 100,
      "selecteur": ".app .bouton--compact",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 100,
+     "ligne": 114,
      "selecteur": ".lien-app",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 128,
+     "ligne": 142,
      "selecteur": ".chip-app",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 159,
+     "ligne": 186,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
      "propriete": "line-height"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 118,
+     "ligne": 111,
      "selecteur": ".badge",
      "propriete": "line-height"
     }
@@ -4646,43 +5909,49 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 78,
+     "ligne": 97,
      "selecteur": ".recherche input",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 111,
+     "ligne": 156,
+     "selecteur": ".suggestions :global(.detail)",
+     "propriete": "font-size"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 180,
      "selecteur": ".personne",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/BlocRegle.astro",
-     "ligne": 38,
+     "ligne": 42,
      "selecteur": ".bloc-regle",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/CarteChiffre.astro",
-     "ligne": 36,
+     "ligne": 56,
      "selecteur": "dt, .precision",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/CarteRegle.astro",
-     "ligne": 59,
+     "ligne": 63,
      "selecteur": ".numero",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 60,
+     "ligne": 69,
      "selecteur": ".auteur",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 77,
+     "ligne": 86,
      "selecteur": "dl",
      "propriete": "font-size"
     },
@@ -4694,7 +5963,7 @@
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 179,
+     "ligne": 189,
      "selecteur": "@media (max-width: 767px) .montant",
      "propriete": "font-size"
     },
@@ -4706,73 +5975,97 @@
     },
     {
      "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 36,
+     "ligne": 37,
      "selecteur": "label",
      "propriete": "font-size"
     },
     {
+     "fichier": "src/components/app/SaisieMotif.astro",
+     "ligne": 67,
+     "selecteur": ".erreur-motif",
+     "propriete": "font-size"
+    },
+    {
      "fichier": "src/layouts/App.astro",
-     "ligne": 174,
+     "ligne": 219,
      "selecteur": "footer",
      "propriete": "font-size"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 306,
+     "ligne": 329,
      "selecteur": ".factures",
      "propriete": "font-size"
     },
     {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 364,
+     "ligne": 360,
+     "selecteur": ".factures thead th",
+     "propriete": "font-size"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 392,
      "selecteur": ".verifications",
      "propriete": "font-size"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 181,
+     "ligne": 196,
+     "selecteur": "thead tr",
+     "propriete": "font-size"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 228,
      "selecteur": "tbody tr",
      "propriete": "font-size"
     },
     {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 289,
+     "selecteur": ".second",
+     "propriete": "font-size"
+    },
+    {
      "fichier": "src/pages/regles.astro",
-     "ligne": 332,
+     "ligne": 407,
      "selecteur": ".lignes :global(.client)",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 36,
+     "ligne": 50,
      "selecteur": ".petit",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 85,
+     "ligne": 99,
      "selecteur": ".app .bouton--compact",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 99,
+     "ligne": 113,
      "selecteur": ".lien-app",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 127,
+     "ligne": 141,
      "selecteur": ".chip-app",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/app.css",
-     "ligne": 158,
+     "ligne": 185,
      "selecteur": ".message-app:has([data-message]:not(:empty))",
      "propriete": "font-size"
     },
     {
      "fichier": "src/styles/base.css",
-     "ligne": 117,
+     "ligne": 110,
      "selecteur": ".badge",
      "propriete": "font-size"
     }
@@ -4784,19 +6077,19 @@
    "lieux": [
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 192,
+     "ligne": 239,
      "selecteur": "tbody th",
      "propriete": "font-weight"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 231,
+     "ligne": 291,
      "selecteur": ".second",
      "propriete": "font-weight"
     },
     {
      "fichier": "src/pages/clients/index.astro",
-     "ligne": 286,
+     "ligne": 351,
      "selecteur": "@media (max-width: 1023px) .libelle-mobile",
      "propriete": "font-weight"
     }
@@ -4820,20 +6113,26 @@
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 94,
+     "ligne": 104,
      "selecteur": "dt",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 147,
+     "ligne": 155,
      "selecteur": ".second",
      "propriete": "line-height"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 64,
+     "ligne": 74,
      "selecteur": ".nav-libelle",
+     "propriete": "line-height"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 139,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-libelle",
      "propriete": "line-height"
     },
     {
@@ -4843,50 +6142,26 @@
      "propriete": "line-height"
     },
     {
-     "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 67,
-     "selecteur": ".erreur-motif",
-     "propriete": "line-height"
-    },
-    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 274,
+     "ligne": 297,
      "selecteur": ".barres",
      "propriete": "line-height"
     },
     {
-     "fichier": "src/pages/clients/[id].astro",
-     "ligne": 338,
-     "selecteur": ".factures thead th",
-     "propriete": "line-height"
-    },
-    {
-     "fichier": "src/pages/clients/index.astro",
-     "ligne": 150,
-     "selecteur": "thead tr",
-     "propriete": "line-height"
-    },
-    {
-     "fichier": "src/pages/clients/index.astro",
-     "ligne": 230,
-     "selecteur": ".second",
-     "propriete": "line-height"
-    },
-    {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 218,
+     "ligne": 339,
      "selecteur": ".taux dt, .formule",
      "propriete": "line-height"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 288,
+     "ligne": 410,
      "selecteur": "thead tr",
      "propriete": "line-height"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 339,
+     "ligne": 414,
      "selecteur": ".lignes :global(.second)",
      "propriete": "line-height"
     }
@@ -4910,20 +6185,26 @@
     },
     {
      "fichier": "src/components/app/EntreeJournal.astro",
-     "ligne": 93,
+     "ligne": 103,
      "selecteur": "dt",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/LigneDemande.astro",
-     "ligne": 146,
+     "ligne": 154,
      "selecteur": ".second",
      "propriete": "font-size"
     },
     {
      "fichier": "src/components/app/NavigationApp.astro",
-     "ligne": 63,
+     "ligne": 73,
      "selecteur": ".nav-libelle",
+     "propriete": "font-size"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 138,
+     "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-libelle",
      "propriete": "font-size"
     },
     {
@@ -4933,50 +6214,26 @@
      "propriete": "font-size"
     },
     {
-     "fichier": "src/components/app/SaisieMotif.astro",
-     "ligne": 66,
-     "selecteur": ".erreur-motif",
-     "propriete": "font-size"
-    },
-    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 273,
+     "ligne": 296,
      "selecteur": ".barres",
      "propriete": "font-size"
     },
     {
-     "fichier": "src/pages/clients/[id].astro",
-     "ligne": 337,
-     "selecteur": ".factures thead th",
-     "propriete": "font-size"
-    },
-    {
-     "fichier": "src/pages/clients/index.astro",
-     "ligne": 149,
-     "selecteur": "thead tr",
-     "propriete": "font-size"
-    },
-    {
-     "fichier": "src/pages/clients/index.astro",
-     "ligne": 229,
-     "selecteur": ".second",
-     "propriete": "font-size"
-    },
-    {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 217,
+     "ligne": 338,
      "selecteur": ".taux dt, .formule",
      "propriete": "font-size"
     },
     {
      "fichier": "src/pages/exceptions.astro",
-     "ligne": 287,
+     "ligne": 409,
      "selecteur": "thead tr",
      "propriete": "font-size"
     },
     {
      "fichier": "src/pages/regles.astro",
-     "ligne": 338,
+     "ligne": 413,
      "selecteur": ".lignes :global(.second)",
      "propriete": "font-size"
     }
@@ -5000,7 +6257,7 @@
    "lieux": [
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 152,
+     "ligne": 197,
      "selecteur": "h1",
      "propriete": "font-family"
     }
@@ -5012,7 +6269,7 @@
    "lieux": [
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 154,
+     "ligne": 199,
      "selecteur": "h1",
      "propriete": "line-height"
     }
@@ -5024,7 +6281,7 @@
    "lieux": [
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 153,
+     "ligne": 198,
      "selecteur": "h1",
      "propriete": "font-size"
     }
@@ -5036,7 +6293,7 @@
    "lieux": [
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 156,
+     "ligne": 201,
      "selecteur": "h1",
      "propriete": "letter-spacing"
     }
@@ -5048,7 +6305,7 @@
    "lieux": [
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 155,
+     "ligne": 200,
      "selecteur": "h1",
      "propriete": "font-weight"
     }
@@ -5078,7 +6335,7 @@
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 205,
+     "ligne": 246,
      "selecteur": "@media (max-width: 767px) h1",
      "propriete": "line-height"
     }
@@ -5096,7 +6353,7 @@
     },
     {
      "fichier": "src/layouts/App.astro",
-     "ligne": 204,
+     "ligne": 245,
      "selecteur": "@media (max-width: 767px) h1",
      "propriete": "font-size"
     }
@@ -5120,13 +6377,19 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 50,
+     "ligne": 65,
      "selecteur": ".logo-app",
      "propriete": "font-family"
     },
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 43,
+     "selecteur": "h2",
+     "propriete": "font-family"
+    },
+    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 347,
+     "ligne": 370,
      "selecteur": ".verdict",
      "propriete": "font-family"
     }
@@ -5138,13 +6401,19 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 52,
+     "ligne": 67,
      "selecteur": ".logo-app",
      "propriete": "line-height"
     },
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 45,
+     "selecteur": "h2",
+     "propriete": "line-height"
+    },
+    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 349,
+     "ligne": 372,
      "selecteur": ".verdict",
      "propriete": "line-height"
     }
@@ -5156,15 +6425,33 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 51,
+     "ligne": 66,
      "selecteur": ".logo-app",
      "propriete": "font-size"
     },
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 44,
+     "selecteur": "h2",
+     "propriete": "font-size"
+    },
+    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 348,
+     "ligne": 371,
      "selecteur": ".verdict",
      "propriete": "font-size"
+    }
+   ]
+  },
+  {
+   "nom": "--title-sm-tracking",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 47,
+     "selecteur": "h2",
+     "propriete": "letter-spacing"
     }
    ]
   },
@@ -5174,14 +6461,248 @@
    "lieux": [
     {
      "fichier": "src/components/app/BarreApp.astro",
-     "ligne": 53,
+     "ligne": 68,
      "selecteur": ".logo-app",
      "propriete": "font-weight"
     },
     {
+     "fichier": "src/components/app/Confirmation.astro",
+     "ligne": 46,
+     "selecteur": "h2",
+     "propriete": "font-weight"
+    },
+    {
      "fichier": "src/pages/clients/[id].astro",
-     "ligne": 350,
+     "ligne": 373,
      "selecteur": ".verdict",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 209,
+     "selecteur": ".message-app [data-message-titre]",
+     "propriete": "font-weight"
+    }
+   ]
+  },
+  {
+   "nom": "--weight-medium",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/Bouton.astro",
+     "ligne": 75,
+     "selecteur": ".bouton--secondaire",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 182,
+     "selecteur": ".personne",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 82,
+     "selecteur": ".blocs :global(.bloc)",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/EntreeJournal.astro",
+     "ligne": 71,
+     "selecteur": ".auteur",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 109,
+     "selecteur": "button",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 137,
+     "selecteur": ".motif-ligne strong",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/SaisieMotif.astro",
+     "ligne": 39,
+     "selecteur": "label",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 338,
+     "selecteur": ".factures th, .factures td",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 254,
+     "selecteur": "a",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/regles.astro",
+     "ligne": 409,
+     "selecteur": ".lignes :global(.client)",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/regles.astro",
+     "ligne": 424,
+     "selecteur": "strong",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 40,
+     "selecteur": ".titre-app",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 88,
+     "selecteur": ".app .bouton--verre",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 143,
+     "selecteur": ".chip-app",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/styles/base.css",
+     "ligne": 112,
+     "selecteur": ".badge",
+     "propriete": "font-weight"
+    }
+   ]
+  },
+  {
+   "nom": "--weight-regular",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 86,
+     "selecteur": "th",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 156,
+     "selecteur": ".second",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/LigneDemande.astro",
+     "ligne": 204,
+     "selecteur": "@media (max-width: 767px) .libelle-mobile",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 343,
+     "selecteur": ".factures td.texte-secondaire",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/exceptions.astro",
+     "ligne": 340,
+     "selecteur": ".taux dt, .formule",
+     "propriete": "font-weight"
+    }
+   ]
+  },
+  {
+   "nom": "--weight-semibold",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/Bouton.astro",
+     "ligne": 48,
+     "selecteur": ".bouton--principal",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/BadgePriorite.astro",
+     "ligne": 18,
+     "selecteur": ".badge-priorite",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/BarreApp.astro",
+     "ligne": 194,
+     "selecteur": ".initiales",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/BlocRegle.astro",
+     "ligne": 48,
+     "selecteur": ".numero",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/CarteRegle.astro",
+     "ligne": 65,
+     "selecteur": ".numero",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/EntreeJournal.astro",
+     "ligne": 105,
+     "selecteur": "dt",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/EtatErreur.astro",
+     "ligne": 23,
+     "selecteur": ".erreur-titre",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/NavigationApp.astro",
+     "ligne": 75,
+     "selecteur": ".nav-libelle",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/components/app/PanneauDemande.astro",
+     "ligne": 98,
+     "selecteur": "h3",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/clients/[id].astro",
+     "ligne": 362,
+     "selecteur": ".factures thead th",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/clients/index.astro",
+     "ligne": 208,
+     "selecteur": "thead th",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/pages/exceptions.astro",
+     "ligne": 415,
+     "selecteur": "thead th",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/styles/app.css",
+     "ligne": 115,
+     "selecteur": ".lien-app",
+     "propriete": "font-weight"
+    },
+    {
+     "fichier": "src/styles/base.css",
+     "ligne": 84,
+     "selecteur": ".lien-evitement",
      "propriete": "font-weight"
     }
    ]
@@ -5190,7 +6711,7 @@
  "valeursEnDur": [
   {
    "fichier": "src/components/Badge.astro",
-   "ligne": 16,
+   "ligne": 17,
    "selecteur": "",
    "propriete": "gabarit",
    "zone": "gabarit",
@@ -5200,19 +6721,7 @@
   },
   {
    "fichier": "src/components/Bouton.astro",
-   "ligne": 31,
-   "selecteur": ".bouton",
-   "propriete": "height",
-   "zone": "css",
-   "categorie": "dimension",
-   "valeur": "48px",
-   "memeValeur": [
-    "--space-600"
-   ]
-  },
-  {
-   "fichier": "src/components/Bouton.astro",
-   "ligne": 41,
+   "ligne": 42,
    "selecteur": ".bouton",
    "propriete": "transition",
    "zone": "css",
@@ -5222,7 +6731,7 @@
   },
   {
    "fichier": "src/components/Bouton.astro",
-   "ligne": 41,
+   "ligne": 42,
    "selecteur": ".bouton",
    "propriete": "transition",
    "zone": "css",
@@ -5232,78 +6741,12 @@
   },
   {
    "fichier": "src/components/Bouton.astro",
-   "ligne": 47,
-   "selecteur": ".bouton--principal",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/Bouton.astro",
-   "ligne": 64,
-   "selecteur": ".bouton--secondaire",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/Bouton.astro",
-   "ligne": 66,
-   "selecteur": ".bouton--secondaire",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/Bouton.astro",
-   "ligne": 77,
+   "ligne": 86,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
    "categorie": "rupture",
    "valeur": "767px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/Etiquette.astro",
-   "ligne": 16,
-   "selecteur": ".etiquette",
-   "propriete": "height",
-   "zone": "css",
-   "categorie": "dimension",
-   "valeur": "24px",
-   "memeValeur": [
-    "--space-300",
-    "--grid-desktop-gutter"
-   ]
-  },
-  {
-   "fichier": "src/components/Etiquette.astro",
-   "ligne": 19,
-   "selecteur": ".etiquette",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
    "memeValeur": []
   },
   {
@@ -5317,30 +6760,8 @@
    "memeValeur": []
   },
   {
-   "fichier": "src/components/Icone.astro",
-   "ligne": 13,
-   "selecteur": "",
-   "propriete": "gabarit",
-   "zone": "gabarit",
-   "categorie": "attribut",
-   "valeur": "1.8",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/BadgePriorite.astro",
-   "ligne": 18,
-   "selecteur": ".badge-priorite",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
    "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 59,
+   "ligne": 74,
    "selecteur": ".recherche",
    "propriete": "flex",
    "zone": "css",
@@ -5350,60 +6771,17 @@
   },
   {
    "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 76,
-   "selecteur": ".recherche input",
-   "propriete": "border",
+   "ligne": 116,
+   "selecteur": ".suggestions",
+   "propriete": "z-index",
    "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
+   "categorie": "plan",
+   "valeur": "4",
    "memeValeur": []
   },
   {
    "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 109,
-   "selecteur": ".personne",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 113,
-   "selecteur": ".personne",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 125,
-   "selecteur": ".initiales",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 128,
+   "ligne": 197,
    "selecteur": "@media (max-width: 1023px)",
    "propriete": "media",
    "zone": "css",
@@ -5413,7 +6791,17 @@
   },
   {
    "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 141,
+   "ligne": 210,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse)",
+   "propriete": "media",
+   "zone": "css",
+   "categorie": "rupture",
+   "valeur": "767px",
+   "memeValeur": []
+  },
+  {
+   "fichier": "src/components/app/BarreApp.astro",
+   "ligne": 218,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
@@ -5423,7 +6811,7 @@
   },
   {
    "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 148,
+   "ligne": 225,
    "selecteur": "@media (max-width: 767px) .nom",
    "propriete": "width",
    "zone": "css",
@@ -5433,7 +6821,7 @@
   },
   {
    "fichier": "src/components/app/BarreApp.astro",
-   "ligne": 149,
+   "ligne": 226,
    "selecteur": "@media (max-width: 767px) .nom",
    "propriete": "height",
    "zone": "css",
@@ -5443,29 +6831,7 @@
   },
   {
    "fichier": "src/components/app/BlocRegle.astro",
-   "ligne": 36,
-   "selecteur": ".bloc-regle",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/BlocRegle.astro",
-   "ligne": 44,
-   "selecteur": ".numero",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/BlocRegle.astro",
-   "ligne": 49,
+   "ligne": 53,
    "selecteur": ".corps",
    "propriete": "flex",
    "zone": "css",
@@ -5475,7 +6841,17 @@
   },
   {
    "fichier": "src/components/app/CarteChiffre.astro",
-   "ligne": 45,
+   "ligne": 28,
+   "selecteur": "",
+   "propriete": "gabarit",
+   "zone": "gabarit",
+   "categorie": "attribut",
+   "valeur": "24",
+   "memeValeur": []
+  },
+  {
+   "fichier": "src/components/app/CarteChiffre.astro",
+   "ligne": 65,
    "selecteur": ".valeur",
    "propriete": "font-size",
    "zone": "css",
@@ -5485,7 +6861,7 @@
   },
   {
    "fichier": "src/components/app/CarteChiffre.astro",
-   "ligne": 68,
+   "ligne": 117,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
@@ -5494,61 +6870,18 @@
    "memeValeur": []
   },
   {
-   "fichier": "src/components/app/CarteRegle.astro",
-   "ligne": 61,
-   "selecteur": ".numero",
-   "propriete": "font-weight",
+   "fichier": "src/components/app/CarteChiffre.astro",
+   "ligne": 120,
+   "selecteur": "@media (max-width: 767px) .valeur",
+   "propriete": "font-size",
    "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/CarteRegle.astro",
-   "ligne": 84,
-   "selecteur": ".blocs :global(.bloc)",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/CarteRegle.astro",
-   "ligne": 88,
-   "selecteur": ".blocs :global(.bloc--modifiable)",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
+   "categorie": "typographie",
+   "valeur": "18cqi",
    "memeValeur": []
   },
   {
    "fichier": "src/components/app/CarteRegle.astro",
-   "ligne": 106,
-   "selecteur": ".blocs :global(.bloc--modifiable:focus-within)",
-   "propriete": "outline",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "2px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/CarteRegle.astro",
-   "ligne": 107,
+   "ligne": 125,
    "selecteur": ".blocs :global(.bloc--modifiable:focus-within)",
    "propriete": "outline-offset",
    "zone": "css",
@@ -5558,8 +6891,8 @@
   },
   {
    "fichier": "src/components/app/CarteRegle.astro",
-   "ligne": 127,
-   "selecteur": "@media (max-width: 767px)",
+   "ligne": 145,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse)",
    "propriete": "media",
    "zone": "css",
    "categorie": "rupture",
@@ -5567,51 +6900,8 @@
    "memeValeur": []
   },
   {
-   "fichier": "src/components/app/CarteRegle.astro",
-   "ligne": 130,
-   "selecteur": "@media (max-width: 767px) .blocs :global(.bloc--modifiable)",
-   "propriete": "min-height",
-   "zone": "css",
-   "categorie": "dimension",
-   "valeur": "2px",
-   "memeValeur": []
-  },
-  {
    "fichier": "src/components/app/EntreeJournal.astro",
-   "ligne": 62,
-   "selecteur": ".auteur",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/EntreeJournal.astro",
-   "ligne": 95,
-   "selecteur": "dt",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/EntreeJournal.astro",
-   "ligne": 107,
+   "ligne": 122,
    "selecteur": "@media (max-width: 1023px)",
    "propriete": "media",
    "zone": "css",
@@ -5620,75 +6910,8 @@
    "memeValeur": []
   },
   {
-   "fichier": "src/components/app/EtatErreur.astro",
-   "ligne": 23,
-   "selecteur": ".erreur-titre",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 58,
-   "selecteur": ".ligne-demande",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 78,
-   "selecteur": "th",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "400",
-   "memeValeur": [
-    "--text-lg-weight",
-    "--text-md-weight",
-    "--text-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 101,
-   "selecteur": "button",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 119,
-   "selecteur": "button:focus-visible::after",
-   "propriete": "outline",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "2px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 120,
+   "ligne": 128,
    "selecteur": "button:focus-visible::after",
    "propriete": "outline-offset",
    "zone": "css",
@@ -5698,71 +6921,12 @@
   },
   {
    "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 129,
-   "selecteur": ".motif-ligne strong",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 148,
-   "selecteur": ".second",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "400",
-   "memeValeur": [
-    "--text-lg-weight",
-    "--text-md-weight",
-    "--text-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 163,
+   "ligne": 171,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
    "categorie": "rupture",
    "valeur": "767px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/LigneDemande.astro",
-   "ligne": 191,
-   "selecteur": "@media (max-width: 767px) .libelle-mobile",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "400",
-   "memeValeur": [
-    "--text-lg-weight",
-    "--text-md-weight",
-    "--text-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/ListeFaits.astro",
-   "ligne": 37,
-   "selecteur": ".faits-app div + div",
-   "propriete": "border-top",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
    "memeValeur": []
   },
   {
@@ -5777,30 +6941,8 @@
   },
   {
    "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 47,
-   "selecteur": "a",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 65,
-   "selecteur": ".nav-libelle",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 70,
-   "selecteur": "@media (min-width: 768px)",
+   "ligne": 80,
+   "selecteur": "@media (min-width: 768px) and (not (pointer: coarse))",
    "propriete": "media",
    "zone": "css",
    "categorie": "rupture",
@@ -5809,8 +6951,8 @@
   },
   {
    "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 79,
-   "selecteur": "@media (min-width: 768px) .nav-libelle",
+   "ligne": 85,
+   "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-app",
    "propriete": "z-index",
    "zone": "css",
    "categorie": "plan",
@@ -5819,18 +6961,8 @@
   },
   {
    "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 82,
-   "selecteur": "@media (min-width: 768px) .nav-libelle",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 95,
-   "selecteur": "@media (max-width: 767px)",
+   "ligne": 106,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse)",
    "propriete": "media",
    "zone": "css",
    "categorie": "rupture",
@@ -5839,85 +6971,42 @@
   },
   {
    "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 99,
-   "selecteur": "@media (max-width: 767px) .nav-app",
-   "propriete": "z-index",
+   "ligne": 138,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-libelle",
+   "propriete": "font-size",
    "zone": "css",
-   "categorie": "plan",
-   "valeur": "5",
+   "categorie": "typographie",
+   "valeur": "14px",
    "memeValeur": []
   },
   {
    "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 101,
-   "selecteur": "@media (max-width: 767px) .nav-app",
-   "propriete": "border-top",
+   "ligne": 139,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-libelle",
+   "propriete": "line-height",
    "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
+   "categorie": "typographie",
+   "valeur": "18px",
    "memeValeur": []
   },
   {
-   "fichier": "src/components/app/PanneauDemande.astro",
-   "ligne": 98,
-   "selecteur": "h3",
-   "propriete": "font-weight",
+   "fichier": "src/components/app/NavigationApp.astro",
+   "ligne": 144,
+   "selecteur": "@media (max-width: 359px)",
+   "propriete": "media",
    "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/SaisieMotif.astro",
-   "ligne": 19,
-   "selecteur": "",
-   "propriete": "gabarit",
-   "zone": "gabarit",
-   "categorie": "attribut",
-   "valeur": "14",
+   "categorie": "rupture",
+   "valeur": "359px",
    "memeValeur": []
   },
   {
-   "fichier": "src/components/app/SaisieMotif.astro",
-   "ligne": 38,
-   "selecteur": "label",
-   "propriete": "font-weight",
+   "fichier": "src/components/app/NavigationApp.astro",
+   "ligne": 155,
+   "selecteur": "@media (max-height: 500px) and (pointer: coarse)",
+   "propriete": "media",
    "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/components/app/SaisieMotif.astro",
-   "ligne": 46,
-   "selecteur": "textarea",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/app/SaisieMotif.astro",
-   "ligne": 58,
-   "selecteur": "textarea[aria-invalid='true']",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "2px",
+   "categorie": "rupture",
+   "valeur": "500px",
    "memeValeur": []
   },
   {
@@ -5952,7 +7041,7 @@
   },
   {
    "fichier": "src/layouts/App.astro",
-   "ligne": 40,
+   "ligne": 43,
    "selecteur": "",
    "propriete": "gabarit",
    "zone": "gabarit",
@@ -5960,33 +7049,44 @@
    "valeur": "#121516",
    "memeValeur": [
     "--neutral-900",
+    "--color-bg-inverse",
     "--color-text-primary",
     "--color-focus-ring"
    ]
   },
   {
    "fichier": "src/layouts/App.astro",
-   "ligne": 110,
+   "ligne": 155,
    "selecteur": ".cadre",
    "propriete": "min-height",
    "zone": "css",
    "categorie": "dimension",
-   "valeur": "100vh",
+   "valeur": "100dvh",
    "memeValeur": []
   },
   {
    "fichier": "src/layouts/App.astro",
-   "ligne": 172,
-   "selecteur": "footer",
-   "propriete": "border-top",
+   "ligne": 229,
+   "selecteur": "@media (max-width: 767px)",
+   "propriete": "media",
    "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
+   "categorie": "rupture",
+   "valeur": "767px",
    "memeValeur": []
   },
   {
    "fichier": "src/layouts/App.astro",
-   "ligne": 184,
+   "ligne": 255,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse)",
+   "propriete": "media",
+   "zone": "css",
+   "categorie": "rupture",
+   "valeur": "767px",
+   "memeValeur": []
+  },
+  {
+   "fichier": "src/pages/clients/[id].astro",
+   "ligne": 444,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
@@ -5996,94 +7096,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 106,
-   "selecteur": "",
-   "propriete": "gabarit",
-   "zone": "gabarit",
-   "categorie": "attribut",
-   "valeur": "14",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/clients/[id].astro",
-   "ligne": 314,
-   "selecteur": ".factures th, .factures td",
-   "propriete": "border-bottom",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/clients/[id].astro",
-   "ligne": 315,
-   "selecteur": ".factures th, .factures td",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/pages/clients/[id].astro",
-   "ligne": 320,
-   "selecteur": ".factures td.texte-secondaire",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "400",
-   "memeValeur": [
-    "--text-lg-weight",
-    "--text-md-weight",
-    "--text-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/pages/clients/[id].astro",
-   "ligne": 339,
-   "selecteur": ".factures thead th",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/pages/clients/[id].astro",
-   "ligne": 409,
-   "selecteur": ".rappel",
-   "propriete": "border-top",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/clients/[id].astro",
-   "ligne": 416,
-   "selecteur": "@media (max-width: 767px)",
-   "propriete": "media",
-   "zone": "css",
-   "categorie": "rupture",
-   "valeur": "767px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/clients/[id].astro",
-   "ligne": 434,
+   "ligne": 462,
    "selecteur": "@media (max-width: 767px) .factures thead",
    "propriete": "width",
    "zone": "css",
@@ -6093,7 +7106,7 @@
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 435,
+   "ligne": 463,
    "selecteur": "@media (max-width: 767px) .factures thead",
    "propriete": "height",
    "zone": "css",
@@ -6102,81 +7115,8 @@
    "memeValeur": []
   },
   {
-   "fichier": "src/pages/clients/[id].astro",
-   "ligne": 445,
-   "selecteur": "@media (max-width: 767px) .factures tbody tr",
-   "propriete": "border-bottom",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
    "fichier": "src/pages/clients/index.astro",
-   "ligne": 147,
-   "selecteur": "thead tr",
-   "propriete": "border-bottom",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/clients/index.astro",
-   "ligne": 161,
-   "selecteur": "thead th",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/pages/clients/index.astro",
-   "ligne": 179,
-   "selecteur": "tbody tr",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/clients/index.astro",
-   "ligne": 207,
-   "selecteur": "a",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/pages/clients/index.astro",
-   "ligne": 223,
-   "selecteur": "a:focus-visible::after",
-   "propriete": "outline",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "2px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/clients/index.astro",
-   "ligne": 224,
+   "ligne": 271,
    "selecteur": "a:focus-visible::after",
    "propriete": "outline-offset",
    "zone": "css",
@@ -6186,7 +7126,7 @@
   },
   {
    "fichier": "src/pages/clients/index.astro",
-   "ligne": 250,
+   "ligne": 310,
    "selecteur": "@media (max-width: 1023px)",
    "propriete": "media",
    "zone": "css",
@@ -6196,7 +7136,7 @@
   },
   {
    "fichier": "src/pages/clients/index.astro",
-   "ligne": 260,
+   "ligne": 320,
    "selecteur": "@media (max-width: 1023px) thead",
    "propriete": "width",
    "zone": "css",
@@ -6206,7 +7146,7 @@
   },
   {
    "fichier": "src/pages/clients/index.astro",
-   "ligne": 261,
+   "ligne": 321,
    "selecteur": "@media (max-width: 1023px) thead",
    "propriete": "height",
    "zone": "css",
@@ -6216,21 +7156,7 @@
   },
   {
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 219,
-   "selecteur": ".taux dt, .formule",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "400",
-   "memeValeur": [
-    "--text-lg-weight",
-    "--text-md-weight",
-    "--text-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/pages/exceptions.astro",
-   "ligne": 231,
+   "ligne": 352,
    "selecteur": ".formule",
    "propriete": "max-width",
    "zone": "css",
@@ -6240,7 +7166,7 @@
   },
   {
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 250,
+   "ligne": 371,
    "selecteur": ".nombre",
    "propriete": "opacity",
    "zone": "css",
@@ -6250,7 +7176,7 @@
   },
   {
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 266,
+   "ligne": 388,
    "selecteur": "@container (min-width: 700px)",
    "propriete": "media",
    "zone": "css",
@@ -6260,29 +7186,7 @@
   },
   {
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 285,
-   "selecteur": "thead tr",
-   "propriete": "border-bottom",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/exceptions.astro",
-   "ligne": 293,
-   "selecteur": "thead th",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/pages/exceptions.astro",
-   "ligne": 308,
+   "ligne": 430,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
@@ -6292,7 +7196,7 @@
   },
   {
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 327,
+   "ligne": 449,
    "selecteur": "@media (max-width: 767px) thead",
    "propriete": "width",
    "zone": "css",
@@ -6302,7 +7206,7 @@
   },
   {
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 328,
+   "ligne": 450,
    "selecteur": "@media (max-width: 767px) thead",
    "propriete": "height",
    "zone": "css",
@@ -6312,17 +7216,7 @@
   },
   {
    "fichier": "src/pages/regles.astro",
-   "ligne": 320,
-   "selecteur": ".lignes :global(li + li)",
-   "propriete": "border-top",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/pages/regles.astro",
-   "ligne": 328,
+   "ligne": 403,
    "selecteur": ".lignes :global(.infos)",
    "propriete": "flex",
    "zone": "css",
@@ -6332,49 +7226,17 @@
   },
   {
    "fichier": "src/pages/regles.astro",
-   "ligne": 334,
-   "selecteur": ".lignes :global(.client)",
-   "propriete": "font-weight",
+   "ligne": 433,
+   "selecteur": "@media (min-width: 1024px)",
+   "propriete": "media",
    "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
+   "categorie": "rupture",
+   "valeur": "1024px",
+   "memeValeur": []
   },
   {
    "fichier": "src/pages/regles.astro",
-   "ligne": 349,
-   "selecteur": "strong",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/pages/regles.astro",
-   "ligne": 352,
+   "ligne": 440,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
@@ -6384,122 +7246,17 @@
   },
   {
    "fichier": "src/styles/app.css",
-   "ligne": 8,
+   "ligne": 21,
    "selecteur": ".app",
    "propriete": "min-height",
    "zone": "css",
    "categorie": "dimension",
-   "valeur": "100vh",
+   "valeur": "100dvh",
    "memeValeur": []
   },
   {
    "fichier": "src/styles/app.css",
-   "ligne": 19,
-   "selecteur": ".carte-app",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 27,
-   "selecteur": ".titre-app",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 71,
-   "selecteur": ".app .bouton--verre",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 74,
-   "selecteur": ".app .bouton--verre",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 101,
-   "selecteur": ".lien-app",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 124,
-   "selecteur": ".chip-app",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 129,
-   "selecteur": ".chip-app",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 149,
+   "ligne": 173,
    "selecteur": ".message-app:has([data-message]:not(:empty))",
    "propriete": "z-index",
    "zone": "css",
@@ -6509,27 +7266,7 @@
   },
   {
    "fichier": "src/styles/app.css",
-   "ligne": 156,
-   "selecteur": ".message-app:has([data-message]:not(:empty))",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 209,
-   "selecteur": ".vide-app",
-   "propriete": "border",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "1px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/app.css",
-   "ligne": 227,
+   "ligne": 321,
    "selecteur": "@media (max-width: 1023px)",
    "propriete": "media",
    "zone": "css",
@@ -6539,7 +7276,7 @@
   },
   {
    "fichier": "src/styles/app.css",
-   "ligne": 233,
+   "ligne": 327,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
    "zone": "css",
@@ -6549,17 +7286,7 @@
   },
   {
    "fichier": "src/styles/base.css",
-   "ligne": 66,
-   "selecteur": ":focus-visible",
-   "propriete": "outline",
-   "zone": "css",
-   "categorie": "épaisseur",
-   "valeur": "2px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/base.css",
-   "ligne": 67,
+   "ligne": 60,
    "selecteur": ":focus-visible",
    "propriete": "outline-offset",
    "zone": "css",
@@ -6569,7 +7296,7 @@
   },
   {
    "fichier": "src/styles/base.css",
-   "ligne": 72,
+   "ligne": 65,
    "selecteur": ".sr-only",
    "propriete": "width",
    "zone": "css",
@@ -6579,7 +7306,7 @@
   },
   {
    "fichier": "src/styles/base.css",
-   "ligne": 73,
+   "ligne": 66,
    "selecteur": ".sr-only",
    "propriete": "height",
    "zone": "css",
@@ -6589,7 +7316,7 @@
   },
   {
    "fichier": "src/styles/base.css",
-   "ligne": 75,
+   "ligne": 68,
    "selecteur": ".sr-only",
    "propriete": "margin",
    "zone": "css",
@@ -6599,66 +7326,13 @@
   },
   {
    "fichier": "src/styles/base.css",
-   "ligne": 85,
+   "ligne": 78,
    "selecteur": ".lien-evitement",
    "propriete": "top",
    "zone": "css",
    "categorie": "espacement",
    "valeur": "-100px",
    "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/base.css",
-   "ligne": 86,
-   "selecteur": ".lien-evitement",
-   "propriete": "z-index",
-   "zone": "css",
-   "categorie": "plan",
-   "valeur": "10",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/base.css",
-   "ligne": 91,
-   "selecteur": ".lien-evitement",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "600",
-   "memeValeur": [
-    "--title-sm-weight"
-   ]
-  },
-  {
-   "fichier": "src/styles/base.css",
-   "ligne": 114,
-   "selecteur": ".badge",
-   "propriete": "height",
-   "zone": "css",
-   "categorie": "dimension",
-   "valeur": "28px",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/styles/base.css",
-   "ligne": 119,
-   "selecteur": ".badge",
-   "propriete": "font-weight",
-   "zone": "css",
-   "categorie": "graisse",
-   "valeur": "500",
-   "memeValeur": [
-    "--display-xl-weight",
-    "--display-lg-weight",
-    "--display-md-weight",
-    "--title-xl-weight",
-    "--title-lg-weight",
-    "--title-md-weight",
-    "--text-xs-weight",
-    "--figure-lg-weight",
-    "--figure-md-weight",
-    "--figure-sm-weight"
-   ]
   }
  ],
  "derives": [
@@ -6667,7 +7341,7 @@
    "origine": "attribut style",
    "valeur": "${m.jours / maximum}",
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 72,
+   "ligne": 78,
    "usages": 1
   },
   {
@@ -6675,7 +7349,7 @@
    "origine": "css",
    "valeur": "minmax(0, 1.4fr) minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 0.7fr) calc(var(--space-1600) + var(--space-800))",
    "fichier": "src/pages/clients/index.astro",
-   "ligne": 128,
+   "ligne": 175,
    "usages": 1
   },
   {
@@ -6683,7 +7357,7 @@
    "origine": "css",
    "valeur": "calc(var(--space-800) + var(--space-100))",
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 260,
+   "ligne": 381,
    "usages": 2
   },
   {
@@ -6691,15 +7365,15 @@
    "origine": "css",
    "valeur": "calc(var(--space-1600) + var(--space-100))",
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 261,
+   "ligne": 382,
    "usages": 2
   },
   {
    "nom": "--colonnes-file",
    "origine": "css",
-   "valeur": "minmax(0, 1.3fr) var(--col-commande) minmax(0, 1fr) var(--col-echeance)",
+   "valeur": "minmax(0, 1.3fr) var(--col-commande) minmax(calc(var(--space-1600) + var(--space-300)), 1fr) var(--col-echeance)",
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 262,
+   "ligne": 384,
    "usages": 2
   },
   {
@@ -6707,106 +7381,204 @@
    "origine": "css",
    "valeur": "minmax(0, 1fr) var(--col-commande) calc(var(--space-1600) + var(--space-500)) var(--col-echeance)",
    "fichier": "src/pages/exceptions.astro",
-   "ligne": 268,
+   "ligne": 390,
    "usages": 2
   },
   {
-   "nom": "--space-150",
+   "nom": "--encart-bas",
    "origine": "css",
-   "valeur": "calc(var(--space-100) + var(--space-050))",
-   "fichier": "src/styles/base.css",
-   "ligne": 5,
-   "usages": 21
+   "valeur": "env(safe-area-inset-bottom, 0px)",
+   "fichier": "src/styles/app.css",
+   "ligne": 10,
+   "usages": 4
   },
   {
-   "nom": "--space-250",
+   "nom": "--encart-gauche",
    "origine": "css",
-   "valeur": "calc(var(--space-200) + var(--space-050))",
-   "fichier": "src/styles/base.css",
-   "ligne": 6,
-   "usages": 1
+   "valeur": "env(safe-area-inset-left, 0px)",
+   "fichier": "src/styles/app.css",
+   "ligne": 11,
+   "usages": 4
   },
   {
-   "nom": "--space-350",
+   "nom": "--encart-droit",
    "origine": "css",
-   "valeur": "calc(var(--space-300) + var(--space-050))",
-   "fichier": "src/styles/base.css",
-   "ligne": 7,
-   "usages": 0
+   "valeur": "env(safe-area-inset-right, 0px)",
+   "fichier": "src/styles/app.css",
+   "ligne": 12,
+   "usages": 4
   }
  ],
  "nonDeclarees": [],
  "primitivesDirectes": [],
  "calculs": [
   {
+   "fichier": "src/components/Bouton.astro",
+   "ligne": 66,
+   "selecteur": "@media (forced-colors: active) .bouton--principal",
+   "propriete": "border",
+   "valeur": "calc(var(--space-050) / 4) solid ButtonBorder"
+  },
+  {
+   "fichier": "src/components/app/BarreApp.astro",
+   "ligne": 113,
+   "selecteur": ".suggestions",
+   "propriete": "top",
+   "valeur": "calc(100% + var(--space-100))"
+  },
+  {
+   "fichier": "src/components/app/BarreApp.astro",
+   "ligne": 117,
+   "selecteur": ".suggestions",
+   "propriete": "max-height",
+   "valeur": "calc(var(--size-row-static) * 5.5)"
+  },
+  {
+   "fichier": "src/components/app/BarreApp.astro",
+   "ligne": 149,
+   "selecteur": ".suggestions :global([aria-selected='true'])",
+   "propriete": "outline",
+   "valeur": "calc(var(--space-050) / 2) solid var(--color-focus-ring)"
+  },
+  {
+   "fichier": "src/components/app/BarreApp.astro",
+   "ligne": 150,
+   "selecteur": ".suggestions :global([aria-selected='true'])",
+   "propriete": "outline-offset",
+   "valeur": "calc(var(--space-050) / -2)"
+  },
+  {
    "fichier": "src/components/app/CarteRegle.astro",
-   "ligne": 130,
-   "selecteur": "@media (max-width: 767px) .blocs :global(.bloc--modifiable)",
+   "ligne": 148,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse) .blocs :global(.bloc--modifiable)",
    "propriete": "min-height",
-   "valeur": "calc(var(--target-min) + 2px)"
+   "valeur": "calc(var(--target-min) + 2 * var(--border-thin))"
+  },
+  {
+   "fichier": "src/components/app/Confirmation.astro",
+   "ligne": 20,
+   "selecteur": ".confirmation",
+   "propriete": "width",
+   "valeur": "calc(100% - 2 * var(--grid-mobile-margin))"
+  },
+  {
+   "fichier": "src/components/app/Confirmation.astro",
+   "ligne": 21,
+   "selecteur": ".confirmation",
+   "propriete": "max-width",
+   "valeur": "calc(4 * var(--space-1600))"
+  },
+  {
+   "fichier": "src/components/app/Confirmation.astro",
+   "ligne": 25,
+   "selecteur": ".confirmation",
+   "propriete": "border",
+   "valeur": "calc(var(--space-050) / 4) solid var(--color-border-strong)"
+  },
+  {
+   "fichier": "src/components/app/LigneDemande.astro",
+   "ligne": 77,
+   "selecteur": "@media (forced-colors: active) .ligne-demande:has(button[aria-current='true'])",
+   "propriete": "border",
+   "valeur": "calc(var(--space-050) * 3 / 4) solid Highlight"
   },
   {
    "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 78,
-   "selecteur": "@media (min-width: 768px) .nav-libelle",
+   "ligne": 90,
+   "selecteur": "@media (min-width: 768px) and (not (pointer: coarse)) .nav-libelle",
    "propriete": "left",
    "valeur": "calc(100% + var(--space-100))"
   },
   {
    "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 100,
-   "selecteur": "@media (max-width: 767px) .nav-app",
+   "ligne": 111,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse) .nav-app",
    "propriete": "padding",
-   "valeur": "var(--space-100) var(--grid-mobile-margin) calc(var(--space-100) + env(safe-area-inset-bottom, 0px))"
+   "valeur": "var(--space-100) max(var(--grid-mobile-margin), var(--encart-droit)) calc(var(--space-100) + var(--encart-bas)) max(var(--grid-mobile-margin), var(--encart-gauche))"
   },
   {
    "fichier": "src/components/app/NavigationApp.astro",
-   "ligne": 115,
-   "selecteur": "@media (max-width: 767px) a",
+   "ligne": 121,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse) ul",
+   "propriete": "max-width",
+   "valeur": "calc(4 * var(--space-1600))"
+  },
+  {
+   "fichier": "src/components/app/NavigationApp.astro",
+   "ligne": 129,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse) a",
    "propriete": "height",
    "valeur": "calc(var(--space-600) + var(--space-100))"
   },
   {
+   "fichier": "src/components/app/NavigationApp.astro",
+   "ligne": 158,
+   "selecteur": "@media (max-height: 500px) and (pointer: coarse) .nav-app",
+   "propriete": "padding-bottom",
+   "valeur": "calc(var(--space-050) + var(--encart-bas))"
+  },
+  {
    "fichier": "src/layouts/App.astro",
-   "ligne": 161,
+   "ligne": 206,
    "selecteur": ".message-app:has([data-message]:empty)",
    "propriete": "margin-top",
    "valeur": "calc(-1 * var(--space-300))"
   },
   {
    "fichier": "src/layouts/App.astro",
-   "ligne": 191,
-   "selecteur": "@media (max-width: 767px) .cadre",
-   "propriete": "padding-bottom",
-   "valeur": "calc(var(--space-1000) + var(--space-200) + env(safe-area-inset-bottom, 0px))"
-  },
-  {
-   "fichier": "src/layouts/App.astro",
-   "ligne": 209,
+   "ligne": 250,
    "selecteur": "@media (max-width: 767px) .message-app:has([data-message]:empty)",
    "propriete": "margin-top",
    "valeur": "calc(-1 * var(--space-200))"
   },
   {
+   "fichier": "src/layouts/App.astro",
+   "ligne": 260,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse) .cadre",
+   "propriete": "padding-bottom",
+   "valeur": "calc(var(--space-1000) + var(--space-200) + var(--encart-bas))"
+  },
+  {
+   "fichier": "src/layouts/App.astro",
+   "ligne": 270,
+   "selecteur": "@media (max-width: 767px), (pointer: coarse) :global(html)",
+   "propriete": "scroll-padding-bottom",
+   "valeur": "calc(var(--space-1200) + var(--encart-bas))"
+  },
+  {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 290,
+   "ligne": 313,
    "selecteur": ".barre-mois",
    "propriete": "height",
    "valeur": "calc(var(--space-800) * var(--part) + var(--space-050))"
   },
   {
    "fichier": "src/pages/clients/[id].astro",
-   "ligne": 375,
+   "ligne": 383,
+   "selecteur": ".titre-verifications",
+   "propriete": "margin-bottom",
+   "valeur": "calc(-1 * var(--space-100))"
+  },
+  {
+   "fichier": "src/pages/clients/[id].astro",
+   "ligne": 403,
    "selecteur": ".verifications li :global(svg)",
    "propriete": "margin-top",
    "valeur": "calc(var(--space-050) / 2)"
   },
   {
    "fichier": "src/styles/app.css",
-   "ligne": 171,
-   "selecteur": ".message-app svg",
-   "propriete": "margin-top",
-   "valeur": "calc(var(--space-050) / 2)"
+   "ligne": 177,
+   "selecteur": ".message-app:has([data-message]:not(:empty))",
+   "propriete": "max-width",
+   "valeur": "calc(4 * var(--space-1600))"
+  },
+  {
+   "fichier": "src/styles/app.css",
+   "ligne": 285,
+   "selecteur": "html:has([data-message]:not(:empty))",
+   "propriete": "scroll-padding-top",
+   "valeur": "calc(var(--space-1600) + var(--space-400))"
   }
  ],
  "typescript": {

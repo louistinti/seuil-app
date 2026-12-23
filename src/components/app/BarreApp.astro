@@ -85,12 +85,12 @@ const file = recherche === 'file';
 
   .recherche input,
   .suggestions {
-    border: 1px solid var(--color-border-strong);
+    border: var(--border-thin) solid var(--color-border-strong);
   }
 
   .recherche input {
     width: 100%;
-    height: var(--space-600);
+    height: var(--size-control-lg);
     padding: 0 var(--space-200) 0 var(--space-600);
     border-radius: var(--radius-full);
     background: var(--color-bg-glass);
@@ -175,11 +175,11 @@ const file = recherche === 'file';
     height: var(--space-600);
     padding: 0 var(--space-200) 0 var(--space-050);
     border-radius: var(--radius-full);
-    border: 1px solid var(--color-border-glass);
+    border: var(--border-thin) solid var(--color-border-glass);
     background: var(--color-bg-glass);
     font-size: var(--text-sm-size);
     line-height: var(--text-sm-line);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     white-space: nowrap;
   }
 
@@ -191,7 +191,7 @@ const file = recherche === 'file';
     height: var(--space-500);
     border-radius: var(--radius-full);
     background: var(--color-bg-subtle);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
   }
 
   @media (max-width: 1023px) {

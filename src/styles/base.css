@@ -1,12 +1,5 @@
 /* Styles communs. Toutes les valeurs viennent de tokens.css. */
 
-/* Valeurs dérivées des tokens : les maquettes utilisent 12, 20 et 28 px, absents de l échelle. */
-:root {
-  --space-150: calc(var(--space-100) + var(--space-050));
-  --space-250: calc(var(--space-200) + var(--space-050));
-  --space-350: calc(var(--space-300) + var(--space-050));
-}
-
 *,
 *::before,
 *::after {
@@ -63,7 +56,7 @@ select {
 
 /* Focus : partout le même, 2 px --color-focus-ring décalé de 2 px. */
 :focus-visible {
-  outline: 2px solid var(--color-focus-ring);
+  outline: var(--border-thick) solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
@@ -83,12 +76,12 @@ select {
   position: absolute;
   left: var(--space-200);
   top: -100px;
-  z-index: 10;
+  z-index: var(--layer-floating);
   padding: var(--space-100) var(--space-200);
   border-radius: var(--radius-full);
   background: var(--color-text-primary);
   color: var(--color-bg-page);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   text-decoration: none;
 }
 
@@ -111,12 +104,12 @@ select {
     align-items: center;
     align-self: flex-start;
     gap: var(--space-100);
-    height: 28px;
+    height: var(--size-control-xs);
     padding: 0 var(--space-150);
     border-radius: var(--radius-full);
     font-size: var(--text-sm-size);
     line-height: var(--text-sm-line);
-    font-weight: 500;
+    font-weight: var(--weight-medium);
     white-space: nowrap;
   }
 

@@ -5,17 +5,19 @@
       "page": { "$value": "{neutral.900}", "$description": "Fond de la page." },
       "surface": { "$value": "{neutral.800}" },
       "subtle": { "$value": "{neutral.700}" },
-      "glass": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.08, "hex": "#FFFFFF" } }
+      "glass": { "$value": "{alpha.white-08}" },
+      "inverse": { "$value": "{neutral.50}", "$description": "Fond inversé. Aucun composant ne le lit encore." }
     },
     "text": {
       "primary": { "$value": "{neutral.50}" },
       "secondary": { "$value": "{neutral.300}", "$description": "neutral.300 et non 400 : 6:1 se lisait mal en 14 px sur le verre." },
-      "on-accent": { "$value": "{cyan.950}" }
+      "on-accent": { "$value": "{cyan.950}" },
+      "inverse": { "$value": "{neutral.900}", "$description": "Texte sur le fond inversé." }
     },
     "border": {
       "default": { "$value": "{neutral.700}" },
       "strong": { "$value": "{neutral.500}" },
-      "glass": { "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.14, "hex": "#FFFFFF" } }
+      "glass": { "$value": "{alpha.white-14}" }
     },
     "accent": {
       "default": { "$value": "{cyan.300}" },
@@ -32,15 +34,15 @@
     "state": {
       "success": {
         "text": { "$value": "{green.300}" },
-        "bg": { "$value": { "colorSpace": "srgb", "components": [0.3725, 0.8784, 0.6588], "alpha": 0.14, "hex": "#5FE0A8" } }
+        "bg": { "$value": "{alpha.green-300-14}" }
       },
       "danger": {
         "text": { "$value": "{red.300}" },
-        "bg": { "$value": { "colorSpace": "srgb", "components": [1, 0.5412, 0.502], "alpha": 0.14, "hex": "#FF8A80" } }
+        "bg": { "$value": "{alpha.red-300-14}" }
       },
       "warning": {
         "text": { "$value": "{amber.300}" },
-        "bg": { "$value": { "colorSpace": "srgb", "components": [0.9608, 0.7686, 0.3176], "alpha": 0.14, "hex": "#F5C451" } }
+        "bg": { "$value": "{alpha.amber-300-14}" }
       }
     },
     "disabled": {

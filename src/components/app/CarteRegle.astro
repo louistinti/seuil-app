@@ -62,7 +62,7 @@ const nom = (app.noms_regles as Record<string, string>)[regle.ordre] ?? regle.no
     background: var(--color-bg-subtle);
     font-size: var(--text-sm-size);
     line-height: var(--text-sm-line);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
   }
 
   /* En lecture, une phrase qui se lit d'un trait ; en modification, des contrôles séparés. */
@@ -79,7 +79,7 @@ const nom = (app.noms_regles as Record<string, string>)[regle.ordre] ?? regle.no
 
   /* En lecture, du texte mis en valeur : ni fond ni contour, qui feraient croire à un bouton. */
   .blocs :global(.bloc) {
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
 
   .blocs :global(.bloc--modifiable) {
@@ -87,9 +87,9 @@ const nom = (app.noms_regles as Record<string, string>)[regle.ordre] ?? regle.no
     display: inline-flex;
     align-items: center;
     gap: var(--space-050);
-    min-height: var(--space-400);
+    min-height: var(--size-control-sm);
     padding: 0 var(--space-150);
-    border: 1px solid var(--color-border-strong);
+    border: var(--border-thin) solid var(--color-border-strong);
     border-radius: var(--radius-sm);
     background: var(--color-bg-subtle);
   }
@@ -121,7 +121,7 @@ const nom = (app.noms_regles as Record<string, string>)[regle.ordre] ?? regle.no
   }
 
   .blocs :global(.bloc--modifiable:focus-within) {
-    outline: 2px solid var(--color-focus-ring);
+    outline: var(--border-thick) solid var(--color-focus-ring);
     outline-offset: 2px;
   }
 
@@ -129,8 +129,8 @@ const nom = (app.noms_regles as Record<string, string>)[regle.ordre] ?? regle.no
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--space-400);
-    height: var(--space-400);
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
     padding: 0;
     border: 0;
     border-radius: var(--radius-full);
@@ -145,7 +145,7 @@ const nom = (app.noms_regles as Record<string, string>)[regle.ordre] ?? regle.no
   @media (max-width: 767px), (pointer: coarse) {
     /* La liste est à l'intérieur du contour de 1 px : on l'ajoute pour qu'elle fasse bien 44 px. */
     .blocs :global(.bloc--modifiable) {
-      min-height: calc(var(--target-min) + 2px);
+      min-height: calc(var(--target-min) + 2 * var(--border-thin));
     }
 
     .blocs :global(.retirer) {

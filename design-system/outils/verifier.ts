@@ -18,11 +18,9 @@ export interface Resultat { fichiers: number; rupturesAdmises: number; erreurs: 
 const RUPTURES = new Set([768, 1024, 1280].flatMap((s) => [`${s}px`, `${s - 1}px`]));
 
 const SANS_TOKEN: Record<string, string> = {
-  épaisseur: 'Aucun token d\'épaisseur pour l\'instant.',
   mouvement: 'Aucun token de durée ni de courbe pour l\'instant.',
-  plan: 'Aucun token de plan (z-index) pour l\'instant.',
   opacité: 'Aucun token d\'opacité pour l\'instant.',
-  attribut: 'Attribut ou script : aucun token de taille d\'icône ou d\'image pour l\'instant.',
+  attribut: 'Attribut ou script : var() n\'y est pas lisible partout, à juger au cas par cas (les icônes ont --size-icon-*).',
   gabarit: 'Gabarit ou script : var() n\'y est pas toujours lisible, à juger au cas par cas.',
   dérivé: 'Variable locale qui porte une valeur en dur : aucun token ne la remplace pour l\'instant.',
 };
@@ -106,19 +104,33 @@ function conseiller(inv: Inventaire, racine: string, deprecies: Record<string, s
     if (categorie === 'mot-clé') return proposer(v.memeValeur, 'Aucun token de même valeur.');
     if (categorie === 'rupture') return aucune(`Rupture non documentée. Admises : ${[...RUPTURES].join(', ')}.`);
     if (categorie === 'rayon') return proposer(avecValeur(/^--radius-/, lue), 'Aucun rayon n\'a cette valeur.');
+    if (categorie === 'épaisseur') return proposer(avecValeur(/^--border-/, lue), 'Aucune épaisseur n\'a cette valeur.');
+    if (categorie === 'plan') {
+      // Un plan nomme un usage (menu, lien d'évitement), pas un cran d'échelle : la valeur seule ne le désigne pas.
+      const plans = avecValeur(/^--layer-/, lue);
+      return aucune(plans.length ? ` ${plans.join(', ')} a la même valeur, mais nomme un usage précis : à prendre si c'est celui-là.` : 'Aucun plan (z-index) n\'a cette valeur.');
+    }
     if (/^(padding|margin|gap|row-gap|column-gap)/.test(p)) return proposer(avecValeur(/^--space-/, lue), 'Aucun espacement n\'a cette valeur.');
     if (p === 'font-size') return proposer(avecValeur(/-size$/, lue), 'Aucune taille de texte n\'a cette valeur.');
     const suffixe = { 'font-weight': 'weight', 'line-height': 'line', 'letter-spacing': 'tracking' }[p];
     if (suffixe) {
       const role = roleDuTexte(v);
-      if (!role) return aucune('Le rôle du texte n\'est pas connu : poser d\'abord font-size avec un token, puis reprendre les autres valeurs de ce rôle.');
+      // Les graisses ont aussi leur échelle (--weight-*), qu'un composant lit directement quand le rôle ne dit rien.
+      const graisses = p === 'font-weight' ? avecValeur(/^--weight-/, lue) : [];
+      if (!role) return proposer(graisses, 'Le rôle du texte n\'est pas connu : poser d\'abord font-size avec un token, puis reprendre les autres valeurs de ce rôle.');
       const nom = `${role}-${suffixe}`;
-      return proposer(avecValeur(new RegExp(`^${nom}$`), lue), `${nom} vaut ${tokens.has(nom) ? valeur(nom, 'clair') : 'une valeur inconnue'}, pas ${lue}.`);
+      const duRole = avecValeur(new RegExp(`^${nom}$`), lue);
+      return proposer(duRole.length ? duRole : graisses, `${nom} vaut ${tokens.has(nom) ? valeur(nom, 'clair') : 'une valeur inconnue'}, pas ${lue}.`);
     }
     if (categorie === 'dimension') {
       const cible = /^min-(width|height)$/.test(p) ? avecValeur(/^--target-min$/, lue) : [];
       const memes = avecValeur(/^--space-/, lue);
-      return proposer(cible, `Aucun token de taille pour cet usage : --size-row-* ne sert qu'aux lignes de tableau.${memes.length ? ` ${memes.join(', ')} a la même valeur, mais sert aux espacements.` : ''}`);
+      // La propriété seule ne dit pas si c'est un contrôle, une icône ou une mesure de texte : les candidats vont dans la note.
+      const tailles = avecValeur(/^max-width$/.test(p) ? /^--measure-/ : /^--size-(control|icon|row)-/, lue);
+      return proposer(
+        cible,
+        `Aucun token de taille ne se déduit de cette seule propriété : --size-row-* sert aux lignes de tableau, --size-control-* aux contrôles, --size-icon-* aux icônes, --measure-* aux largeurs de texte.${tailles.length ? ` Même valeur : ${tailles.join(', ')}, à prendre si l'usage correspond.` : ''}${memes.length ? ` ${memes.join(', ')} a la même valeur, mais sert aux espacements.` : ''}`,
+      );
     }
     return aucune(SANS_TOKEN[categorie] ?? 'Aucun token pour cette propriété pour l\'instant.');
   }

@@ -30,6 +30,24 @@ const AJOUTS: Record<string, string> = {
   '--color-state-warning-text': '#8A5A00', '--color-state-warning-bg': '#FAEFD6',
   '--size-row-header': '40px', '--size-row-static': '48px', '--size-row-interactive': '56px',
   '--color-gauge-danger': '#B3261E',
+  '--space-150': '12px', '--space-250': '20px', '--space-350': '28px',
+  '--weight-regular': '400', '--weight-medium': '500', '--weight-semibold': '600',
+  '--border-thin': '1px', '--border-thick': '2px',
+  '--alpha-white-08': 'rgb(255 255 255 / 0.08)', '--alpha-white-14': 'rgb(255 255 255 / 0.14)',
+  '--alpha-white-60': 'rgb(255 255 255 / 0.60)', '--alpha-white-80': 'rgb(255 255 255 / 0.80)',
+  '--alpha-neutral-900-92': 'rgb(18 21 22 / 0.92)', '--alpha-green-300-14': 'rgb(95 224 168 / 0.14)',
+  '--alpha-red-300-14': 'rgb(255 138 128 / 0.14)', '--alpha-amber-300-14': 'rgb(245 196 81 / 0.14)',
+  '--color-bg-inverse': '#121516', '--color-text-inverse': '#F3F4F4',
+  '--size-control-2xs': '24px', '--size-control-xs': '28px', '--size-control-sm': '32px',
+  '--size-control-md': '40px', '--size-control-lg': '48px', '--size-control-xl': '56px',
+  '--size-icon-sm': '14px', '--size-icon-md': '16px', '--size-icon-lg': '20px',
+  '--measure-title': '880px', '--measure-text': '640px',
+  '--layer-menu': '5', '--layer-floating': '10',
+};
+// Rôles d'avant écrits depuis en alias d'un voile : même valeur, clair puis produit.
+const ALIAS: Record<string, [string, string]> = {
+  '--color-bg-glass': ['var(--alpha-white-60)', 'var(--alpha-white-08)'],
+  '--color-border-glass': ['var(--alpha-white-80)', 'var(--alpha-white-14)'],
 };
 
 // Valeurs changées depuis, exprès : la référence est corrigée avant la comparaison.
@@ -68,8 +86,9 @@ describe('tokens.css généré', () => {
   it('garde tels quels les autres tokens d\'avant, alias compris', async () => {
     const apres = lireTokens((await genererTokens()).css);
     const enPxPartout = (v: Record<string, string> | undefined) => v && Object.fromEntries(Object.entries(v).map(([theme, x]) => [theme, enPx(x)]));
-    const sansEtats = (t: typeof avant) => Object.fromEntries([...avant.keys()].filter((n) => !n.startsWith('--color-state-')).map((n) => [n, enPxPartout(t.get(n))]));
+    const sansEtats = (t: typeof avant) => Object.fromEntries([...avant.keys()].filter((n) => !n.startsWith('--color-state-') && !(n in ALIAS)).map((n) => [n, enPxPartout(t.get(n))]));
     expect(sansEtats(apres)).toEqual(sansEtats(avant));
+    for (const [nom, [clair, produit]] of Object.entries(ALIAS)) expect(apres.get(nom)).toEqual({ clair, produit });
   });
 
   it('écrit les tailles et interlignes du texte en rem, et rien d\'autre', async () => {
@@ -102,6 +121,9 @@ describe('tokens.json généré', () => {
     expect(semantiques.color['color/state/danger/bg']).toEqual({ clair: { ref: 'red/100', hex: '#FBE7E4' }, sombre: { ref: 'red/300', hex: '#FF8A80', alpha: 0.14 } });
     expect(semantiques.color['color/state/refused/bg']).toEqual(semantiques.color['color/state/danger/bg']);
     expect(semantiques.tailles.row).toEqual({ header: 40, static: 48, interactive: 56 });
+    expect(semantiques.tailles.icon).toEqual({ sm: 14, md: 16, lg: 20 });
+    expect([semantiques.measure, semantiques.layer]).toEqual([{ title: 880, text: 640 }, { menu: 5, floating: 10 }]);
+    expect(semantiques.color['color/bg/inverse']).toEqual({ clair: { ref: 'neutral/900', hex: '#121516' }, sombre: { ref: 'neutral/50', hex: '#F3F4F4' } });
   });
 });
 

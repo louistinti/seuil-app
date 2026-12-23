@@ -13,13 +13,15 @@ const COMMANDE = 'npm run ds:tokens';
 
 // Ordre et titres des blocs de tokens.css. Un token hors de ces groupes arrête la génération.
 const SECTIONS: [titre: string, groupes: string[]][] = [
-  ['Primitives', ['neutral', 'cyan', 'green', 'red', 'amber']],
+  ['Primitives', ['neutral', 'cyan', 'green', 'red', 'amber', 'alpha']],
   ['Sémantiques, site clair', ['color']],
   ['Typographie', ['font', 'display', 'title', 'text', 'figure']],
   ['Espacements, base 8 avec demi-pas de 4', ['space']],
   ['Rayons', ['radius']],
   ['Ombres et verre', ['shadow', 'blur']],
-  ['Tailles : lignes de tableau', ['size']],
+  ['Traits, graisses et mouvement', ['border', 'weight', 'duration', 'easing']],
+  ['Tailles : lignes, contrôles, icônes et mesures de texte', ['size', 'measure']],
+  ['Interlettrage et plans', ['tracking', 'layer']],
   ['Grille', ['grid', 'target']],
 ];
 // Aucun type DTCG ne décrit font-variant-numeric : ce token est ajouté ici, à la suite des chiffres.
@@ -143,7 +145,8 @@ ${sombre.map(ligne).join('\n')}
   // Export JSON : la structure d'avant la génération, plus les tailles.
   const brut = (t: TransformedToken) => (t.$type === 'dimension' ? (t.original.$value as Dimension).value : t.$type === 'fontWeight' || t.$type === 'number' ? t.original.$value : t.$value);
   const primitivesCouleur = SECTIONS[0][1].flatMap(groupe);
-  const parHex = new Map(primitivesCouleur.map((t) => [(t.original.$value as Couleur).hex, t]));
+  // Les voiles (alpha) répètent l'hex d'une couleur opaque : « ref » désigne toujours cette dernière.
+  const parHex = new Map(primitivesCouleur.filter((t) => (t.original.$value as Couleur).alpha === undefined).map((t) => [(t.original.$value as Couleur).hex, t]));
   // « ref » nomme la couleur opaque : un alias est suivi jusqu'à sa primitive, dans son thème.
   const role = (t: TransformedToken, theme: TransformedToken[]): { ref: string; hex: string; alpha?: number } => {
     const alias = valeurCss(t).match(/^var\(--(.+)\)$/);
@@ -169,7 +172,7 @@ ${sombre.map(ligne).join('\n')}
     },
     primitives: {
       color: imbriquer(feuille(primitivesCouleur)),
-      ...imbriquer(feuille(['space', 'radius', 'shadow', 'blur', 'font'].flatMap(groupe))),
+      ...imbriquer(feuille(['space', 'radius', 'shadow', 'blur', 'font', 'border', 'weight', 'duration', 'easing'].flatMap(groupe))),
     },
     semantiques: {
       color: Object.fromEntries(roles.map((t) => [t.path.join('/'), { clair: role(t, roles), sombre: role(sombre.find((s) => s.name === t.name)!, sombre) }])),
@@ -178,6 +181,7 @@ ${sombre.map(ligne).join('\n')}
       grille: imbriquer(feuille(groupe('grid'), 1)),
       cible_tactile_min: brut(groupe('target')[0]),
       tailles: imbriquer(feuille(groupe('size'), 1)),
+      ...imbriquer(feuille(['measure', 'tracking', 'layer'].flatMap(groupe))),
     },
   };
 

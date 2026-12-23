@@ -27,7 +27,8 @@ export interface Inventaire {
 }
 
 const TOKENS = 'src/styles/tokens.css';
-const FAMILLES_COULEUR = /^--(neutral|cyan|green|red|amber)-\d+$/;
+// Les primitives de couleur : les échelles (--neutral-900) et les voiles (--alpha-white-60).
+const FAMILLES_COULEUR = /^--(?:(?:neutral|cyan|green|red|amber)-\d+|alpha-[\w-]+)$/;
 const COULEURS_NOMMEES = new Set(
   'aliceblue antiquewhite aqua aquamarine azure beige bisque black blanchedalmond blue blueviolet brown burlywood cadetblue chartreuse chocolate coral cornflowerblue cornsilk crimson cyan darkblue darkcyan darkgoldenrod darkgray darkgreen darkgrey darkkhaki darkmagenta darkolivegreen darkorange darkorchid darkred darksalmon darkseagreen darkslateblue darkslategray darkslategrey darkturquoise darkviolet deeppink deepskyblue dimgray dimgrey dodgerblue firebrick floralwhite forestgreen fuchsia gainsboro ghostwhite gold goldenrod gray green greenyellow grey honeydew hotpink indianred indigo ivory khaki lavender lavenderblush lawngreen lemonchiffon lightblue lightcoral lightcyan lightgoldenrodyellow lightgray lightgreen lightgrey lightpink lightsalmon lightseagreen lightskyblue lightslategray lightslategrey lightsteelblue lightyellow lime limegreen linen magenta maroon mediumaquamarine mediumblue mediumorchid mediumpurple mediumseagreen mediumslateblue mediumspringgreen mediumturquoise mediumvioletred midnightblue mintcream mistyrose moccasin navajowhite navy oldlace olive olivedrab orange orangered orchid palegoldenrod palegreen paleturquoise palevioletred papayawhip peachpuff peru pink plum powderblue purple rebeccapurple red rosybrown royalblue saddlebrown salmon sandybrown seagreen seashell sienna silver skyblue slateblue slategray slategrey snow springgreen steelblue tan teal thistle tomato turquoise violet wheat white whitesmoke yellow yellowgreen'.split(' '),
 );
@@ -155,20 +156,23 @@ export function resoudre(tokens: Map<string, Record<string, string>>, nom: strin
 
 function famille(nom: string): string {
   if (FAMILLES_COULEUR.test(nom)) return 'primitive couleur';
-  if (/^--(space|radius|shadow|blur|font)-/.test(nom)) return 'primitive';
+  if (/^--(space|radius|shadow|blur|font|border|weight)-/.test(nom)) return 'primitive';
   if (nom.startsWith('--color-')) return 'sémantique couleur';
   if (/^--(display|title|text|figure)-/.test(nom)) return 'typographie';
+  if (/^--(size|measure|layer)-/.test(nom)) return 'tailles et plans';
   return 'grille et cibles';
 }
 
 const normaliser = (v: string) => v.toLowerCase().replace(/\s+/g, ' ').replace(/^white$/, '#ffffff').replace(/^black$/, '#000000');
 const COMPATIBLES: Record<string, RegExp> = {
-  couleur: /^--(neutral|cyan|green|red|amber|color)-/,
+  couleur: /^--(neutral|cyan|green|red|amber|alpha|color)-/,
   rayon: /^--radius-/,
   espacement: /^--space-/,
-  dimension: /^--(space|target|grid)-/,
+  dimension: /^--(space|target|grid|size|measure)-/,
+  épaisseur: /^--border-/,
+  plan: /^--layer-/,
   typographie: /-(size|line|tracking)$/,
-  graisse: /-weight$/,
+  graisse: /-weight$|^--weight-/,
   'mot-clé': /./,
 };
 

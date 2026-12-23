@@ -29,7 +29,7 @@ html {
   min-width: 0;
   padding: var(--space-300);
   border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border-glass);
+  border: var(--border-thin) solid var(--color-border-glass);
   background: var(--color-bg-glass);
 }
 
@@ -37,7 +37,7 @@ html {
   font-family: var(--text-md-family);
   font-size: var(--text-md-size);
   line-height: var(--text-md-line);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 
 /* Titre visé par le script : sans contour à la souris, avec le contour commun au clavier. */
@@ -82,10 +82,10 @@ html {
 
 /* Bouton secondaire de verre, comme dans le rédacteur de règle. */
 .app .bouton--verre {
-  border: 1px solid var(--color-border-glass);
+  border: var(--border-thin) solid var(--color-border-glass);
   background: var(--color-bg-glass);
   color: var(--color-text-primary);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 
 .app .bouton--verre:hover {
@@ -94,7 +94,7 @@ html {
 
 /* 40 px : réservé au desktop dans le produit. */
 .app .bouton--compact {
-  min-height: var(--space-500);
+  min-height: var(--size-control-md);
   padding: 0 var(--space-200);
   font-size: var(--text-sm-size);
   line-height: var(--text-sm-line);
@@ -112,7 +112,7 @@ html {
   color: var(--color-accent-text);
   font-size: var(--text-sm-size);
   line-height: var(--text-sm-line);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   text-decoration: none;
   cursor: pointer;
 }
@@ -135,12 +135,12 @@ html {
   height: var(--target-min);
   padding: 0 var(--space-200);
   border-radius: var(--radius-full);
-  border: 1px solid var(--color-border-glass);
+  border: var(--border-thin) solid var(--color-border-glass);
   background: var(--color-bg-glass);
   color: var(--color-text-primary);
   font-size: var(--text-sm-size);
   line-height: var(--text-sm-line);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -179,7 +179,7 @@ html {
   gap: var(--space-100);
   padding: 0 var(--space-050) 0 var(--space-200);
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-border-strong);
+  border: var(--border-thin) solid var(--color-border-strong);
   background: var(--color-bg-surface);
   box-shadow: var(--shadow-lg);
   font-size: var(--text-sm-size);
@@ -211,7 +211,7 @@ html {
 
 /* Réussite, échec, attention : bordure épaisse, fond teinté opaque (le message passe au-dessus des cartes), pastille pleine. */
 .message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']):has([data-message]:not(:empty)) {
-  border-width: calc(var(--space-050) / 2);
+  border-width: var(--border-thick);
 }
 
 .message-app:is([data-ton='reussite'], [data-ton='echec'], [data-ton='attention']) [data-message-icone] {
@@ -293,7 +293,7 @@ html:has([data-message]:not(:empty)) {
   gap: var(--space-100);
   padding: var(--space-300);
   border-radius: var(--radius-lg);
-  border: 1px dashed var(--color-border-strong);
+  border: var(--border-thin) dashed var(--color-border-strong);
 }
 
 .vide-app .bouton {
@@ -314,7 +314,7 @@ html:has([data-message]:not(:empty)) {
 /* Au doigt, sur tablette : même hauteur que les autres boutons. */
 @media (pointer: coarse) {
   .app .bouton--compact {
-    min-height: var(--space-600);
+    min-height: var(--size-control-lg);
   }
 }
 
@@ -335,7 +335,7 @@ html:has([data-message]:not(:empty)) {
   }
 
   .app .bouton--compact {
-    min-height: var(--space-600);
+    min-height: var(--size-control-lg);
     padding: 0 var(--space-300);
     font-size: var(--text-md-size);
     line-height: var(--text-md-line);
