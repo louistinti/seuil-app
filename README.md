@@ -48,13 +48,17 @@ npm run test:e2e       # parcours, clavier, accessibilité, en 1440 et 390 px
 npm run test:captures  # rendu au pixel près (références Windows, Chromium de Playwright)
 npm run build
 
-npm run ds:tokens      # génère tokens.css et tokens.json depuis design-system/
+npm run ds:tokens      # génère tokens.css et tokens.json (Seuil) et design-system/genere/ (autres thèmes)
 npm run ds:test        # tests des outils du design system
-npm run ds:contrastes  # contrastes WCAG AA des deux thèmes
+npm run ds:contrastes  # contrastes WCAG AA de chaque thème, et écart entre les états vu avec un daltonisme
 npm run -s ds:verifier # valeurs en dur et tokens inconnus dans src/, en JSON
 npm run ds:ecarts      # échoue seulement sur un nouvel écart ; les écarts admis ont leur raison dans exceptions.json
 npm run ds:inventaire  # inventaire des valeurs en dur de src/
 ```
+
+## Voir l'outil dans un autre thème
+
+`THEME_DS=neutre npm run dev` affiche les mêmes écrans avec le thème neutre. Sous PowerShell : `$env:THEME_DS='neutre'; npm run dev`. Le site en ligne garde le thème Seuil.
 
 ## Tests automatiques
 

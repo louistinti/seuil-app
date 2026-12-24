@@ -6,8 +6,7 @@ Fichier généré par `npm run ds:correspondance` à partir de `src/styles/token
 - 151 gardent leur nom.
 - 6 sont devenus l'alias, au niveau métier, d'un nom neutre du cœur (`success`, `danger`, `warning`).
 - 8 sont marqués dépréciés, et restent en place.
-- 35 tokens ont été ajoutés, en plus de ces 6 noms neutres : 206 en tout.
-- 5 tokens restent à ajouter.
+- 40 tokens ont été ajoutés, en plus de ces 6 noms neutres : 211 en tout.
 
 Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 
@@ -230,13 +229,8 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--measure-text` | sémantique | dimension | `640px` | largeur maximale d'un texte courant |
 | `--layer-menu` | sémantique | number | `5` | `z-index` du menu mobile |
 | `--layer-floating` | sémantique | number | `10` | `z-index` du lien d'évitement |
-
-## Tokens à ajouter
-
-| Nom | Couche | Type | Valeur | Remplace |
-|---|---|---|---|---|
-| `--duration-fast` | primitive | duration | `150ms` | `0.15s` |
-| `--duration-base` | primitive | duration | `200ms` | `0.2s` |
-| `--duration-slow` | primitive | duration | `250ms` | `0.25s` |
-| `--easing-standard` | primitive | cubicBezier | `cubic-bezier(0.25, 0.1, 0.25, 1)` | `ease`, qui vaut exactement cette courbe |
-| `--tracking-caps` | sémantique | number | `0.08em` | interlettrage des capitales |
+| `--duration-fast` | primitive | duration | `150ms` | survol, changement de couleur |
+| `--duration-base` | primitive | duration | `200ms` | ouverture et fermeture, aucun composant ne le lit encore |
+| `--duration-slow` | primitive | duration | `250ms` | déplacement d'une ligne, tracé d'une icône |
+| `--easing-standard` | primitive | cubicBezier | `cubic-bezier(0.25, 0.1, 0.25, 1)` | même courbe que `ease` |
+| `--tracking-caps` | sémantique | number | `0.08em` | interlettrage des capitales, aucun composant ne le lit encore |

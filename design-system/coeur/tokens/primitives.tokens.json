@@ -26,5 +26,15 @@
     "$type": "dimension",
     "thin": { "$value": { "value": 1, "unit": "px" }, "$description": "Bordures et filets." },
     "thick": { "$value": { "value": 2, "unit": "px" }, "$description": "Focus, erreur, filet d'étape." }
+  },
+  "duration": {
+    "$type": "duration",
+    "fast": { "$value": { "value": 150, "unit": "ms" }, "$description": "Survol, changement de couleur." },
+    "base": { "$value": { "value": 200, "unit": "ms" }, "$description": "Ouverture, fermeture. Aucun composant ne le lit encore." },
+    "slow": { "$value": { "value": 250, "unit": "ms" }, "$description": "Déplacement d'une ligne, tracé d'une icône. Lu par mouvement.ts." }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.25, 0.1, 0.25, 1], "$description": "Même courbe que le mot-clé ease." }
   }
 }

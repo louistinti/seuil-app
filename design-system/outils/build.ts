@@ -1,9 +1,11 @@
-// Génère src/styles/tokens.css et src/styles/tokens.json à partir des sources DTCG (coeur/tokens, metier/tokens et themes/seuil).
+// Génère, à partir des sources DTCG (coeur/tokens, metier/tokens et themes/<nom>) :
+// - src/styles/tokens.css et tokens.json, pour le thème Seuil, que lit l'outil ;
+// - design-system/genere/<nom>/tokens.css, pour chaque autre thème.
 // Style Dictionary fusionne les fichiers, résout les alias et transforme les valeurs ; ce script écrit les deux blocs CSS,
 // un par thème, sous la forme que lit l'outil.
 // Usage : npm run ds:tokens
-import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import StyleDictionary, { type TransformedToken } from 'style-dictionary';
 
 const DS = join(import.meta.dirname, '..');
@@ -11,9 +13,29 @@ const SITE = join(DS, '..', 'src', 'styles');
 const PRODUIT = '[data-theme="produit"]';
 const COMMANDE = 'npm run ds:tokens';
 
+interface Theme { nom: string; sombre: string; entete: string[] }
+/** Un thème donne ses valeurs aux rôles. « sombre » est le sélecteur de son bloc sombre. */
+export const THEMES = {
+  seuil: {
+    nom: 'Seuil',
+    sombre: PRODUIT,
+    entete: [
+      `Seuil, tokens de design. Site clair par défaut, produit sombre avec ${PRODUIT}. Fichier généré par ${COMMANDE}, ne pas modifier.`,
+      'Seuil est une entreprise fictive, conçue comme démonstration.',
+    ],
+  },
+  neutre: {
+    nom: 'Neutre',
+    // « produit » en plus de « sombre » : les écrans de Seuil s'affichent dans ce thème sans changer une ligne.
+    sombre: `${PRODUIT}, [data-theme="sombre"]`,
+    entete: [`Thème neutre, tokens de design. Clair par défaut, sombre avec [data-theme="sombre"]. Fichier généré par ${COMMANDE}, ne pas modifier.`],
+  },
+} satisfies Record<string, Theme>;
+export type NomTheme = keyof typeof THEMES;
+
 // Ordre et titres des blocs de tokens.css. Un token hors de ces groupes arrête la génération.
 const SECTIONS: [titre: string, groupes: string[]][] = [
-  ['Primitives', ['neutral', 'cyan', 'green', 'red', 'amber', 'alpha']],
+  ['Primitives', ['neutral', 'cyan', 'green', 'red', 'amber', 'blue', 'orange', 'yellow', 'alpha']],
   ['Sémantiques, site clair', ['color']],
   ['Typographie', ['font', 'display', 'title', 'text', 'figure']],
   ['Espacements, base 8 avec demi-pas de 4', ['space']],
@@ -54,8 +76,10 @@ const EN_CSS: Record<string, (valeur: never, nom: string) => string> = {
   shadow: (o: Ombre, nom) => [o.offsetX, o.offsetY, o.blur, ...(o.spread.value ? [o.spread] : [])].map((d) => dimension(d)).concat(couleur(o.color, nom)).join(' '),
   fontFamily: (f: string[]) => f.map((x) => (x.includes(' ') ? `'${x}'` : x)).join(', '),
   fontWeight: String,
+  duration: (d: Dimension) => `${d.value}${d.unit}`,
+  cubicBezier: (c: number[]) => `cubic-bezier(${c.join(', ')})`,
   // Une dimension DTCG s'écrit en px ou en rem : l'interlettrage, en em, est donc un nombre auquel on rend son unité.
-  number: (n: number, nom) => (nom.endsWith('-tracking') && n !== 0 ? `${n}em` : String(n)),
+  number: (n: number, nom) => ((nom.endsWith('-tracking') || nom.startsWith('tracking-')) && n !== 0 ? `${n}em` : String(n)),
 };
 
 function enCss(type: string | undefined, valeur: unknown, nom: string): string {
@@ -74,12 +98,12 @@ StyleDictionary.registerTransform({
   transform: (t) => enCss(t.$type, t.$value, t.path.join('-')),
 });
 
-async function lireTheme(racine: string, theme: 'clair' | 'sombre'): Promise<TransformedToken[]> {
+async function lireTheme(racine: string, nom: NomTheme, theme: 'clair' | 'sombre'): Promise<TransformedToken[]> {
   const sd = new StyleDictionary({
-    include: ['coeur/tokens/*.tokens.json', 'themes/seuil/primitives.tokens.json'].map((f) => join(racine, f).replaceAll('\\', '/')),
+    include: ['coeur/tokens/*.tokens.json', `themes/${nom}/primitives.tokens.json`].map((f) => join(racine, f).replaceAll('\\', '/')),
     // Le métier vient avec le thème : ses états sont des alias, écrits dans chaque bloc de thème. Déclarés dans :root seul, ils
     // y seraient résolus, et un conteneur sombre recevrait la couleur claire.
-    source: [`themes/seuil/${theme}.tokens.json`, 'metier/tokens/*.tokens.json'].map((f) => join(racine, f).replaceAll('\\', '/')),
+    source: [`themes/${nom}/${theme}.tokens.json`, 'metier/tokens/*.tokens.json'].map((f) => join(racine, f).replaceAll('\\', '/')),
     platforms: { css: { transforms: ['ds/nom', 'ds/css'] } },
     log: { verbosity: 'verbose' },
   });
@@ -112,9 +136,10 @@ const imbriquer = (entrees: [string[], unknown][]) => {
   return racine;
 };
 
-export async function genererTokens(racine = DS): Promise<{ css: string; json: string; deprecies: Record<string, string> }> {
-  const clair = await lireTheme(racine, 'clair');
-  const sombre = (await lireTheme(racine, 'sombre')).filter((t) => t.path[0] === 'color');
+export async function genererTokens(racine = DS, nomTheme: NomTheme = 'seuil'): Promise<{ css: string; json: string; deprecies: Record<string, string> }> {
+  const theme = THEMES[nomTheme];
+  const clair = await lireTheme(racine, nomTheme, 'clair');
+  const sombre = (await lireTheme(racine, nomTheme, 'sombre')).filter((t) => t.path[0] === 'color');
   const groupe = (nom: string) => enOrdre(clair.filter((t) => t.path[0] === nom));
   const roles = groupe('color');
 
@@ -129,14 +154,13 @@ export async function genererTokens(racine = DS): Promise<{ css: string; json: s
   const ligne = (t: TransformedToken) => `  --${t.name}: ${valeurCss(t)};`;
   const section = ([titre, groupes]: (typeof SECTIONS)[number]) =>
     [`  /* ${titre} */`, ...groupes.flatMap((g) => [...groupe(g).map(ligne), ...(g === HORS_DTCG.groupe ? [`  ${HORS_DTCG.nom}: ${HORS_DTCG.valeur};`] : [])])].join('\n');
-  const css = `/* Seuil, tokens de design. Site clair par défaut, produit sombre avec ${PRODUIT}. Fichier généré par ${COMMANDE}, ne pas modifier. */
-/* Seuil est une entreprise fictive, conçue comme démonstration. */
+  const css = `${theme.entete.map((l) => `/* ${l} */`).join('\n')}
 
 :root {
 ${SECTIONS.map(section).join('\n\n')}
 }
 
-${PRODUIT} {
+${theme.sombre} {
   /* Sémantiques, produit sombre */
 ${sombre.map(ligne).join('\n')}
 }
@@ -164,10 +188,10 @@ ${sombre.map(ligne).join('\n')}
   });
   const json = {
     meta: {
-      nom: 'Seuil',
+      nom: theme.nom,
       note: 'Seuil est une entreprise fictive, conçue comme démonstration.',
       genere: `Fichier généré par ${COMMANDE}, ne pas modifier.`,
-      themes: { clair: ':root', sombre: PRODUIT },
+      themes: { clair: ':root', sombre: theme.sombre },
       nommage_css: 'le nom du token avec les / remplacés par des -, préfixé par --',
     },
     primitives: {
@@ -191,12 +215,16 @@ ${sombre.map(ligne).join('\n')}
 
 if (import.meta.main) {
   const { css, json } = await genererTokens();
+  const fichiers = [[join(SITE, 'tokens.css'), css], [join(SITE, 'tokens.json'), json]];
+  for (const nom of (Object.keys(THEMES) as NomTheme[]).filter((n) => n !== 'seuil')) {
+    fichiers.push([join(DS, 'genere', nom, 'tokens.css'), (await genererTokens(DS, nom)).css]);
+  }
   let changes = 0;
-  for (const [fichier, contenu] of [['tokens.css', css], ['tokens.json', json]]) {
-    const chemin = join(SITE, fichier);
-    if (readFileSync(chemin, 'utf8').replaceAll('\r\n', '\n') === contenu) continue;
+  for (const [chemin, contenu] of fichiers) {
+    if (existsSync(chemin) && readFileSync(chemin, 'utf8').replaceAll('\r\n', '\n') === contenu) continue;
+    mkdirSync(dirname(chemin), { recursive: true });
     writeFileSync(chemin, contenu);
     changes += 1;
   }
-  console.log(changes ? `${changes} fichier(s) écrit(s) dans src/styles/.` : 'tokens.css et tokens.json déjà à jour.');
+  console.log(changes ? `${changes} fichier(s) écrit(s).` : 'Tous les fichiers générés sont déjà à jour.');
 }

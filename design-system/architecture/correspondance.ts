@@ -88,16 +88,11 @@ const ajouts: [nom: string, couche: string, type: string, usage: string][] = [
   ['--measure-text', 'sémantique', 'dimension', 'largeur maximale d\'un texte courant'],
   ['--layer-menu', 'sémantique', 'number', '`z-index` du menu mobile'],
   ['--layer-floating', 'sémantique', 'number', '`z-index` du lien d\'évitement'],
-];
-
-// Tokens à ajouter : les valeurs en dur relevées par l'inventaire. Les durées, la courbe et l'interlettrage attendent que
-// build.ts sache les écrire en CSS.
-const nouveaux: [nom: string, couche: string, type: string, valeur: string, remplace: string][] = [
-  ['--duration-fast', 'primitive', 'duration', '150ms', '`0.15s`'],
-  ['--duration-base', 'primitive', 'duration', '200ms', '`0.2s`'],
-  ['--duration-slow', 'primitive', 'duration', '250ms', '`0.25s`'],
-  ['--easing-standard', 'primitive', 'cubicBezier', 'cubic-bezier(0.25, 0.1, 0.25, 1)', '`ease`, qui vaut exactement cette courbe'],
-  ['--tracking-caps', 'sémantique', 'number', '0.08em', 'interlettrage des capitales'],
+  ['--duration-fast', 'primitive', 'duration', 'survol, changement de couleur'],
+  ['--duration-base', 'primitive', 'duration', 'ouverture et fermeture, aucun composant ne le lit encore'],
+  ['--duration-slow', 'primitive', 'duration', 'déplacement d\'une ligne, tracé d\'une icône'],
+  ['--easing-standard', 'primitive', 'cubicBezier', 'même courbe que `ease`'],
+  ['--tracking-caps', 'sémantique', 'number', 'interlettrage des capitales, aucun composant ne le lit encore'],
 ];
 
 const erreurs: string[] = [];
@@ -106,7 +101,6 @@ const attendus = new Set([...avant.keys(), ...neutres, ...ajouts.map(([n]) => n)
 if (attendus.size !== avant.size + neutres.length + ajouts.length) erreurs.push('Un nom figure deux fois');
 for (const n of attendus.symmetricDifference(new Set(declares.keys()))) erreurs.push(`${n} : ${declares.has(n) ? 'absent de la correspondance' : 'absent de tokens.css'}`);
 for (const l of lignes) if (l.propose !== l.actuel && !l.actuel.startsWith('--color-state-')) erreurs.push(`${l.actuel} : le chemin ${l.chemin} donne ${l.propose}`);
-for (const [n] of nouveaux) if (declares.has(n)) erreurs.push(`${n} existe déjà`);
 if (erreurs.length) {
   console.error(erreurs.join('\n'));
   process.exit(1);
@@ -131,7 +125,6 @@ Fichier généré par \`npm run ds:correspondance\` à partir de \`src/styles/to
 - ${compte((l) => l.propose !== l.actuel)} sont devenus l'alias, au niveau métier, d'un nom neutre du cœur (\`success\`, \`danger\`, \`warning\`).
 - ${compte((l) => l.action.startsWith('déprécié'))} sont marqués dépréciés, et restent en place.
 - ${ajouts.length} tokens ont été ajoutés, en plus de ces ${neutres.length} noms neutres : ${declares.size} en tout.
-- ${nouveaux.length} tokens restent à ajouter.
 
 Les valeurs sont résolues. La colonne Usages compte les \`var()\` de \`src/\`.
 
@@ -142,12 +135,6 @@ ${['primitive', 'sémantique', 'composant'].map(section).join('\n\n')}
 | Nom | Couche | Type | Valeur | Usage |
 |---|---|---|---|---|
 ${ajouts.map(([n, co, ty, u]) => `| ${c(n)} | ${co} | ${ty} | ${c(resoudre(declares, n, 'clair'))} | ${u} |`).join('\n')}
-
-## Tokens à ajouter
-
-| Nom | Couche | Type | Valeur | Remplace |
-|---|---|---|---|---|
-${nouveaux.map(([n, co, ty, v, r]) => `| ${c(n)} | ${co} | ${ty} | ${v.includes('`') ? v : c(v)} | ${r} |`).join('\n')}
 `,
 );
-console.log(`${declares.size} tokens, dont ${lignes.length} d'origine : ${compte((l) => l.action === 'conservé')} conservés, ${compte((l) => l.propose !== l.actuel)} devenus alias, ${compte((l) => l.action.startsWith('déprécié'))} dépréciés, ${ajouts.length} ajouts, ${nouveaux.length} à venir.`);
+console.log(`${declares.size} tokens, dont ${lignes.length} d'origine : ${compte((l) => l.action === 'conservé')} conservés, ${compte((l) => l.propose !== l.actuel)} devenus alias, ${compte((l) => l.action.startsWith('déprécié'))} dépréciés, ${ajouts.length} ajouts.`);

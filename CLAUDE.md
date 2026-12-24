@@ -15,7 +15,7 @@ Si un de ces choix pose problème, le signaler avant d'écrire du code.
 
 ## Sources de vérité
 
-- Tokens : `design-system/coeur/` et `design-system/themes/`. `src/styles/tokens.css` et `tokens.json` sont **générés** par `npm run ds:tokens`, ne jamais les modifier à la main. Aucune valeur en dur dans un composant.
+- Tokens : `design-system/coeur/` et `design-system/themes/`. `src/styles/tokens.css`, `tokens.json` et `design-system/genere/` sont **générés** par `npm run ds:tokens`, ne jamais les modifier à la main. Aucune valeur en dur dans un composant.
 - Règles, seuils, clients et cas attendus : `src/data/simulateur.json`. Demandes et motifs exigés : `src/data/app.json`.
 - Politique : `docs/politique-credit.md`. Composants : `composants.md`.
 

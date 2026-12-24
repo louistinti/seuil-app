@@ -1,9 +1,11 @@
 // Contrastes WCAG 2.1 AA de toutes les paires déclarées dans paires.json, pour chaque thème de tokens.css.
 // Sort en erreur dès qu'une paire passe sous son seuil. Ne corrige rien.
+// Mesure aussi si les états restent distincts pour une personne daltonienne (daltonisme.ts).
 // Usage : npm run ds:contrastes (ajouter « -- --md » pour écrire contrastes.md).
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { lireTokens, resoudre } from '../inventaire/inventaire.ts';
+import { type EcartEtats, mesurerEtats } from './daltonisme.ts';
 
 export type RVBA = [number, number, number, number];
 interface Couche { token: string; alpha?: number; theme?: string }
@@ -69,27 +71,53 @@ export function mesurer(css: string, declaration: Declaration): Mesure[] {
 /** Tronqué, jamais arrondi vers le haut : 4,499 s'affiche 4,49. */
 export const afficher = (ratio: number) => (Math.floor(ratio * 100) / 100).toFixed(2).replace('.', ',');
 
-function enTableau(mesures: Mesure[]): string {
-  const echecs = mesures.filter((m) => m.echec);
+/** Fichiers mesurés, un par thème du design system. */
+export const FICHIERS = { Seuil: 'src/styles/tokens.css', Neutre: 'design-system/genere/neutre/tokens.css' };
+interface Rapport { theme: string; mesures: Mesure[]; etats: EcartEtats[] }
+
+function enTableau(rapports: Rapport[]): string {
+  const total = rapports.flatMap((r) => r.mesures);
+  const echecs = total.filter((m) => m.echec);
   const ligne = (m: Mesure) => `| ${m.echec ? 'Échec' : m.type === 'exempté' ? 'Exempté' : 'Conforme'} | ${m.type} | \`${m.avant}\` ${m.couleurAvant} | ${m.fond} ${m.couleurFond} | ${afficher(m.ratio)} | ${m.seuil ? String(m.seuil).replace('.', ',') : 'sans'} | ${m.usage} |`;
+  const paires = ({ theme, mesures }: Rapport) =>
+    [...new Set(mesures.map((m) => m.theme))]
+      .map((t) => `## ${theme}, thème ${t}\n\n| Résultat | Type | Avant-plan | Fond | Ratio | Seuil | Usage |\n|---|---|---|---|---|---|---|\n${mesures.filter((m) => m.theme === t).sort((a, b) => a.ratio / (a.seuil || 99) - b.ratio / (b.seuil || 99)).map(ligne).join('\n')}`)
+      .join('\n\n');
+  const visions = [...new Set(rapports[0].etats.map((e) => e.vision))];
+  const distinction = rapports.flatMap(({ theme, etats }) =>
+    [...new Set(etats.map((e) => `${e.theme}|${e.etats}`))].map((cle) => {
+      const [t, paire] = cle.split('|');
+      const valeurs = visions.map((v) => afficher(etats.find((e) => e.theme === t && e.etats === paire && e.vision === v)!.ecart));
+      return `| ${theme}, ${t} | ${paire} | ${valeurs.join(' | ')} |`;
+    }),
+  );
   return `# Contrastes des paires déclarées
 
-Fichier généré par \`npm run ds:contrastes -- --md\` à partir de [paires.json](paires.json) et de \`src/styles/tokens.css\`. Seuils WCAG 2.1 AA : 4,5:1 pour tout texte (sans profiter de la tolérance du grand texte), 3:1 pour les éléments graphiques. Ratios tronqués, jamais arrondis vers le haut. Les couches transparentes sont composées avant la mesure. Les bordures \`--color-border-default\` et \`--color-border-glass\` sont décoratives et ne sont pas mesurées : contrôles et cartes restent identifiables par leur texte.
+Fichier généré par \`npm run ds:contrastes -- --md\` à partir de [paires.json](paires.json) et du \`tokens.css\` de chaque thème. Seuils WCAG 2.1 AA : 4,5:1 pour tout texte (sans profiter de la tolérance du grand texte), 3:1 pour les éléments graphiques. Ratios tronqués, jamais arrondis vers le haut. Les couches transparentes sont composées avant la mesure. Les bordures \`--color-border-default\` et \`--color-border-glass\` sont décoratives et ne sont pas mesurées : contrôles et cartes restent identifiables par leur texte.
 
-${mesures.length} mesures, ${echecs.length} échec${echecs.length > 1 ? 's' : ''}.
+${total.length} mesures, ${echecs.length} échec${echecs.length > 1 ? 's' : ''}.
 
-${[...new Set(mesures.map((m) => m.theme))]
-  .map((t) => `## Thème ${t}\n\n| Résultat | Type | Avant-plan | Fond | Ratio | Seuil | Usage |\n|---|---|---|---|---|---|---|\n${mesures.filter((m) => m.theme === t).sort((a, b) => a.ratio / (a.seuil || 99) - b.ratio / (b.seuil || 99)).map(ligne).join('\n')}`)
-  .join('\n\n')}
+## Couleurs d'état et daltonisme
+
+Écart entre les couleurs de texte de deux états, de 0 (identiques) à 100, simulé pour un daltonisme complet. À titre d'information : l'état est toujours porté par une icône et un libellé. Une simulation ne remplace pas un essai avec des personnes concernées.
+
+| Thème | États | ${visions.map((v) => `Vision ${v}`.replace(/^Vision (?!courante)/, '')).join(' | ')} |
+|---|---|${visions.map(() => '---').join('|')}|
+${distinction.join('\n')}
+
+${rapports.map(paires).join('\n\n')}
 `;
 }
 
 if (import.meta.main) {
   const declaration = JSON.parse(readFileSync(join(import.meta.dirname, 'paires.json'), 'utf8')) as Declaration;
-  const mesures = mesurer(readFileSync('src/styles/tokens.css', 'utf8'), declaration);
-  if (process.argv.includes('--md')) writeFileSync(join(import.meta.dirname, 'contrastes.md'), enTableau(mesures));
-  const echecs = mesures.filter((m) => m.echec);
-  for (const m of echecs) console.error(`Échec : ${m.theme}, ${m.avant} ${m.couleurAvant} sur ${m.fond} ${m.couleurFond} : ${afficher(m.ratio)} pour ${m.seuil} (${m.usage})`);
-  console.log(`${mesures.length} mesures, ${echecs.length} en échec.`);
+  const rapports = Object.entries(FICHIERS).map(([theme, fichier]): Rapport => {
+    const css = readFileSync(fichier, 'utf8');
+    return { theme, mesures: mesurer(css, declaration), etats: mesurerEtats(css) };
+  });
+  if (process.argv.includes('--md')) writeFileSync(join(import.meta.dirname, 'contrastes.md'), enTableau(rapports));
+  const echecs = rapports.flatMap(({ theme, mesures }) => mesures.filter((m) => m.echec).map((m) => ({ ...m, ds: theme })));
+  for (const m of echecs) console.error(`Échec : ${m.ds}, ${m.theme}, ${m.avant} ${m.couleurAvant} sur ${m.fond} ${m.couleurFond} : ${afficher(m.ratio)} pour ${m.seuil} (${m.usage})`);
+  console.log(`${rapports.flatMap((r) => r.mesures).length} mesures, ${echecs.length} en échec.`);
   process.exit(echecs.length ? 1 : 0);
 }

@@ -8,15 +8,16 @@ Ne sont pas des valeurs en dur : `0`, les pourcentages, `fr`, `auto`, `transpare
 
 | Mesure | Nombre |
 |---|---|
-| Tokens déclarés dans `tokens.css` | 206 |
-| Tokens, statut « utilisé » | 101 |
-| Tokens, statut « jamais utilisé » | 71 |
+| Tokens déclarés dans `tokens.css` | 211 |
+| Tokens, statut « utilisé » | 103 |
+| Tokens, statut « jamais utilisé » | 73 |
 | Tokens, statut « par alias » | 34 |
-| Usages `var(--…)` | 694 |
-| Variables distinctes utilisées | 109 |
+| Tokens, statut « typescript » | 1 |
+| Usages `var(--…)` | 696 |
+| Variables distinctes utilisées | 111 |
 | Variables utilisées sans être déclarées | 0 |
 | Usages directs d'une primitive de couleur | 0 |
-| Valeurs en dur dans les styles | 57 |
+| Valeurs en dur dans les styles | 55 |
 | Valeurs en dur dans le gabarit ou les scripts | 5 |
 | Variables déclarées hors de `tokens.css` | 8 |
 | Calculs locaux `calc()` | 24 |
@@ -29,9 +30,9 @@ Ne sont pas des valeurs en dur : `0`, les pourcentages, `fr`, `auto`, `transpare
 | dimension | 16 |
 | espacement | 6 |
 | attribut | 4 |
-| mouvement | 4 |
 | typographie | 4 |
 | plan | 3 |
+| mouvement | 2 |
 | opacité | 2 |
 | couleur | 1 |
 
@@ -50,9 +51,7 @@ Ne sont pas des valeurs en dur : `0`, les pourcentages, `fr`, `auto`, `transpare
 | dimension | `400px` | 1 | aucun | components/app/BarreApp.astro:74 (flex) |
 | espacement | `-100px` | 1 | aucun | styles/base.css:78 (top) |
 | espacement | `-1px` | 1 | aucun | styles/base.css:68 (margin) |
-| mouvement | `0.15s` | 1 | aucun | components/Bouton.astro:42 (transition) |
 | mouvement | `1.6s` | 1 | aucun | components/app/Squelette.astro:47 (animation) |
-| mouvement | `ease` | 1 | aucun | components/Bouton.astro:42 (transition) |
 | mouvement | `ease-in-out` | 1 | aucun | components/app/Squelette.astro:47 (animation) |
 | opacité | `0.5` | 1 | aucun | components/app/Squelette.astro:67 (opacity) |
 | opacité | `0.8` | 1 | aucun | pages/exceptions.astro:371 (opacity) |
@@ -141,12 +140,14 @@ Ne sont pas des valeurs en dur : `0`, les pourcentages, `fr`, `auto`, `transpare
 | `--shadow-sm` | primitive | `0 2px 8px rgb(18 21 22 / 0.06)` | jamais utilisé |
 | `--shadow-md` | primitive | `0 8px 24px rgb(18 21 22 / 0.08)` | jamais utilisé |
 | `--blur-halo` | primitive | `40px` | jamais utilisé |
+| `--duration-base` | grille et cibles | `200ms` | jamais utilisé |
 | `--size-control-xl` | tailles et plans | `56px` | jamais utilisé |
 | `--size-icon-sm` | tailles et plans | `14px` | jamais utilisé |
 | `--size-icon-md` | tailles et plans | `16px` | jamais utilisé |
 | `--size-icon-lg` | tailles et plans | `20px` | jamais utilisé |
 | `--measure-title` | tailles et plans | `880px` | jamais utilisé |
 | `--measure-text` | tailles et plans | `640px` | jamais utilisé |
+| `--tracking-caps` | grille et cibles | `0.08em` | jamais utilisé |
 | `--grid-desktop-columns` | grille et cibles | `12` | jamais utilisé |
 | `--grid-desktop-gutter` | grille et cibles | `24px` | jamais utilisé |
 | `--grid-desktop-margin` | grille et cibles | `64px` | jamais utilisé |
@@ -161,6 +162,7 @@ Noms construits dans un fichier `.ts`, et ce qu'ils donnent : aucun.
 
 | Token | Lieux |
 |---|---|
+| `--duration-slow` | lib/app/mouvement.ts:7 |
 
 ## Variables déclarées hors de tokens.css
 
@@ -300,6 +302,8 @@ Noms construits dans un fichier `.ts`, et ce qu'ils donnent : aucun.
 | `--color-state-pending-text` | tokens.css | 1 | styles/base.css (1) |
 | `--color-state-refused-bg` | tokens.css | 1 | styles/base.css (1) |
 | `--color-state-refused-text` | tokens.css | 1 | styles/base.css (1) |
+| `--duration-fast` | tokens.css | 1 | components/Bouton.astro (1) |
+| `--easing-standard` | tokens.css | 1 | components/Bouton.astro (1) |
 | `--figure-lg-line` | tokens.css | 1 | components/app/CarteChiffre.astro (1) |
 | `--figure-lg-tracking` | tokens.css | 1 | components/app/CarteChiffre.astro (1) |
 | `--figure-lg-weight` | tokens.css | 1 | components/app/CarteChiffre.astro (1) |

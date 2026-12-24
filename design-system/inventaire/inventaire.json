@@ -1654,6 +1654,42 @@
    "usages": 14
   },
   {
+   "nom": "--duration-fast",
+   "famille": "grille et cibles",
+   "valeurs": {
+    "clair": "150ms"
+   },
+   "statut": "utilisé",
+   "usages": 1
+  },
+  {
+   "nom": "--duration-base",
+   "famille": "grille et cibles",
+   "valeurs": {
+    "clair": "200ms"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--duration-slow",
+   "famille": "grille et cibles",
+   "valeurs": {
+    "clair": "250ms"
+   },
+   "statut": "typescript",
+   "usages": 0
+  },
+  {
+   "nom": "--easing-standard",
+   "famille": "grille et cibles",
+   "valeurs": {
+    "clair": "cubic-bezier(0.25, 0.1, 0.25, 1)"
+   },
+   "statut": "utilisé",
+   "usages": 1
+  },
+  {
    "nom": "--size-row-header",
    "famille": "tailles et plans",
    "valeurs": {
@@ -1775,6 +1811,15 @@
    "famille": "tailles et plans",
    "valeurs": {
     "clair": "640px"
+   },
+   "statut": "jamais utilisé",
+   "usages": 0
+  },
+  {
+   "nom": "--tracking-caps",
+   "famille": "grille et cibles",
+   "valeurs": {
+    "clair": "0.08em"
    },
    "statut": "jamais utilisé",
    "usages": 0
@@ -3314,6 +3359,30 @@
      "ligne": 93,
      "selecteur": ".texte-secondaire",
      "propriete": "color"
+    }
+   ]
+  },
+  {
+   "nom": "--duration-fast",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/Bouton.astro",
+     "ligne": 42,
+     "selecteur": ".bouton",
+     "propriete": "transition"
+    }
+   ]
+  },
+  {
+   "nom": "--easing-standard",
+   "declare": "tokens.css",
+   "lieux": [
+    {
+     "fichier": "src/components/Bouton.astro",
+     "ligne": 42,
+     "selecteur": ".bouton",
+     "propriete": "transition"
     }
    ]
   },
@@ -6721,26 +6790,6 @@
   },
   {
    "fichier": "src/components/Bouton.astro",
-   "ligne": 42,
-   "selecteur": ".bouton",
-   "propriete": "transition",
-   "zone": "css",
-   "categorie": "mouvement",
-   "valeur": "0.15s",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/Bouton.astro",
-   "ligne": 42,
-   "selecteur": ".bouton",
-   "propriete": "transition",
-   "zone": "css",
-   "categorie": "mouvement",
-   "valeur": "ease",
-   "memeValeur": []
-  },
-  {
-   "fichier": "src/components/Bouton.astro",
    "ligne": 86,
    "selecteur": "@media (max-width: 767px)",
    "propriete": "media",
@@ -7582,7 +7631,18 @@
   }
  ],
  "typescript": {
-  "references": [],
+  "references": [
+   {
+    "nom": "--duration-slow",
+    "fichier": "src/lib/app/mouvement.ts",
+    "ligne": 7
+   },
+   {
+    "nom": "--easing-standard",
+    "fichier": "src/lib/app/mouvement.ts",
+    "ligne": 8
+   }
+  ],
   "dynamiques": []
  }
 }

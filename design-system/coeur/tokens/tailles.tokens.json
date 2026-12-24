@@ -29,5 +29,9 @@
     "$type": "number",
     "menu": { "$value": 5, "$description": "Menu mobile." },
     "floating": { "$value": 10, "$description": "Lien d'évitement." }
+  },
+  "tracking": {
+    "$type": "number",
+    "caps": { "$value": 0.08, "$description": "Interlettrage des capitales. Aucun composant ne le lit encore." }
   }
 }
