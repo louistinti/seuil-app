@@ -1,0 +1,55 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "page": { "$value": "{neutral.50}", "$description": "Fond de la page." },
+      "surface": { "$value": "{neutral.0}" },
+      "subtle": { "$value": "{neutral.100}" },
+      "glass": { "$value": "{alpha.white-60}" },
+      "inverse": { "$value": "{neutral.900}", "$description": "Fond inversé. Aucun composant ne le lit encore." }
+    },
+    "text": {
+      "primary": { "$value": "{neutral.900}" },
+      "secondary": { "$value": "{neutral.600}" },
+      "on-accent": { "$value": "{neutral.0}" },
+      "inverse": { "$value": "{neutral.50}", "$description": "Texte sur le fond inversé." }
+    },
+    "border": {
+      "default": { "$value": "{neutral.200}" },
+      "strong": { "$value": "{neutral.500}" },
+      "glass": { "$value": "{alpha.white-80}" }
+    },
+    "accent": {
+      "default": { "$value": "{neutral.900}" },
+      "hover": { "$value": "{neutral.700}" },
+      "text": { "$value": "{neutral.900}" }
+    },
+    "gauge": {
+      "fill": { "$value": "{neutral.700}", "$description": "Remplissage de la jauge." },
+      "danger": { "$value": "{orange.700}", "$description": "Jauge d'un encours au-delà de la limite. Toujours avec « Dépasse la limite de X € » et l'icône d'alerte." }
+    },
+    "focus": {
+      "ring": { "$value": "{neutral.900}" }
+    },
+    "state": {
+      "success": {
+        "$description": "Bleu, et non vert : le couple rouge et vert se confond pour une personne daltonienne.",
+        "text": { "$value": "{blue.700}" },
+        "bg": { "$value": "{blue.100}" }
+      },
+      "danger": {
+        "text": { "$value": "{orange.700}" },
+        "bg": { "$value": "{orange.100}" }
+      },
+      "warning": {
+        "text": { "$value": "{yellow.700}" },
+        "bg": { "$value": "{yellow.100}" }
+      }
+    },
+    "disabled": {
+      "bg": { "$value": "{neutral.200}" },
+      "text": { "$value": "{neutral.500}" }
+    },
+    "halo": { "$value": { "colorSpace": "srgb", "components": [0.0784, 0.0784, 0.0784], "alpha": 0.45, "hex": "#141414" }, "$deprecated": "Halo retiré le 20 novembre 2026, sans usage." }
+  }
+}

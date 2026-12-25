@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { enPx, lireTokens, resoudre } from '../inventaire/inventaire.ts';
-import { genererTokens } from './build.ts';
+import { genererTokens, type NomTheme, THEMES } from './build.ts';
 
 const DS = join(import.meta.dirname, '..');
 const lire = (...p: string[]) => readFileSync(join(...p), 'utf8').replaceAll('\r\n', '\n');
@@ -43,6 +43,8 @@ const AJOUTS: Record<string, string> = {
   '--size-icon-sm': '14px', '--size-icon-md': '16px', '--size-icon-lg': '20px',
   '--measure-title': '880px', '--measure-text': '640px',
   '--layer-menu': '5', '--layer-floating': '10',
+  '--duration-fast': '150ms', '--duration-base': '200ms', '--duration-slow': '250ms',
+  '--easing-standard': 'cubic-bezier(0.25, 0.1, 0.25, 1)', '--tracking-caps': '0.08em',
 };
 // Rôles d'avant écrits depuis en alias d'un voile : même valeur, clair puis produit.
 const ALIAS: Record<string, [string, string]> = {
@@ -131,6 +133,26 @@ it('les fichiers du site sont exactement ceux que donnent les sources', async ()
   const { css, json } = await genererTokens();
   expect(lire(DS, '../src/styles/tokens.css')).toBe(css);
   expect(lire(DS, '../src/styles/tokens.json')).toBe(json);
+});
+
+describe('thème neutre', () => {
+  it('le fichier généré est exactement celui que donnent les sources', async () => {
+    expect(lire(DS, 'genere/neutre/tokens.css')).toBe((await genererTokens(DS, 'neutre')).css);
+  });
+
+  it('remplit les mêmes rôles que Seuil, en clair et en sombre', async () => {
+    // Les couleurs brutes sont propres à chaque thème ; tout le reste doit porter le même nom.
+    const roles = async (theme: NomTheme) => {
+      const tokens = [...lireTokens((await genererTokens(DS, theme)).css)].filter(([n]) => !/^--(neutral|cyan|green|red|amber|blue|orange|yellow|alpha)-/.test(n));
+      return Object.fromEntries(tokens.map(([n, v]) => [n, Object.keys(v).sort()]));
+    };
+    expect(await roles('neutre')).toEqual(await roles('seuil'));
+  });
+
+  it('ne reprend aucune couleur de marque de Seuil', async () => {
+    expect((await genererTokens(DS, 'neutre')).css).not.toMatch(/cyan|Urbanist|Geist/);
+    expect(Object.keys(THEMES)).toEqual(['seuil', 'neutre']);
+  });
 });
 
 it('liste les tokens dépréciés avec leur raison', async () => {

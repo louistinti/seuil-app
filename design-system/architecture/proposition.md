@@ -1,13 +1,13 @@
 # Architecture des tokens : proposition
 
-Statut : l'étape 1 du passage est faite (`tokens.css` et `tokens.json` sont générés, mêmes valeurs). L'étape 2 est faite, sauf les durées, la courbe et l'interlettrage des capitales. Le reste est une proposition à relire. Ce document a été écrit dans le repo du site, d'où vient ce design system : les comptages, les numéros d'écart et les mentions du site datent de ce moment. L'[inventaire](../inventaire/inventaire.md) porte sur l'outil. La liste complète des noms est dans la [correspondance](correspondance.md).
+Statut : l'étape 1 du passage est faite (`tokens.css` et `tokens.json` sont générés, mêmes valeurs). L'étape 2 est faite. Un second thème, neutre, existe dans `themes/neutre/`. Le reste est une proposition à relire. Ce document a été écrit dans le repo du site, d'où vient ce design system : les comptages, les numéros d'écart et les mentions du site datent de ce moment. L'[inventaire](../inventaire/inventaire.md) porte sur l'outil. La liste complète des noms est dans la [correspondance](correspondance.md).
 
 Deux documents complètent celui-ci : le [classement des composants](classement-composants.md), outils métier d'abord, et [ce qui change pour les agents IA](agents-ia.md) (fiches, commande de vérification, second thème, mesures).
 
 ## En bref
 
 1. **Trois couches.** Primitives (valeurs brutes), sémantiques (rôles), composants (rares). Un composant ne lit jamais une primitive de couleur.
-2. **Les noms actuels restent.** 151 noms sur 165 sont inchangés, 8 sont marqués dépréciés sans être retirés, 6 noms d'état reçoivent un équivalent neutre dans le cœur et gardent leur nom au niveau métier. `tokens.css` garde donc ses 165 variables et en gagne 41 pour l'instant.
+2. **Les noms actuels restent.** 151 noms sur 165 sont inchangés, 8 sont marqués dépréciés sans être retirés, 6 noms d'état reçoivent un équivalent neutre dans le cœur et gardent leur nom au niveau métier. `tokens.css` garde donc ses 165 variables et en gagne 46 pour l'instant.
 3. **Une seule source.** Des fichiers JSON au format DTCG 2025.10, d'où Style Dictionary tire `tokens.css` et `tokens.json`. Plus personne ne modifie ces deux fichiers à la main.
 4. **Le thème est une instance.** Le cœur fixe la liste des rôles. Un thème leur donne des valeurs. Un thème incomplet fait échouer le build.
 5. **Trois niveaux de dossiers.** Cœur neutre, composants métier de décision, thème Seuil. Le cœur ne contient ni texte ni règle de Seuil.
@@ -134,7 +134,7 @@ design-system/
 
 **Les noms de décision passent au niveau métier.** `accepted`, `refused` et `pending` décrivent une décision, pas une marque. Placés dans le métier, ils servent à tous les thèmes : `--color-state-accepted-text` devient un alias de `--color-state-success-text`.
 
-Le sélecteur sombre est une option du thème. Seuil garde `data-theme="produit"`, qui a un sens dans ce site. Le thème neutre utilise `data-theme="sombre"`.
+Le sélecteur sombre est une option du thème. Seuil garde `data-theme="produit"`, qui a un sens dans ce site. Le thème neutre utilise `data-theme="sombre"`, et accepte aussi `produit` pour afficher les écrans de Seuil sans les modifier.
 
 ## Ce que l'essai de Style Dictionary a montré
 
@@ -168,8 +168,8 @@ Essai fait avec la version 5.8.1, hors du repo, sur un extrait de ces fichiers.
 Chaque étape est au moins un commit séparé, vérifié par les captures à tolérance zéro.
 
 1. **Même contenu, généré. Fait.** `npm run ds:tokens` écrit `tokens.css` et `tokens.json` avec les mêmes 165 noms. Un test compare chaque valeur résolue à celle d'avant, dans les deux thèmes.
-2. **Ajouts. Presque faite.** Les noms d'état neutres, les tailles, les espacements (`--space-150`, `--space-250` et `--space-350` gardent leur nom), les graisses, les traits, les voiles, les rôles inversés et les plans sont là. Restent les trois durées, la courbe et `--tracking-caps`, que `build.ts` ne sait pas encore écrire en CSS. Rien n'est renommé.
-3. **Valeurs en dur de l'outil. Faite** pour toutes celles qu'un token pouvait remplacer. Les transitions attendent les tokens de durée.
+2. **Ajouts. Faite.** Les noms d'état neutres, les tailles, les espacements (`--space-150`, `--space-250` et `--space-350` gardent leur nom), les graisses, les traits, les voiles, les rôles inversés, les plans, les durées, la courbe et l'interlettrage des capitales sont là. Rien n'est renommé.
+3. **Valeurs en dur de l'outil. Faite** pour toutes celles qu'un token pouvait remplacer. Les transitions lisent les tokens de durée.
 4. **Lint. Faite.** `npm run ds:ecarts`, lancé par la CI, refuse une nouvelle valeur en dur ou une nouvelle primitive de couleur dans un composant. Les exceptions et leurs raisons sont dans [exceptions.json](../outils/exceptions.json), pas dans le code.
 5. **Dépréciés.** Retrait après un nouvel inventaire de tout le repo, prototype compris.
 

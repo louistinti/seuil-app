@@ -1,7 +1,5 @@
 {
  "src/components/Badge.astro | valeur-en-dur | 14": 1,
- "src/components/Bouton.astro | valeur-en-dur | transition: 0.15s": 1,
- "src/components/Bouton.astro | valeur-en-dur | transition: ease": 1,
  "src/components/Icone.astro | valeur-en-dur | 16": 1,
  "src/components/app/BarreApp.astro | valeur-en-dur | flex: 400px": 1,
  "src/components/app/BarreApp.astro | valeur-en-dur | height: 1px": 1,

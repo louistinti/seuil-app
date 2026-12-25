@@ -36,9 +36,14 @@ jobs:
         run: npm run ds:contrastes
       - name: Aucune nouvelle valeur en dur
         run: npm run ds:ecarts
-      - name: tokens.css est bien celui que génère le design system
-        run: npm run ds:tokens && git diff --exit-code src/styles
+      - name: Les fichiers de tokens sont bien ceux que génère le design system
+        run: npm run ds:tokens && git diff --exit-code src/styles design-system/genere
       - name: Navigateur
         run: npx playwright install --with-deps chromium
       - name: Parcours, clavier et accessibilité
         run: npm run test:e2e
+      - name: Accessibilité des écrans dans le thème neutre
+        run: npm run test:e2e -- accessibilite
+        env:
+          THEME_DS: neutre
+          PORT_E2E: 4323

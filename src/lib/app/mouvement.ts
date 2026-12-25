@@ -1,8 +1,12 @@
 // Les deux mouvements du produit. Chacun montre ce qui vient de se passer : aucun n'est décoratif, aucun ne retarde l'écran.
 // Rien ne bouge si l'appareil demande moins d'animations.
 
-/** 250 ms et courbe standard : les valeurs de --duration-slow et --easing-standard dans correspondance.md, pas encore dans tokens.css. */
-const MOUVEMENT = { duration: 250, easing: 'ease' };
+/** --duration-slow et --easing-standard, lus dans la page. Le CSS publié peut écrire 250ms ou .25s. */
+function mouvement() {
+  const style = getComputedStyle(document.documentElement);
+  const duree = style.getPropertyValue('--duration-slow').trim();
+  return { duration: Number.parseFloat(duree) * (duree.endsWith('ms') ? 1 : 1000), easing: style.getPropertyValue('--easing-standard').trim() };
+}
 /** Le temps que l'œil arrive au message. */
 const ATTENTE_COCHE = 150;
 
@@ -18,7 +22,7 @@ export function dessinerTrait(icone: Element) {
       { strokeDasharray: `${longueur}`, strokeDashoffset: longueur },
       { strokeDasharray: `${longueur}`, strokeDashoffset: 0 },
     ],
-    { ...MOUVEMENT, delay: ATTENTE_COCHE, fill: 'backwards' },
+    { ...mouvement(), delay: ATTENTE_COCHE, fill: 'backwards' },
   );
 }
 
@@ -45,11 +49,12 @@ export function refermer(cadre: HTMLElement, lignes: HTMLElement[], sorties: HTM
   });
 
   return () => {
+    const reglage = mouvement();
     // Plus de liste à l'écran : l'état vide a pris la place.
     if (!cadre.checkVisibility()) return;
     for (const [ligne, depart] of avant) {
       const ecart = ligne.hidden ? 0 : depart - place(ligne);
-      if (ecart) ligne.animate([{ transform: `translateY(${ecart}px)` }, { transform: 'none' }], MOUVEMENT);
+      if (ecart) ligne.animate([{ transform: `translateY(${ecart}px)` }, { transform: 'none' }], reglage);
     }
     // Sur deux colonnes, le bas de la carte suit les lignes. Sur une seule, il déplacerait le panneau placé dessous :
     // la carte prend sa hauteur finale, et coupe ce qui dépasse pour que les lignes ne passent pas sur le panneau.
@@ -58,12 +63,12 @@ export function refermer(cadre: HTMLElement, lignes: HTMLElement[], sorties: HTM
       deuxColonnes
         ? [{ height: `${hauteur}px` }, { height: `${cadre.getBoundingClientRect().height}px` }]
         : [{ clipPath: 'inset(0)' }, { clipPath: 'inset(0)' }],
-      MOUVEMENT,
+      reglage,
     );
     for (const { copie, parent } of copies) {
       // En premier : les lignes qui remontent passent devant.
       parent.prepend(copie);
-      copie.animate([{ clipPath: 'inset(0)', opacity: 1 }, { clipPath: 'inset(0 0 100% 0)', opacity: 0 }], MOUVEMENT).onfinish = () => copie.remove();
+      copie.animate([{ clipPath: 'inset(0)', opacity: 1 }, { clipPath: 'inset(0 0 100% 0)', opacity: 0 }], reglage).onfinish = () => copie.remove();
     }
   };
 }

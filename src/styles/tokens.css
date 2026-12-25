@@ -195,6 +195,10 @@
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
 
   /* Tailles : lignes, contrôles, icônes et mesures de texte */
   --size-row-header: 40px;
@@ -213,6 +217,7 @@
   --measure-text: 640px;
 
   /* Interlettrage et plans */
+  --tracking-caps: 0.08em;
   --layer-menu: 5;
   --layer-floating: 10;
 

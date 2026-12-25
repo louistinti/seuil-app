@@ -18,7 +18,7 @@ export interface Resultat { fichiers: number; rupturesAdmises: number; erreurs: 
 const RUPTURES = new Set([768, 1024, 1280].flatMap((s) => [`${s}px`, `${s - 1}px`]));
 
 const SANS_TOKEN: Record<string, string> = {
-  mouvement: 'Aucun token de durée ni de courbe pour l\'instant.',
+  mouvement: 'Durées : --duration-fast, --duration-base, --duration-slow. Courbe : --easing-standard. À choisir selon le rôle.',
   opacité: 'Aucun token d\'opacité pour l\'instant.',
   attribut: 'Attribut ou script : var() n\'y est pas lisible partout, à juger au cas par cas (les icônes ont --size-icon-*).',
   gabarit: 'Gabarit ou script : var() n\'y est pas toujours lisible, à juger au cas par cas.',
