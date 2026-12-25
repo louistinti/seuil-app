@@ -7,7 +7,8 @@ Outil B2B fictif, réalisé pour un portfolio de Product Designer. Ce repo conti
 1. Trouver la ligne de la demande dans la table et lire ses fichiers. Deux lignes concernées : les deux. Aucune : chercher dans `src/` le texte visible à l'écran.
 2. Suivre un import seulement si la modification en dépend. Ne pas parcourir le repo pour se faire une idée d'ensemble.
 3. Modifier, puis lancer les tests de la ligne.
-4. À la fin, une seule fois : tous les contrôles (voir Commandes).
+4. Après chaque modification, relire la ligne de la table et la corriger dans le même commit si elle n'est plus exacte : fichier ajouté, déplacé, renommé ou supprimé, nouvel écran, test ajouté ou déplacé. Même chose pour la règle de la partie, dans `.claude/rules/`.
+5. À la fin, une seule fois : tous les contrôles (voir Commandes).
 
 Un nom seul (`LigneDemande`) est dans `src/components/app/`, `lib/` est `src/lib/`. Les tests sont des filtres à ajouter à `npm run test:e2e --`, sauf commande écrite en entier.
 
@@ -36,7 +37,7 @@ Un nom seul (`LigneDemande`) est dans `src/components/app/`, `lib/` est `src/lib
 - `design-system/`, `maquettes/`, `tests/captures/` et `docs/protocole-test-usage.md`.
 - `package-lock.json` et `design-system/inventaire/inventaire.json` : bloqués dans `.claude/settings.json`.
 
-Les règles propres à une partie sont dans `.claude/rules/` et se chargent à l'ouverture d'un de ses fichiers. Fichier déplacé ou renommé : corriger la table dans le même commit.
+Les règles propres à une partie sont dans `.claude/rules/` et se chargent à l'ouverture d'un de ses fichiers.
 
 ## Stack
 
