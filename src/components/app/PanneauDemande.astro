@@ -32,8 +32,9 @@ const annonce = annonceMotif(d.regle, ['Acceptée', 'Refusée']);
 
   <div class="identite">
     <h2 id={`titre-${demande.id}`} tabindex="-1" data-focus>{demande.client.nom}</h2>
-    <p class="texte-secondaire petit chiffres">
-      Commande de {euros(demande.montant)}{entites.length > 0 && `, ${entites.length} entités`}
+    <p class="commande">
+      <span class="texte-secondaire petit">Commande{entites.length > 0 && `, ${entites.length} entités`}</span>
+      <span class="montant-phare chiffres">{euros(demande.montant)}</span>
     </p>
     {d.priorite === 'haute' && <BadgePriorite />}
     <a class="lien-app" href={`/clients/${demande.client.id}`}>Voir la fiche client</a>
@@ -81,6 +82,12 @@ const annonce = annonceMotif(d.regle, ['Acceptée', 'Refusée']);
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-100);
+  }
+
+  /* Le montant se mesure au panneau (voir .montant-phare). */
+  .commande {
+    align-self: stretch;
+    container-type: inline-size;
   }
 
   h2 {

@@ -44,6 +44,22 @@ export function verdict(d: Decision): { avant: string; montant: string; apres: s
   return { avant: 'La commande de ', montant: euros(d.montant), apres: fin[d.resultat] };
 }
 
+/** Ce que la commande ferait de l'encours, en une phrase. Au-delà de la limite : l'écart en euros, jamais un pourcentage. */
+export function effetCommande(decision: Decision): { texte: string; depasse: boolean } {
+  const { limite } = decision.client;
+  if (limite === null) return { texte: 'Aucune limite fixée', depasse: false };
+  const depasse = decision.usageDixiemes === null;
+  return { texte: depasse ? affichageUsage(decision) : `Après commande : ${euros(decision.total)} sur ${euros(limite)}`, depasse };
+}
+
+/** Parts de la jauge d'exposition, en % de sa largeur. Un vingtième reste libre au bout, pour voir le repère. null sans limite. */
+export function exposition(decision: Decision): { encours: number; commande: number; limite: number } | null {
+  const { encours, limite } = decision.client;
+  if (limite === null) return null;
+  const part = (n: number) => (n * 95) / Math.max(decision.total, limite);
+  return { encours: part(encours), commande: part(decision.montant), limite: part(limite) };
+}
+
 /** Fin du verdict une fois la décision prise par une personne : « La commande de 38 000 € est refusée. » */
 export const suiteVerdict = (choix: Resultat): string =>
   ({ Acceptée: ' est acceptée.', Refusée: ' est refusée.', "Envoyée à l'analyste": " part dans la file des exceptions." })[choix];
