@@ -18,8 +18,14 @@ for (const chemin of PAGES) {
         // Sur téléphone, les libellés du menu du bas sont côte à côte : aucun ne doit empiéter sur le suivant de la même ligne.
       // Sur ordinateur, ce sont des bulles empilées en colonne : aucune n'est sur la ligne d'une autre.
         libellesQuiSeChevauchent: libelles.filter((r, i) => i > 0 && r.width > 0 && Math.abs(r.top - libelles[i - 1].top) < r.height / 2 && r.left < libelles[i - 1].right - 0.5).length,
-        montantsHorsCarte: [...document.querySelectorAll('.carte-chiffre .valeur')]
-          .filter((v) => v.getBoundingClientRect().right > v.closest('.carte-chiffre')!.getBoundingClientRect().right - 1).length,
+        // Le texte lui-même, pas sa boîte : une boîte garde sa largeur quand le texte en sort. Les panneaux masqués n'ont pas de place à l'écran.
+        montantsHorsCarte: [...document.querySelectorAll('.carte-chiffre .valeur, .montant-phare')]
+          .filter((v) => v.getClientRects().length > 0)
+          .filter((v) => {
+            const texte = document.createRange();
+            texte.selectNodeContents(v);
+            return texte.getBoundingClientRect().right > v.closest('.carte-app')!.getBoundingClientRect().right - 1;
+          }).length,
       };
     });
     expect(mesure).toEqual({ defilementHorizontal: 0, libellesQuiSeChevauchent: 0, montantsHorsCarte: 0 });

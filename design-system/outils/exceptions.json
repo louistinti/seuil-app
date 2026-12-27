@@ -58,7 +58,8 @@
       "src/components/app/CarteChiffre.astro | valeur-en-dur | font-size: 2.6vw",
       "src/components/app/CarteChiffre.astro | valeur-en-dur | font-size: 18cqi",
       "src/components/app/NavigationApp.astro | valeur-en-dur | font-size: 14px",
-      "src/components/app/NavigationApp.astro | valeur-en-dur | line-height: 18px"
+      "src/components/app/NavigationApp.astro | valeur-en-dur | line-height: 18px",
+      "src/styles/app.css | valeur-en-dur | font-size: 18cqi"
     ]
   },
   {
