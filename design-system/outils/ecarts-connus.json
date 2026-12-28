@@ -35,12 +35,14 @@
  "src/pages/exceptions.astro | valeur-en-dur | opacity: 0.8": 1,
  "src/pages/exceptions.astro | valeur-en-dur | width: 1px": 1,
  "src/pages/regles.astro | valeur-en-dur | flex: 160px": 1,
- "src/styles/app.css | valeur-en-dur | font-size: 18cqi": 1,
  "src/styles/app.css | valeur-en-dur | min-height: 100dvh": 1,
  "src/styles/app.css | valeur-en-dur | z-index: 3": 1,
  "src/styles/base.css | valeur-en-dur | height: 1px": 1,
  "src/styles/base.css | valeur-en-dur | margin: -1px": 1,
  "src/styles/base.css | valeur-en-dur | outline-offset: 2px": 1,
  "src/styles/base.css | valeur-en-dur | top: -100px": 1,
- "src/styles/base.css | valeur-en-dur | width: 1px": 1
+ "src/styles/base.css | valeur-en-dur | width: 1px": 1,
+ "src/styles/interface-nouvelle.css | valeur-en-dur | --lumiere: 10%": 1,
+ "src/styles/interface-nouvelle.css | valeur-en-dur | font-size: 18cqi": 1,
+ "src/styles/interface-nouvelle.css | valeur-en-dur | z-index: -1": 1
 }

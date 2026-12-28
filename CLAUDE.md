@@ -22,6 +22,7 @@ Un nom seul (`LigneDemande`) est dans `src/components/app/`, `lib/` est `src/lib
 | Journal | `src/pages/journal.astro`, `EntreeJournal`, `lib/app/journal.ts` | `app.spec -g "journal"` |
 | Recherche | `BarreApp`, `lib/app/suggestions.ts` | `recherche suggestions champs` |
 | Menu, barre du haut, pied de page | `src/layouts/App.astro`, `BarreApp`, `NavigationApp` | `tactile clavier-telephone` |
+| Changer d'interface, nouvelle interface, verre | `BoutonInterface`, `lib/app/interface.ts`, `src/styles/interface-nouvelle.css` | `interface contraste-force`, puis `npm run test:captures` |
 | Messages, confirmations | `lib/app/dom.ts`, `lib/app/confirmation.ts`, `Confirmation` | `messages perte-de-travail` |
 | Chargement, erreur, 404 | `Squelette`, `EtatErreur`, `src/pages/404.astro` | `app.spec -g "états de démonstration"` |
 | Animations | `lib/app/mouvement.ts` | `animations` |

@@ -51,15 +51,8 @@ html {
   line-height: var(--text-sm-line);
 }
 
-/* Le chiffre dont la personne a besoin pour décider : le plus grand de l'écran, sur sa propre ligne.
-   Texte agrandi dans le navigateur : il grandit, mais jamais au-delà de sa colonne (18cqi, comme la carte de chiffre). */
+/* Le montant d'une commande tient sur une ligne. En grand dans la nouvelle interface (voir interface-nouvelle.css). */
 .montant-phare {
-  display: block;
-  font-family: var(--figure-lg-family);
-  font-size: min(var(--display-md-size), 18cqi);
-  line-height: var(--display-md-line);
-  font-weight: var(--figure-lg-weight);
-  letter-spacing: var(--figure-lg-tracking);
   white-space: nowrap;
 }
 

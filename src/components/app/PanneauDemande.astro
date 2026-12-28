@@ -32,7 +32,10 @@ const annonce = annonceMotif(d.regle, ['Acceptée', 'Refusée']);
 
   <div class="identite">
     <h2 id={`titre-${demande.id}`} tabindex="-1" data-focus>{demande.client.nom}</h2>
-    <p class="commande">
+    <p class="texte-secondaire petit chiffres propre-actuelle">
+      Commande de {euros(demande.montant)}{entites.length > 0 && `, ${entites.length} entités`}
+    </p>
+    <p class="commande propre-nouvelle">
       <span class="texte-secondaire petit">Commande{entites.length > 0 && `, ${entites.length} entités`}</span>
       <span class="montant-phare chiffres">{euros(demande.montant)}</span>
     </p>

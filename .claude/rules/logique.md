@@ -8,7 +8,7 @@ paths:
 # Logique et données
 
 - Le journal est la seule source d'état : la file, les compteurs et les fiches en sont déduits. Ne pas garder un second état.
-- `decision-dom.ts`, `dom.ts`, `confirmation.ts`, `mouvement.ts`, `suggestions.ts` et `stockage.ts` touchent au navigateur. Les autres fichiers de `src/lib/` sont des fonctions pures et le restent.
+- `decision-dom.ts`, `dom.ts`, `confirmation.ts`, `mouvement.ts`, `suggestions.ts`, `interface.ts` et `stockage.ts` touchent au navigateur. Les autres fichiers de `src/lib/` sont des fonctions pures et le restent.
 - Une règle de crédit change : `src/data/simulateur.json` (seuils, `cas_attendus`, `cas_aux_bornes`), `docs/politique-credit.md`, puis `regle_en_modification` dans `src/data/app.json` si c'est la règle 2.
 - Le libellé d'une règle change : `src/data/app.json` d'abord. `noms_regles`, `libelles_regles` et `pour_qui_decide` y remplacent ceux de `simulateur.json`, écrits pour le site.
 - La forme d'une entrée du journal change : les entrées déjà enregistrées doivent encore s'afficher (`entreeLisible` dans `stockage.ts`).

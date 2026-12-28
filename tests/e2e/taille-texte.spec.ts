@@ -1,11 +1,16 @@
 // Test d'usage simulé, défaut A12 : le texte suit la taille de police choisie dans le navigateur.
 // Une taille de police racine à 200 % équivaut au réglage « Taille de police : 32 » du navigateur.
 import { expect, test } from '@playwright/test';
+import { nouvelleInterface } from './outils';
 
 const PAGES = ['/exceptions', '/clients', '/clients/valdorre', '/clients/haut-lauzet', '/regles', '/journal'];
 
-for (const chemin of PAGES) {
-  test(`texte agrandi à 200 % sur ${chemin} : le texte double, et rien ne sort de l'écran ni de sa case`, async ({ page }) => {
+// La nouvelle interface ne change la mise en page que de la file et des fiches.
+const NOUVELLE = ['/exceptions', '/clients/valdorre', '/clients/haut-lauzet'];
+
+for (const [chemin, nouvelle] of [...PAGES.map((p) => [p, false] as const), ...NOUVELLE.map((p) => [p, true] as const)]) {
+  test(`texte agrandi à 200 % sur ${chemin}${nouvelle ? ', nouvelle interface' : ''} : le texte double, et rien ne sort de l'écran ni de sa case`, async ({ page }) => {
+    if (nouvelle) await nouvelleInterface(page);
     await page.goto(chemin);
     await expect(page.locator('body')).toHaveCSS('font-size', '16px');
     await page.addStyleTag({ content: 'html { font-size: 200%; }' });

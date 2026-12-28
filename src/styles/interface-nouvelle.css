@@ -1,0 +1,73 @@
+/* La nouvelle interface, choisie avec le bouton de la barre du haut (<html data-interface="nouvelle">). Sans ce choix, rien ici ne s'applique,
+   sauf la première règle. Ce qui est propre à un seul écran est dans son <style>, sous le même sélecteur. */
+
+/* Ce qui n'existe que dans une des deux interfaces. */
+:root:not([data-interface='nouvelle']) .propre-nouvelle,
+:root[data-interface='nouvelle'] .propre-actuelle {
+  display: none;
+}
+
+/* Le chiffre dont la personne a besoin pour décider : le plus grand de l'écran, sur sa propre ligne.
+   Texte agrandi dans le navigateur : il grandit, mais jamais au-delà de sa colonne (18cqi, comme la carte de chiffre). */
+:root[data-interface='nouvelle'] .montant-phare {
+  display: block;
+  font-family: var(--figure-lg-family);
+  font-size: min(var(--display-md-size), 18cqi);
+  line-height: var(--display-md-line);
+  font-weight: var(--figure-lg-weight);
+  letter-spacing: var(--figure-lg-tracking);
+}
+
+/* Une lumière fixe et sans dessin : sans elle, le flou du verre n'a rien à diffuser et les panneaux paraissent gris. */
+:root[data-interface='nouvelle'] .app::before {
+  --lumiere: color-mix(in srgb, var(--color-accent-default) 10%, transparent);
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 55% at 15% 0%, var(--lumiere), transparent),
+    radial-gradient(50% 60% at 100% 45%, var(--lumiere), transparent),
+    radial-gradient(60% 45% at 35% 100%, var(--lumiere), transparent);
+  pointer-events: none;
+}
+
+/* Panneaux de verre : flou, reflet qui part du coin haut, arête claire, ombre portée. */
+:root[data-interface='nouvelle'] .carte-app {
+  background: linear-gradient(160deg, var(--color-bg-glass), transparent 60%), var(--color-bg-glass);
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  backdrop-filter: blur(var(--blur-glass));
+  box-shadow:
+    var(--shadow-lg),
+    inset 0 var(--border-thin) 0 var(--color-border-glass);
+}
+
+/* Sur le reflet du verre, un badge translucide perd son contraste : la même teinte, sur un fond opaque. Comme pour les messages. */
+:root[data-interface='nouvelle'] .badge[data-etat='accepted'] {
+  background: linear-gradient(var(--color-state-accepted-bg), var(--color-state-accepted-bg)), var(--color-bg-surface);
+}
+
+:root[data-interface='nouvelle'] .badge[data-etat='refused'] {
+  background: linear-gradient(var(--color-state-refused-bg), var(--color-state-refused-bg)), var(--color-bg-surface);
+}
+
+:root[data-interface='nouvelle'] .badge[data-etat='pending'] {
+  background: linear-gradient(var(--color-state-pending-bg), var(--color-state-pending-bg)), var(--color-bg-surface);
+}
+
+/* Sur mobile, ces deux listes ne sont pas des cartes : chaque ligne en est une. */
+@media (max-width: 767px) {
+  :root[data-interface='nouvelle'] :is(.carte-file, .carte-clients) {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+}
+
+/* Contraste forcé de Windows : pas de lumière sous le texte. */
+@media (forced-colors: active) {
+  :root[data-interface='nouvelle'] .app::before {
+    display: none;
+  }
+}
