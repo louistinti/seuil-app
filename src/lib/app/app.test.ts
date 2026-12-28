@@ -5,7 +5,7 @@ import app from '../../data/app.json';
 import panneaux from '../../data/donnees-produit.json';
 import { affichageUsage, clients as clientsSimulateur, decider, seuils, type Client } from '../simulateur';
 import { clients, demandeParId, demandes, fiches } from './donnees';
-import { apresAccord, chiffresClient, suiteVerdict, verdict, verifications } from './fiche';
+import { apresAccord, chiffresClient, effetCommande, exposition, suiteVerdict, verdict, verifications } from './fiche';
 import { aConfirmer, apresSurLimite, compteurs, correspond, faitsDemande, file, motifCourt, resumeFile, suggestions, tauxBoutEnBout, trouve } from './file';
 import { annonceMotif, entreeDecision, entreeRegle, ERREUR_MOTIF, lireMotif, motifRequis, peutDecider, type Entree } from './journal';
 import { ajouterCondition, blocModifie, blocsLecture, blocsRegle, changements, contradiction, etatBrouillon, modifier, regleAvecBrouillon, reglePubliee, resumeTest, retirerCondition, testerBrouillon, texteRegle } from './regles';
@@ -303,6 +303,29 @@ describe('fiche client', () => {
     expect(textes('orvelle', 60_000)).toEqual(['+ 60 000 € acceptés, non facturés', 'Dépasse la limite de 22 000 €']);
     expect(textes('valdorre', 38_000)).toEqual(['+ 38 000 € acceptés, non facturés', 'Disponible : 29 600 €']);
     expect(textes('haut-lauzet', 9_800)).toEqual(['+ 9 800 € acceptés, non facturés', 'Aucune limite fixée']);
+  });
+
+  it('l’effet de la commande : un écart en euros au-delà de la limite, jamais un pourcentage', () => {
+    const effet = (id: string) => {
+      const { texte, depasse } = effetCommande(demandeParId(id).decision);
+      return [plat(texte), depasse];
+    };
+    expect(effet('D-1040')).toEqual(['Dépasse la limite de 22 000 €', true]);
+    expect(effet('D-1041')).toEqual(['Après commande : 220 400 € sur 250 000 €', false]);
+    expect(effet('D-1038')).toEqual(['Aucune limite fixée', false]);
+  });
+
+  it('jauge d’exposition : le repère de la limite est dépassé si et seulement si le moteur le dit', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 1_000_000 }), fc.integer({ min: 1, max: 1_000_000 }), fc.integer({ min: 1, max: 1_000_000 }), (encours, limite, montant) => {
+        const decision = decider({ ...client('valdorre'), encours, limite }, montant);
+        const parts = exposition(decision)!;
+        expect(parts.encours + parts.commande).toBeLessThanOrEqual(95 + 1e-9);
+        expect(parts.limite).toBeLessThanOrEqual(95 + 1e-9);
+        expect(parts.encours + parts.commande > parts.limite + 1e-9).toBe(decision.depassement > 0);
+      }),
+    );
+    expect(exposition(demandeParId('D-1038').decision)).toBeNull();
   });
 
   it('vérifications et verdict de la commande de 38 000 €', () => {

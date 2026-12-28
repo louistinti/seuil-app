@@ -1,0 +1,135 @@
+---
+// Jauge d'exposition : l'encours, la commande à la suite, et le repère de la limite. Elle montre ce que la phrase du dessus dit.
+// Le tracé est masqué aux lecteurs d'écran : la légende donne les trois montants.
+// Trois formes, pas seulement trois couleurs : plein, hachures, trait. Sans limite fixée, rien à comparer : pas de jauge.
+import { effetCommande, exposition } from '../../lib/app/fiche';
+import { euros, type Decision } from '../../lib/simulateur';
+
+interface Props {
+  decision: Decision;
+}
+const { decision } = Astro.props;
+const { client, montant } = decision;
+const parts = exposition(decision);
+const { depasse } = effetCommande(decision);
+---
+
+{
+  parts && client.limite !== null && (
+    <div class="exposition" data-depasse={depasse ? '' : undefined}>
+      <div class="piste" aria-hidden="true">
+        <span class="encours" style={`width: ${parts.encours}%`} />
+        <span class="commande" style={`width: ${parts.commande}%`} />
+        <span class="limite" style={`left: ${parts.limite}%`} />
+      </div>
+      <ul class="legende chiffres" aria-label="Encours, commande et limite">
+        <li><span class="cle encours" aria-hidden="true" />Encours {euros(client.encours)}</li>
+        <li><span class="cle commande" aria-hidden="true" />Commande {euros(montant)}</li>
+        <li><span class="cle cle-limite" aria-hidden="true" />Limite {euros(client.limite)}</li>
+      </ul>
+    </div>
+  )
+}
+
+<style>
+  .exposition {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+    /* Le repère de la limite dépasse de la piste. */
+    padding-top: var(--space-050);
+  }
+
+  .piste {
+    position: relative;
+    display: flex;
+    height: var(--space-300);
+    border-radius: var(--radius-sm);
+    background: var(--color-border-default);
+  }
+
+  .encours {
+    background: var(--color-gauge-fill);
+  }
+
+  .piste .encours {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  }
+
+  /* La couleur de l'encours, qu'elle va rejoindre. Celle du dépassement seulement au-delà de la limite, comme la jauge de la carte Encours. */
+  .commande {
+    background: repeating-linear-gradient(-45deg, var(--color-gauge-fill) 0 var(--space-050), transparent var(--space-050) var(--space-100));
+  }
+
+  [data-depasse] .commande {
+    background: repeating-linear-gradient(-45deg, var(--color-gauge-danger) 0 var(--space-050), transparent var(--space-050) var(--space-100));
+  }
+
+  .limite {
+    position: absolute;
+    top: calc(-1 * var(--space-050));
+    bottom: calc(-1 * var(--space-050));
+    width: var(--space-050);
+    margin-left: calc(var(--space-050) / -2);
+    border-radius: var(--radius-full);
+    background: var(--color-text-primary);
+    /* Détaché du remplissage : le trait se verrait mal sur l'encours quand il dépasse déjà la limite. */
+    outline: var(--border-thick) solid var(--color-bg-page);
+  }
+
+  .legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-100) var(--space-300);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm-size);
+    line-height: var(--text-sm-line);
+  }
+
+  .legende li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  .cle {
+    flex: none;
+    width: var(--space-200);
+    height: var(--space-200);
+    border-radius: var(--space-050);
+  }
+
+  .cle-limite {
+    width: var(--space-050);
+    background: var(--color-text-primary);
+  }
+
+  /* Contraste forcé : les fonds disparaissent, le tracé garde ses propres couleurs système. */
+  @media (forced-colors: active) {
+    .piste,
+    .cle {
+      forced-color-adjust: none;
+    }
+
+    .piste {
+      background: Canvas;
+      outline: var(--border-thin) solid CanvasText;
+    }
+
+    .encours {
+      background: Highlight;
+    }
+
+    .commande,
+    [data-depasse] .commande {
+      background: repeating-linear-gradient(-45deg, CanvasText 0 var(--space-050), Canvas var(--space-050) var(--space-100));
+    }
+
+    .limite,
+    .cle-limite {
+      background: CanvasText;
+    }
+  }
+</style>

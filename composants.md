@@ -94,6 +94,13 @@ Seuil est une entreprise fictive, conçue comme démonstration. Ce document acco
 - **Tokens.** Remplissage `--color-gauge-fill` (3:1 sur la piste dans les deux thèmes), piste `--color-border-default`, `--radius-full`.
 - **Sections.** hero (simulateur), bloc fonctionnalité.
 
+### Jauge d'exposition
+- **Variantes.** Une seule, 24 px de haut : l'encours, la commande à la suite, un trait pour la limite. Sans limite fixée, elle ne s'affiche pas.
+- **États.** Défaut et au-delà de la limite : dessinés. Non interactive.
+- **Règle d'usage.** Trois formes, jamais la couleur seule : plein, hachures, trait. La légende donne les trois montants en texte, le tracé est masqué aux lecteurs d'écran. Aucun pourcentage.
+- **Tokens.** `--color-gauge-fill` pour l'encours et pour la commande, `--color-gauge-danger` pour la commande quand elle dépasse la limite, `--color-text-primary` et un contour `--color-bg-page` pour la limite, piste `--color-border-default`, `--radius-sm`, `--text-sm-*`.
+- **Sections.** Fiche client (Carte de décision), dans la nouvelle interface.
+
 ### Bloc règle
 - **Variantes.** Numéro de règle ou « Par défaut », suivi du libellé de la règle.
 - **États.** Défaut : dessiné. Non interactif.
@@ -130,6 +137,19 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **Contraste forcé de Windows.** L'écran courant, le filtre actif et la bordure de la demande sélectionnée prennent la couleur de sélection du système (`Highlight`), et cette bordure passe à 3 px. Le bouton principal garde un contour.
 - **Règle d'usage.** Seuls les écrans qui existent y figurent : pas d'Accueil ni d'Alertes, visibles sur les maquettes.
 - **Sections.** Tous les écrans.
+
+### Bouton d'interface
+- **Variantes.** Interrupteur « Nouvelle interface » dans la barre du haut. « V2 » à l'écran sous 768 px, le nom entier reste lu.
+- **États.** Interface actuelle (curseur à gauche, contour seul) et nouvelle (curseur à droite, piste pleine). Survol `--color-bg-subtle`, focus : règle commune. En contraste forcé, le curseur garde la couleur de texte du système.
+- **Comportement.** Change l'écran sur place : la saisie en cours et le focus restent. Le choix est gardé dans le navigateur, à part des décisions, et « Réinitialiser la démo » n'y touche pas. Sans choix : l'interface actuelle.
+- **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--color-accent-default`, `--color-text-on-accent`, `--color-text-secondary`, `--radius-full`, `--text-sm-*`.
+- **Sections.** Tous les écrans.
+
+### Verre de la nouvelle interface
+- **Variantes.** Toutes les cartes du produit : flou, reflet qui part du coin haut, arête claire. Dessous, une lumière fixe de la couleur d'accent, sans dessin : elle ne dit rien, elle donne au flou de quoi diffuser.
+- **Contraste.** Les badges gardent leur teinte sur un fond opaque : sur le reflet, « Refusée » tombait sous 4,5:1. `interface.spec.ts` mesure les pixels peints sous chaque texte.
+- **Tokens.** `--color-bg-glass`, `--color-border-glass`, `--blur-glass`, `--shadow-lg`, `--color-accent-default`.
+- **Sections.** Tous les écrans, dans la nouvelle interface seulement.
 
 ### Recherche de client
 - **Variantes.** « Rechercher dans la file » et « Rechercher un client ». Dans la barre du haut, sous le logo en dessous de 1024 px.
@@ -174,7 +194,10 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 ### Carte de décision
 - **Variantes.** Les règles ont tranché : « Confirmer » et « Renvoyer dans la file » (la décision enregistrée reste « Envoyée à l'analyste »). Elles n'ont pas tranché : badge « À vous de décider », titre « La commande de X attend votre décision. » et lien « Décider dans la file », qui ouvre la demande sans filtrer la file.
 - **États.** À décider : dessiné. Décidée (à dériver) : badge et titre disent la décision prise, puis qui, quand et le motif. Le titre distingue la recommandation (« passe », « ne passe pas ») de la décision (« est acceptée », « est refusée »). La recommandation des règles passe en rappel, sous un filet. La liste cochée porte le titre « Conditions pour accepter (règle 2) », quelle que soit la règle qui a décidé.
-- **Tokens.** Ceux de Carte de chiffre, Bloc règle et Badge d'état, `--title-sm-*`.
+- **Interface actuelle.** En haut de la colonne de droite, sans grand montant ni jauge. Sur une colonne, après les factures.
+- **Nouvelle interface.** Première carte de la fiche, sur toute la largeur. Le montant de la commande est le plus grand chiffre de l'écran ; son effet sur la limite vient juste dessous, en une phrase et avec la Jauge d'exposition. La règle et les conditions précèdent les boutons dans l'ordre de lecture. Une commande refusée ne s'ajoute pas à l'encours : son effet disparaît.
+- **Texte agrandi.** Le montant grandit avec le texte, mais jamais au-delà de la largeur de sa colonne.
+- **Tokens.** Ceux de Carte de chiffre, Bloc règle et Badge d'état, `--title-sm-*`, `--display-md-size` pour le montant (`.montant-phare`, dans `interface-nouvelle.css`).
 - **Sections.** Fiche client.
 
 ### Panneau de demande
@@ -182,7 +205,7 @@ Code dans `src/components/app/`, styles partagés dans `src/styles/app.css`, don
 - **États.** Défaut : dessiné. Saisie du motif : à dériver (voir Saisie de motif). Masqué quand une autre demande est sélectionnée.
 - **Règle d'usage.** Le badge dit « À vous de décider » : « Envoyée à l'analyste » est le résultat des règles, et l'analyste est ici la personne qui lit. Le bloc règle le lui dit à la deuxième personne en règles 3 et 4 (« à décider », `pour_qui_decide` dans `app.json`), et la règle 4 s'y appelle « Règle 4 », pas « Par défaut ». Les faits et la règle précèdent les boutons. « Accepter la commande » est en accent seulement si ce choix ne demande pas de motif. En règle 4, les règles n'ont rien recommandé : les deux boutons ont le même poids. Une phrase reliée aux boutons annonce, avant le clic, quand un motif sera demandé.
 - **Comportement.** À la sélection, le focus va sur le titre et une zone `aria-live="polite"` annonce la demande. Après une décision, il va sur la demande suivante, ou sur l'état vide. Si la recherche ou le filtre ne montre plus rien alors que la file n'est pas vide, ils sont effacés. Si le client cherché est dans la file mais caché par le filtre, l'écran le dit et propose « Ouvrir la demande de X » (à dériver : Bouton secondaire).
-- **Tokens.** Ceux de Carte de chiffre, Bloc règle et Bouton, `--title-md-*`, `--space-250`.
+- **Tokens.** Ceux de Carte de chiffre, Bloc règle et Bouton, `--title-md-*`, `--space-250`. Dans la nouvelle interface, le montant de la commande suit la Carte de décision (`.montant-phare`).
 - **Sections.** File des exceptions.
 
 ### Saisie de motif

@@ -43,7 +43,9 @@
   },
   {
     "raison": "Balise meta : var() n'y est pas lu.",
-    "ecarts": ["src/layouts/App.astro | valeur-en-dur | #121516"]
+    "ecarts": [
+      "src/layouts/App.astro | valeur-en-dur | #121516"
+    ]
   },
   {
     "raison": "Hauteur de l'écran, et non une taille du design.",
@@ -58,7 +60,8 @@
       "src/components/app/CarteChiffre.astro | valeur-en-dur | font-size: 2.6vw",
       "src/components/app/CarteChiffre.astro | valeur-en-dur | font-size: 18cqi",
       "src/components/app/NavigationApp.astro | valeur-en-dur | font-size: 14px",
-      "src/components/app/NavigationApp.astro | valeur-en-dur | line-height: 18px"
+      "src/components/app/NavigationApp.astro | valeur-en-dur | line-height: 18px",
+      "src/styles/interface-nouvelle.css | valeur-en-dur | font-size: 18cqi"
     ]
   },
   {
@@ -80,6 +83,20 @@
   },
   {
     "raison": "Position hors de l'écran du lien d'évitement, tant qu'il n'a pas le focus.",
-    "ecarts": ["src/styles/base.css | valeur-en-dur | top: -100px"]
+    "ecarts": [
+      "src/styles/base.css | valeur-en-dur | top: -100px"
+    ]
+  },
+  {
+    "raison": "Fond décoratif, sous tout le contenu : aucun token de plan n'existe pour ce niveau.",
+    "ecarts": [
+      "src/styles/interface-nouvelle.css | valeur-en-dur | z-index: -1"
+    ]
+  },
+  {
+    "raison": "Dose de couleur d'accent dans la lumière de fond : le token du halo est déprécié, et cette lumière suit ainsi l'accent du thème.",
+    "ecarts": [
+      "src/styles/interface-nouvelle.css | valeur-en-dur | --lumiere: 10%"
+    ]
   }
 ]

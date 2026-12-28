@@ -38,6 +38,8 @@ Le bouton, le champ et l'icône en font partie, bien qu'ils servent aussi au sit
 | État vide et état d'erreur | Cœur | Prototype | Le texte d'erreur parle du journal : à passer en paramètre |
 | Bloc règle | Métier | Site et prototype | Recopié dans le prototype, qui lit le moteur de Seuil. Recevoir le nom, le libellé et les conditions |
 | Carte de décision | Métier | Dans le simulateur | À sortir du simulateur. Le halo, retiré du site, disparaît de la fiche |
+| Bouton d'interface | Produit | Prototype | Le temps de comparer deux interfaces : part avec celle qui n'est pas gardée |
+| Jauge d'exposition | Métier | Prototype | Encours, commande et limite. Sa fiche a besoin de ces trois mots |
 | Badge de priorité | Métier | Prototype | Texte en dur. Fond plein ou contour : à trancher |
 | Échéance | Métier | Dans la ligne de file | À sortir comme composant |
 | Ligne de file | Métier | Prototype | Lit la limite et l'usage du crédit : les colonnes deviennent un paramètre |

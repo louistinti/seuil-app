@@ -1,7 +1,9 @@
 ---
-// Barre du haut : logo, recherche sur les écrans qui ont une liste à filtrer, « Données fictives » (toujours visible), personne connectée.
+// Barre du haut : logo, recherche sur les écrans qui ont une liste à filtrer, choix de l'interface, « Données fictives » (toujours visible),
+// personne connectée.
 import Etiquette from '../Etiquette.astro';
 import Icone from '../Icone.astro';
+import BoutonInterface from './BoutonInterface.astro';
 import { utilisateur } from '../../lib/app/donnees';
 
 interface Props {
@@ -37,6 +39,7 @@ const file = recherche === 'file';
   }
 
   <div class="compte">
+    <BoutonInterface />
     <Etiquette>Données fictives</Etiquette>
     <p class="personne">
       <span class="initiales" aria-hidden="true">{utilisateur.initiales}</span>

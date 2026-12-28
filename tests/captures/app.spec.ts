@@ -2,7 +2,7 @@
 // L'horloge est figée : une décision inscrit la date et l'heure au journal et sur la fiche client.
 import { expect, test, type Page } from '@playwright/test';
 import { clientsNombreux } from '../clients-nombreux';
-import { accepterAvecMotif } from '../e2e/outils';
+import { accepterAvecMotif, nouvelleInterface } from '../e2e/outils';
 import { animationsFinies, ouvrir } from './outils';
 
 const MOTIF = 'Virement reçu ce matin, retard soldé.';
@@ -183,4 +183,13 @@ test('suggestions de recherche : plusieurs clients, une option visée au clavier
   await page.getByRole('combobox', { name: 'Rechercher un client' }).fill('gr');
   await page.keyboard.press('ArrowDown');
   await capturer(page, 'clients-suggestions');
+});
+
+// Les autres écrans ne changent que par le verre des cartes : la file et les fiches changent aussi de mise en page.
+test('nouvelle interface : file, fiches et règles', async ({ page }) => {
+  await nouvelleInterface(page);
+  for (const [chemin, nom] of [['/exceptions', 'exceptions'], ['/clients', 'clients'], ['/clients/valdorre', 'client'], ['/clients/orvelle', 'client-orvelle'], ['/clients/haut-lauzet', 'client-haut-lauzet'], ['/regles', 'regles']]) {
+    await ouvrir(page, chemin);
+    await capturer(page, `nouvelle-${nom}`);
+  }
 });

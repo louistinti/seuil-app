@@ -2,7 +2,8 @@
 // Fiche client : les chiffres, l'historique, et la décision recommandée avec ses vérifications.
 // Tout résultat vient de decider() ; « Confirmer » suit la règle, « Envoyer à l'analyste » demande un motif, annoncé avant le clic.
 // Une demande que les règles n'ont pas tranchée se décide dans la file : la fiche y mène. Une fois la décision prise,
-// elle passe devant la recommandation.
+// elle passe devant la recommandation. Une seule page pour les deux interfaces, le CSS place les cartes : l'actuelle met la décision
+// dans la colonne de droite, la nouvelle la met en tête, avec son montant en grand et son effet sur la limite.
 import App from '../../layouts/App.astro';
 import Badge from '../../components/Badge.astro';
 import Etiquette from '../../components/Etiquette.astro';
@@ -10,11 +11,12 @@ import Icone from '../../components/Icone.astro';
 import BlocRegle from '../../components/app/BlocRegle.astro';
 import ChoixDecision from '../../components/app/ChoixDecision.astro';
 import CarteChiffre from '../../components/app/CarteChiffre.astro';
+import JaugeExposition from '../../components/app/JaugeExposition.astro';
 import ListeFaits from '../../components/app/ListeFaits.astro';
 import SaisieMotif from '../../components/app/SaisieMotif.astro';
 import { demandeParId, fiches } from '../../lib/app/donnees';
 import { annonceMotif } from '../../lib/app/journal';
-import { chiffresClient, sansHistorique, verdict, verifications } from '../../lib/app/fiche';
+import { chiffresClient, effetCommande, sansHistorique, verdict, verifications } from '../../lib/app/fiche';
 import { euros, seuils } from '../../lib/simulateur';
 
 export const getStaticPaths = () => Object.entries(fiches).map(([id, fiche]) => ({ params: { id }, props: { fiche } }));
@@ -24,6 +26,7 @@ const demande = demandeParId(fiche.demande);
 const { client, decision: d } = demande;
 const c = chiffresClient(client);
 const v = verdict(d);
+const effet = effetCommande(d);
 const jours = (n: number) => `${n} jour${n > 1 ? 's' : ''}`;
 const nouveau = sansHistorique(client);
 const pire = nouveau ? 'Aucune facture réglée' : `Pire retard réglé sur 12 mois : ${jours(client.pire_retard_12_mois_jours)}`;
@@ -45,91 +48,21 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
   </div>
   <a slot="actions" class="lien-app" href="/clients">Tous les clients</a>
 
-  <div class="colonnes-app">
-    <div class="pile-app">
-      <dl class="cartes">
-        <CarteChiffre libelle="Encours" valeur={euros(client.encours)} precision={c.dansLaLimite ? `${c.usage} de la limite` : c.usage} jauge={client.limite === null ? undefined : c.jauge} cle="encours" alertePrecision={client.limite !== null && !c.dansLaLimite} ajout />
-        <CarteChiffre libelle="Limite de crédit" valeur={client.limite === null ? 'À fixer' : euros(client.limite)} precision={client.limite === null ? 'Aucune limite fixée' : `Disponible : ${c.disponible}`} cle="limite" />
-        <CarteChiffre
-          libelle="Retard en cours"
-          valeur={client.retard_en_cours_jours === 0 ? 'Aucun' : jours(client.retard_en_cours_jours)}
-          precision={nouveau ? pire : `Pire retard réglé : ${jours(client.pire_retard_12_mois_jours)}`}
-          alerteValeur={client.retard_en_cours_jours > 0}
-          alertePrecision={!nouveau && client.pire_retard_12_mois_jours > seuils.pire_retard_12_mois_max_jours}
-        />
-      </dl>
-
-      <section class="carte-app" aria-labelledby="titre-historique">
-        <div class="entete-carte">
-          <h2 class="titre-app" id="titre-historique">Historique de paiement, jours de retard par mois</h2>
-          <p class="texte-secondaire petit">{pire}</p>
-        </div>
-        {nouveau && <p class="petit">L'historique commencera avec la première facture réglée.</p>}
-        {!nouveau && <ol class="barres chiffres">
-          {
-            fiche.retards_par_mois.map((m) => (
-              <li>
-                <span class="sr-only">
-                  {m.mois} : {jours(m.jours)}
-                </span>
-                <span class="barre-valeur" aria-hidden="true">
-                  {m.jours}
-                </span>
-                <span class:list={['barre-mois', { 'barre-mois--zero': m.jours === 0 }]} style={`--part: ${m.jours / maximum}`} aria-hidden="true" />
-                <span class="barre-libelle" aria-hidden="true">
-                  {m.mois.charAt(0)}
-                </span>
-              </li>
-            ))
-          }
-        </ol>}
-      </section>
-
-      <section class="carte-app" aria-labelledby="titre-factures">
-        <div class="entete-carte">
-          <h2 class="titre-app" id="titre-factures">Factures ouvertes</h2>
-          <p class="texte-secondaire petit chiffres">Total {euros(totalFactures)}</p>
-        </div>
-        {fiche.factures_ouvertes.length === 0 && <p class="petit">Aucune facture ouverte.</p>}
-        {fiche.factures_ouvertes.length > 0 && <table class="factures chiffres" role="table" aria-labelledby="titre-factures">
-          <thead role="rowgroup">
-            <tr role="row">
-              <th role="columnheader" scope="col">Pièce</th>
-              <th role="columnheader" scope="col">Échéance</th>
-              <th role="columnheader" scope="col">Montant</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            {
-              fiche.factures_ouvertes.map((f) => (
-                <tr role="row">
-                  <th role="rowheader" scope="row">
-                    Facture {f.piece}
-                  </th>
-                  <td role="cell" class={f.echeance_jours < 0 ? undefined : 'texte-secondaire'}>
-                    {f.echeance_jours < 0 ? (
-                      <span class="echue">
-                        <Icone nom="alerte" />
-                        <span>échue depuis {jours(-f.echeance_jours)}</span>
-                      </span>
-                    ) : `dans ${jours(f.echeance_jours)}`}
-                  </td>
-                  <td role="cell">{euros(f.montant)}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>}
-      </section>
-    </div>
-
-    <div class="pile-app">
-      <section class="carte-app" aria-labelledby="titre-decision" data-decision={demande.id} data-lien-file={lienFile}>
+  <div class="fiche">
+    <section class="carte-app carte-decision" aria-labelledby="titre-decision" data-decision={demande.id} data-lien-file={lienFile}>
+      <div class="colonne-decision">
         <div class="entete-carte">
           <p class="texte-secondaire petit" data-surtitre>{auxRegles ? 'Décision recommandée' : d.regle === 4 ? "Les règles n'ont pas tranché" : "Envoyée à l'analyste par la règle 3"}</p>
           <span class="etat" data-etat-decision><Badge resultat={d.resultat} texte={auxRegles ? undefined : 'À vous de décider'} /></span>
         </div>
-        <h2 class="verdict" id="titre-decision">{v.avant}<span class="chiffres montant">{v.montant}</span><span data-verdict-suite>{auxRegles ? v.apres : ' attend votre décision.'}</span></h2>
+        <h2 class="verdict" id="titre-decision">{v.avant}<span class="montant-phare chiffres">{v.montant}</span><span data-verdict-suite>{auxRegles ? v.apres : ' attend votre décision.'}</span></h2>
+        <div class="effet propre-nouvelle" data-effet>
+          <p class="ligne-effet chiffres" data-alerte={effet.depasse ? '' : undefined}>
+            {effet.depasse && <Icone nom="alerte" />}
+            <span>{effet.texte}</span>
+          </p>
+          <JaugeExposition decision={d} />
+        </div>
         <div class="suite" data-suite hidden>
           <p class="petit" tabindex="-1" data-focus data-suite-texte></p>
           <p class="petit texte-secondaire" data-suite-motif></p>
@@ -138,6 +71,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
         <p class="rappel petit texte-secondaire" data-rappel hidden>
           {d.regle === 4 ? "Les règles n'avaient pas tranché." : d.regle === 3 ? 'La règle 3 vous laissait décider.' : <><span>Les règles recommandaient :</span> <Badge resultat={d.resultat} /></>}
         </p>
+      </div>
+      <div class="colonne-decision pourquoi">
         <BlocRegle decision={d} />
         <p class="titre-verifications petit texte-secondaire" id="titre-verifications">Conditions pour accepter (règle 2)</p>
         <ul class="verifications chiffres" aria-labelledby="titre-verifications">
@@ -153,56 +88,137 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
             ))
           }
         </ul>
-        <div class="a-decider" data-a-decider>
-          {
-            auxRegles ? (
-              <>
-                <ChoixDecision id={demande.id} annonce={annonceMotif(d.regle, [d.resultat, "Envoyée à l'analyste"])}>
-                  <button type="button" class="bouton bouton--principal bouton--compact" data-choix={d.resultat}>Confirmer</button>
-                  <button type="button" class="bouton bouton--verre bouton--compact" data-choix="Envoyée à l'analyste" aria-describedby={`annonce-${demande.id}`}>
-                    Renvoyer dans la file
-                  </button>
-                </ChoixDecision>
-                <SaisieMotif id={demande.id} />
-              </>
-            ) : (
-              <div class="actions-app">
-                <a class="bouton bouton--principal bouton--compact" href={lienFile}>Décider dans la file<Icone nom="fleche" /></a>
-              </div>
-            )
-          }
-        </div>
-      </section>
+      </div>
+      <div class="a-decider" data-a-decider>
+        {
+          auxRegles ? (
+            <>
+              <ChoixDecision id={demande.id} annonce={annonceMotif(d.regle, [d.resultat, "Envoyée à l'analyste"])}>
+                <button type="button" class="bouton bouton--principal bouton--compact" data-choix={d.resultat}>Confirmer</button>
+                <button type="button" class="bouton bouton--verre bouton--compact" data-choix="Envoyée à l'analyste" aria-describedby={`annonce-${demande.id}`}>
+                  Renvoyer dans la file
+                </button>
+              </ChoixDecision>
+              <SaisieMotif id={demande.id} />
+            </>
+          ) : (
+            <div class="actions-app">
+              <a class="bouton bouton--principal bouton--compact" href={lienFile}>Décider dans la file<Icone nom="fleche" /></a>
+            </div>
+          )
+        }
+      </div>
+    </section>
 
-      {
-        demande.entites.length > 0 && (
-          <section class="carte-app" aria-labelledby="titre-entites">
-            <h2 class="titre-app" id="titre-entites">Encours par entité</h2>
-            <ListeFaits faits={demande.entites.map((e) => ({ libelle: e.nom, valeur: euros(e.encours) }))} />
-          </section>
-        )
-      }
+    <div class="colonnes-app">
+      <div class="pile-app">
+        <dl class="cartes">
+          <CarteChiffre libelle="Encours" valeur={euros(client.encours)} precision={c.dansLaLimite ? `${c.usage} de la limite` : c.usage} jauge={client.limite === null ? undefined : c.jauge} cle="encours" alertePrecision={client.limite !== null && !c.dansLaLimite} ajout />
+          <CarteChiffre libelle="Limite de crédit" valeur={client.limite === null ? 'À fixer' : euros(client.limite)} precision={client.limite === null ? 'Aucune limite fixée' : `Disponible : ${c.disponible}`} cle="limite" />
+          <CarteChiffre
+            libelle="Retard en cours"
+            valeur={client.retard_en_cours_jours === 0 ? 'Aucun' : jours(client.retard_en_cours_jours)}
+            precision={nouveau ? pire : `Pire retard réglé : ${jours(client.pire_retard_12_mois_jours)}`}
+            alerteValeur={client.retard_en_cours_jours > 0}
+            alertePrecision={!nouveau && client.pire_retard_12_mois_jours > seuils.pire_retard_12_mois_max_jours}
+          />
+        </dl>
 
-      <section class="carte-app" aria-labelledby="titre-assurance">
-        <h2 class="titre-app" id="titre-assurance">Assurance-crédit</h2>
-        <ListeFaits
-          faits={[
-            { libelle: 'Couverture', valeur: client.couverture_assurance_credit === 0 ? 'Aucune' : euros(client.couverture_assurance_credit) },
-            { libelle: 'Encours couvert', valeur: c.encoursCouvert },
-            { libelle: 'Police', valeur: fiche.assurance.police },
-          ]}
-        />
-      </section>
+        <section class="carte-app" aria-labelledby="titre-historique">
+          <div class="entete-carte">
+            <h2 class="titre-app" id="titre-historique">Historique de paiement, jours de retard par mois</h2>
+            <p class="texte-secondaire petit">{pire}</p>
+          </div>
+          {nouveau && <p class="petit">L'historique commencera avec la première facture réglée.</p>}
+          {!nouveau && <ol class="barres chiffres">
+            {
+              fiche.retards_par_mois.map((m) => (
+                <li>
+                  <span class="sr-only">
+                    {m.mois} : {jours(m.jours)}
+                  </span>
+                  <span class="barre-valeur" aria-hidden="true">
+                    {m.jours}
+                  </span>
+                  <span class:list={['barre-mois', { 'barre-mois--zero': m.jours === 0 }]} style={`--part: ${m.jours / maximum}`} aria-hidden="true" />
+                  <span class="barre-libelle" aria-hidden="true">
+                    {m.mois.charAt(0)}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>}
+        </section>
 
-      <section class="carte-app" aria-labelledby="titre-legal">
-        <h2 class="titre-app" id="titre-legal">Informations légales</h2>
-        <ListeFaits
-          faits={[
-            { libelle: 'Procédure collective', valeur: fiche.informations_legales.procedure_collective },
-            { libelle: 'Comptes annuels', valeur: fiche.informations_legales.comptes_annuels },
-          ]}
-        />
-      </section>
+        <section class="carte-app" aria-labelledby="titre-factures">
+          <div class="entete-carte">
+            <h2 class="titre-app" id="titre-factures">Factures ouvertes</h2>
+            <p class="texte-secondaire petit chiffres">Total {euros(totalFactures)}</p>
+          </div>
+          {fiche.factures_ouvertes.length === 0 && <p class="petit">Aucune facture ouverte.</p>}
+          {fiche.factures_ouvertes.length > 0 && <table class="factures chiffres" role="table" aria-labelledby="titre-factures">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">Pièce</th>
+                <th role="columnheader" scope="col">Échéance</th>
+                <th role="columnheader" scope="col">Montant</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {
+                fiche.factures_ouvertes.map((f) => (
+                  <tr role="row">
+                    <th role="rowheader" scope="row">
+                      Facture {f.piece}
+                    </th>
+                    <td role="cell" class={f.echeance_jours < 0 ? undefined : 'texte-secondaire'}>
+                      {f.echeance_jours < 0 ? (
+                        <span class="echue">
+                          <Icone nom="alerte" />
+                          <span>échue depuis {jours(-f.echeance_jours)}</span>
+                        </span>
+                      ) : `dans ${jours(f.echeance_jours)}`}
+                    </td>
+                    <td role="cell">{euros(f.montant)}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>}
+        </section>
+      </div>
+
+      <div class="pile-app">
+        {
+          demande.entites.length > 0 && (
+            <section class="carte-app" aria-labelledby="titre-entites">
+              <h2 class="titre-app" id="titre-entites">Encours par entité</h2>
+              <ListeFaits faits={demande.entites.map((e) => ({ libelle: e.nom, valeur: euros(e.encours) }))} />
+            </section>
+          )
+        }
+
+        <section class="carte-app" aria-labelledby="titre-assurance">
+          <h2 class="titre-app" id="titre-assurance">Assurance-crédit</h2>
+          <ListeFaits
+            faits={[
+              { libelle: 'Couverture', valeur: client.couverture_assurance_credit === 0 ? 'Aucune' : euros(client.couverture_assurance_credit) },
+              { libelle: 'Encours couvert', valeur: c.encoursCouvert },
+              { libelle: 'Police', valeur: fiche.assurance.police },
+            ]}
+          />
+        </section>
+
+        <section class="carte-app" aria-labelledby="titre-legal">
+          <h2 class="titre-app" id="titre-legal">Informations légales</h2>
+          <ListeFaits
+            faits={[
+              { libelle: 'Procédure collective', valeur: fiche.informations_legales.procedure_collective },
+              { libelle: 'Comptes annuels', valeur: fiche.informations_legales.comptes_annuels },
+            ]}
+          />
+        </section>
+      </div>
     </div>
   </div>
 </App>
@@ -259,6 +275,8 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     $('[data-suite]').hidden = !entree;
     $('[data-rappel]').hidden = !entree;
     $('[data-a-decider]').hidden = Boolean(entree);
+    // Commande refusée : elle ne s'ajoutera pas à l'encours.
+    $('[data-effet]').hidden = entree?.decision === 'Refusée';
     $('[data-surtitre]').textContent = entree ? 'Décision prise' : initial.surtitre;
     $('[data-etat-decision]').replaceChildren(...(entree ? [badge(entree.decision)] : initial.etat));
     $('[data-verdict-suite]').textContent = entree ? suiteVerdict(entree.decision) : initial.suite;
@@ -374,8 +392,91 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     text-wrap: balance;
   }
 
-  .montant {
-    white-space: nowrap;
+  /* Interface actuelle : la décision en haut de la colonne de droite. Les deux piles de .colonnes-app se placent dans cette grille. */
+  .fiche {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: var(--space-300);
+  }
+
+  .fiche > .colonnes-app,
+  .colonne-decision {
+    display: contents;
+  }
+
+  .colonnes-app > .pile-app:first-child {
+    grid-area: 1 / 1 / span 2;
+  }
+
+  .carte-decision {
+    grid-area: 1 / 2;
+  }
+
+  .colonnes-app > .pile-app:last-child {
+    grid-area: 2 / 2;
+  }
+
+  /* Nouvelle interface : la décision en tête, sur toute la largeur. */
+  :global(:root[data-interface='nouvelle']) .fiche {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  :global(:root[data-interface='nouvelle']) .fiche > .colonnes-app {
+    display: grid;
+  }
+
+  :global(:root[data-interface='nouvelle']) .colonnes-app > .pile-app {
+    grid-area: auto;
+  }
+
+  /* Le chiffre et l'action à gauche, le pourquoi à droite. Dans l'ordre de lecture, et sur une colonne en dessous de 1024 px,
+     le pourquoi passe avant l'action. */
+  :global(:root[data-interface='nouvelle']) .carte-decision {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: var(--space-300) var(--space-600);
+  }
+
+  :global(:root[data-interface='nouvelle']) .pourquoi {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  :global(:root[data-interface='nouvelle']) .colonne-decision {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+    min-width: 0;
+    /* Le montant se mesure à cette colonne (voir .montant-phare). */
+    container-type: inline-size;
+  }
+
+  .effet {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+  }
+
+  .ligne-effet {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+    /* Sur deux lignes, le dernier montant ne reste pas seul. */
+    text-wrap: balance;
+  }
+
+  .ligne-effet[data-alerte] {
+    color: var(--color-state-danger-text);
+    font-weight: var(--weight-semibold);
+  }
+
+  .ligne-effet :global(svg) {
+    flex: none;
   }
 
   /* Le titre tient à sa liste, plus qu'au bloc au-dessus. */
@@ -441,7 +542,45 @@ const totalFactures = fiche.factures_ouvertes.reduce((s, f) => s + f.montant, 0)
     display: none;
   }
 
+  @media (max-width: 1023px) {
+    /* Interface actuelle, une colonne : la décision après les factures. Rien ne prend le focus avant elle, l'ordre au clavier est le même. */
+    .fiche {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+
+    .fiche > .carte-decision,
+    .fiche > .colonnes-app > .pile-app {
+      grid-area: auto;
+    }
+
+    .fiche > .carte-decision {
+      order: 1;
+    }
+
+    .fiche > .colonnes-app > .pile-app:last-child {
+      order: 2;
+    }
+
+    :global(:root[data-interface='nouvelle']) .fiche > .carte-decision {
+      order: 0;
+    }
+
+    :global(:root[data-interface='nouvelle']) .carte-decision {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+    }
+
+    :global(:root[data-interface='nouvelle']) .pourquoi {
+      grid-area: auto;
+    }
+  }
+
   @media (max-width: 767px) {
+    .fiche {
+      gap: var(--space-200);
+    }
+
     .cartes {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-200);

@@ -16,12 +16,13 @@ Un nom seul (`LigneDemande`) est dans `src/components/app/`, `lib/` est `src/lib
 |---|---|---|
 | File des exceptions | `src/pages/exceptions.astro`, `LigneDemande`, `PanneauDemande`, `lib/app/file.ts` | `recherche animations`, puis `app.spec -g "file des exceptions"` |
 | Liste des clients | `src/pages/clients/index.astro` | `recherche suggestions`, puis `relecture -g "clients"` |
-| Fiche client | `src/pages/clients/[id].astro`, `CarteChiffre`, `lib/app/fiche.ts` | `fiche-client`, puis `app.spec -g "fiche client"` |
+| Fiche client | `src/pages/clients/[id].astro`, `CarteChiffre`, `JaugeExposition`, `lib/app/fiche.ts` | `fiche-client`, puis `app.spec -g "fiche client"` |
 | Accepter, refuser, motif | `lib/app/decision-dom.ts`, `SaisieMotif`, `ChoixDecision`, `lib/app/journal.ts` | `perte-de-travail clic-trop-tot`, puis `relecture -g "une décision"` |
 | Éditeur de règles, brouillon | `src/pages/regles.astro`, `CarteRegle`, `lib/app/regles.ts` | `brouillon`, puis `app.spec -g "éditeur de règles"` |
 | Journal | `src/pages/journal.astro`, `EntreeJournal`, `lib/app/journal.ts` | `app.spec -g "journal"` |
 | Recherche | `BarreApp`, `lib/app/suggestions.ts` | `recherche suggestions champs` |
 | Menu, barre du haut, pied de page | `src/layouts/App.astro`, `BarreApp`, `NavigationApp` | `tactile clavier-telephone` |
+| Changer d'interface, nouvelle interface, verre | `BoutonInterface`, `lib/app/interface.ts`, `src/styles/interface-nouvelle.css` | `interface contraste-force`, puis `npm run test:captures` |
 | Messages, confirmations | `lib/app/dom.ts`, `lib/app/confirmation.ts`, `Confirmation` | `messages perte-de-travail` |
 | Chargement, erreur, 404 | `Squelette`, `EtatErreur`, `src/pages/404.astro` | `app.spec -g "états de démonstration"` |
 | Animations | `lib/app/mouvement.ts` | `animations` |

@@ -53,53 +53,53 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--font-display` | `Urbanist, 'Helvetica Neue', Arial, sans-serif` |  | `font.display` | fontFamily | le même | conservé | 0 |
 | `--font-text` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `font.text` | fontFamily | le même | conservé | 2 |
 | `--font-mono` | `'Geist Mono', ui-monospace, Menlo, monospace` |  | `font.mono` | fontFamily | le même | conservé | 0 |
-| `--space-050` | `4px` |  | `space.050` | dimension | le même | conservé | 37 |
-| `--space-100` | `8px` |  | `space.100` | dimension | le même | conservé | 55 |
-| `--space-200` | `16px` |  | `space.200` | dimension | le même | conservé | 44 |
-| `--space-300` | `24px` |  | `space.300` | dimension | le même | conservé | 31 |
-| `--space-400` | `32px` |  | `space.400` | dimension | le même | conservé | 5 |
+| `--space-050` | `4px` |  | `space.050` | dimension | le même | conservé | 52 |
+| `--space-100` | `8px` |  | `space.100` | dimension | le même | conservé | 63 |
+| `--space-200` | `16px` |  | `space.200` | dimension | le même | conservé | 51 |
+| `--space-300` | `24px` |  | `space.300` | dimension | le même | conservé | 35 |
+| `--space-400` | `32px` |  | `space.400` | dimension | le même | conservé | 6 |
 | `--space-500` | `40px` |  | `space.500` | dimension | le même | conservé | 5 |
-| `--space-600` | `48px` |  | `space.600` | dimension | le même | conservé | 7 |
+| `--space-600` | `48px` |  | `space.600` | dimension | le même | conservé | 9 |
 | `--space-800` | `64px` |  | `space.800` | dimension | le même | conservé | 4 |
 | `--space-1000` | `80px` |  | `space.1000` | dimension | le même | conservé | 1 |
 | `--space-1200` | `96px` |  | `space.1200` | dimension | le même | conservé | 2 |
 | `--space-1600` | `128px` |  | `space.1600` | dimension | le même | conservé | 9 |
-| `--radius-sm` | `8px` |  | `radius.sm` | dimension | le même | conservé | 5 |
+| `--radius-sm` | `8px` |  | `radius.sm` | dimension | le même | conservé | 8 |
 | `--radius-md` | `12px` |  | `radius.md` | dimension | le même | conservé | 4 |
 | `--radius-lg` | `16px` |  | `radius.lg` | dimension | le même | conservé | 6 |
 | `--radius-xl` | `24px` |  | `radius.xl` | dimension | le même | conservé | 2 |
 | `--radius-2xl` | `32px` |  | `radius.2xl` | dimension | le même | conservé | 0 |
-| `--radius-full` | `999px` |  | `radius.full` | dimension | le même | conservé | 17 |
+| `--radius-full` | `999px` |  | `radius.full` | dimension | le même | conservé | 21 |
 | `--shadow-sm` | `0 2px 8px rgb(18 21 22 / 0.06)` |  | `shadow.sm` | shadow | le même | conservé | 0 |
 | `--shadow-md` | `0 8px 24px rgb(18 21 22 / 0.08)` |  | `shadow.md` | shadow | le même | conservé | 0 |
-| `--shadow-lg` | `0 24px 56px rgb(18 21 22 / 0.16)` |  | `shadow.lg` | shadow | le même | conservé | 3 |
-| `--blur-glass` | `24px` |  | `blur.glass` | dimension | le même | conservé | 1 |
+| `--shadow-lg` | `0 24px 56px rgb(18 21 22 / 0.16)` |  | `shadow.lg` | shadow | le même | conservé | 4 |
+| `--blur-glass` | `24px` |  | `blur.glass` | dimension | le même | conservé | 3 |
 | `--blur-halo` | `40px` |  | `blur.halo` | dimension | le même | déprécié : halo retiré le 20 novembre 2026, sans usage | 0 |
 
 ## Couche sémantique
 
 | Nom | Valeur claire | Valeur produit | Chemin DTCG | Type | Nom dans le cœur | Décision | Usages |
 |---|---|---|---|---|---|---|---|
-| `--color-bg-page` | `#F3F4F4` | `#121516` | `color.bg.page` | color | le même | conservé | 7 |
-| `--color-bg-surface` | `#FFFFFF` | `#1C2022` | `color.bg.surface` | color | le même | conservé | 7 |
-| `--color-bg-subtle` | `#E8EAEA` | `#2F3537` | `color.bg.subtle` | color | le même | conservé | 15 |
-| `--color-bg-glass` | `rgb(255 255 255 / 0.60)` | `rgb(255 255 255 / 0.08)` | `color.bg.glass` | color | le même | conservé | 10 |
-| `--color-text-primary` | `#121516` | `#F3F4F4` | `color.text.primary` | color | le même | conservé | 20 |
-| `--color-text-secondary` | `#565D60` | `#BFC4C6` | `color.text.secondary` | color | le même | conservé | 21 |
-| `--color-text-on-accent` | `#03212A` | `#03212A` | `color.text.on-accent` | color | le même | conservé | 2 |
-| `--color-border-default` | `#D9DCDD` | `#2F3537` | `color.border.default` | color | le même | conservé | 12 |
+| `--color-bg-page` | `#F3F4F4` | `#121516` | `color.bg.page` | color | le même | conservé | 8 |
+| `--color-bg-surface` | `#FFFFFF` | `#1C2022` | `color.bg.surface` | color | le même | conservé | 10 |
+| `--color-bg-subtle` | `#E8EAEA` | `#2F3537` | `color.bg.subtle` | color | le même | conservé | 16 |
+| `--color-bg-glass` | `rgb(255 255 255 / 0.60)` | `rgb(255 255 255 / 0.08)` | `color.bg.glass` | color | le même | conservé | 13 |
+| `--color-text-primary` | `#121516` | `#F3F4F4` | `color.text.primary` | color | le même | conservé | 22 |
+| `--color-text-secondary` | `#565D60` | `#BFC4C6` | `color.text.secondary` | color | le même | conservé | 23 |
+| `--color-text-on-accent` | `#03212A` | `#03212A` | `color.text.on-accent` | color | le même | conservé | 3 |
+| `--color-border-default` | `#D9DCDD` | `#2F3537` | `color.border.default` | color | le même | conservé | 13 |
 | `--color-border-strong` | `#7A8285` | `#7A8285` | `color.border.strong` | color | le même | conservé | 9 |
-| `--color-border-glass` | `rgb(255 255 255 / 0.80)` | `rgb(255 255 255 / 0.14)` | `color.border.glass` | color | le même | conservé | 7 |
-| `--color-accent-default` | `#00B8E6` | `#45D3F5` | `color.accent.default` | color | le même | conservé | 4 |
+| `--color-border-glass` | `rgb(255 255 255 / 0.80)` | `rgb(255 255 255 / 0.14)` | `color.border.glass` | color | le même | conservé | 9 |
+| `--color-accent-default` | `#00B8E6` | `#45D3F5` | `color.accent.default` | color | le même | conservé | 7 |
 | `--color-accent-hover` | `#00A3CC` | `#8DE2F7` | `color.accent.hover` | color | le même | conservé | 1 |
 | `--color-accent-text` | `#00667F` | `#45D3F5` | `color.accent.text` | color | le même | conservé | 2 |
 | `--color-focus-ring` | `#121516` | `#FFFFFF` | `color.focus.ring` | color | le même | conservé | 5 |
 | `--color-state-accepted-text` | `#0B6B4A` | `#5FE0A8` | `color.state.success.text` | color | `--color-state-success-text` | alias, au niveau métier, du nom neutre du cœur | 1 |
-| `--color-state-accepted-bg` | `#DFF3EA` | `rgb(95 224 168 / 0.14)` | `color.state.success.bg` | color | `--color-state-success-bg` | alias, au niveau métier, du nom neutre du cœur | 1 |
+| `--color-state-accepted-bg` | `#DFF3EA` | `rgb(95 224 168 / 0.14)` | `color.state.success.bg` | color | `--color-state-success-bg` | alias, au niveau métier, du nom neutre du cœur | 3 |
 | `--color-state-refused-text` | `#B3261E` | `#FF8A80` | `color.state.danger.text` | color | `--color-state-danger-text` | alias, au niveau métier, du nom neutre du cœur | 1 |
-| `--color-state-refused-bg` | `#FBE7E4` | `rgb(255 138 128 / 0.14)` | `color.state.danger.bg` | color | `--color-state-danger-bg` | alias, au niveau métier, du nom neutre du cœur | 1 |
+| `--color-state-refused-bg` | `#FBE7E4` | `rgb(255 138 128 / 0.14)` | `color.state.danger.bg` | color | `--color-state-danger-bg` | alias, au niveau métier, du nom neutre du cœur | 3 |
 | `--color-state-pending-text` | `#8A5A00` | `#F5C451` | `color.state.warning.text` | color | `--color-state-warning-text` | alias, au niveau métier, du nom neutre du cœur | 1 |
-| `--color-state-pending-bg` | `#FAEFD6` | `rgb(245 196 81 / 0.14)` | `color.state.warning.bg` | color | `--color-state-warning-bg` | alias, au niveau métier, du nom neutre du cœur | 1 |
+| `--color-state-pending-bg` | `#FAEFD6` | `rgb(245 196 81 / 0.14)` | `color.state.warning.bg` | color | `--color-state-warning-bg` | alias, au niveau métier, du nom neutre du cœur | 3 |
 | `--color-disabled-bg` | `#D9DCDD` | `#2F3537` | `color.disabled.bg` | color | le même | conservé | 1 |
 | `--color-disabled-text` | `#7A8285` | `#7A8285` | `color.disabled.text` | color | le même | conservé | 1 |
 | `--color-halo` | `rgb(0 184 230 / 0.45)` | `rgb(69 211 245 / 0.10)` | `color.halo` | color | le même | déprécié : halo retiré le 20 novembre 2026, sans usage | 0 |
@@ -113,8 +113,8 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--display-lg-family` | `Urbanist, 'Helvetica Neue', Arial, sans-serif` |  | `display.lg.family` | fontFamily | le même | conservé | 0 |
 | `--display-lg-weight` | `500` |  | `display.lg.weight` | fontWeight | le même | conservé | 0 |
 | `--display-lg-tracking` | `-0.02em` |  | `display.lg.tracking` | number | le même | conservé | 0 |
-| `--display-md-size` | `3.5rem` |  | `display.md.size` | dimension | le même | conservé | 0 |
-| `--display-md-line` | `4rem` |  | `display.md.line` | dimension | le même | conservé | 0 |
+| `--display-md-size` | `3.5rem` |  | `display.md.size` | dimension | le même | conservé | 1 |
+| `--display-md-line` | `4rem` |  | `display.md.line` | dimension | le même | conservé | 1 |
 | `--display-md-family` | `Urbanist, 'Helvetica Neue', Arial, sans-serif` |  | `display.md.family` | fontFamily | le même | conservé | 0 |
 | `--display-md-weight` | `500` |  | `display.md.weight` | fontWeight | le même | conservé | 0 |
 | `--display-md-tracking` | `-0.02em` |  | `display.md.tracking` | number | le même | conservé | 0 |
@@ -148,8 +148,8 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--text-md-family` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `text.md.family` | fontFamily | le même | conservé | 2 |
 | `--text-md-weight` | `400` |  | `text.md.weight` | fontWeight | le même | conservé | 0 |
 | `--text-md-tracking` | `0` |  | `text.md.tracking` | number | le même | conservé | 0 |
-| `--text-sm-size` | `0.875rem` |  | `text.sm.size` | dimension | le même | conservé | 27 |
-| `--text-sm-line` | `1.25rem` |  | `text.sm.line` | dimension | le même | conservé | 26 |
+| `--text-sm-size` | `0.875rem` |  | `text.sm.size` | dimension | le même | conservé | 29 |
+| `--text-sm-line` | `1.25rem` |  | `text.sm.line` | dimension | le même | conservé | 28 |
 | `--text-sm-family` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `text.sm.family` | fontFamily | le même | conservé | 0 |
 | `--text-sm-weight` | `400` |  | `text.sm.weight` | fontWeight | le même | conservé | 3 |
 | `--text-sm-tracking` | `0` |  | `text.sm.tracking` | number | le même | conservé | 0 |
@@ -160,9 +160,9 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 | `--text-xs-tracking` | `0` |  | `text.xs.tracking` | number | le même | conservé | 0 |
 | `--figure-lg-size` | `2.5rem` |  | `figure.lg.size` | dimension | le même | conservé | 2 |
 | `--figure-lg-line` | `3rem` |  | `figure.lg.line` | dimension | le même | conservé | 1 |
-| `--figure-lg-family` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `figure.lg.family` | fontFamily | le même | conservé | 0 |
-| `--figure-lg-weight` | `500` |  | `figure.lg.weight` | fontWeight | le même | conservé | 1 |
-| `--figure-lg-tracking` | `-0.02em` |  | `figure.lg.tracking` | number | le même | conservé | 1 |
+| `--figure-lg-family` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `figure.lg.family` | fontFamily | le même | conservé | 1 |
+| `--figure-lg-weight` | `500` |  | `figure.lg.weight` | fontWeight | le même | conservé | 2 |
+| `--figure-lg-tracking` | `-0.02em` |  | `figure.lg.tracking` | number | le même | conservé | 2 |
 | `--figure-md-size` | `1.5rem` |  | `figure.md.size` | dimension | le même | conservé | 2 |
 | `--figure-md-line` | `2rem` |  | `figure.md.line` | dimension | le même | conservé | 1 |
 | `--figure-md-family` | `Geist, 'Helvetica Neue', Arial, sans-serif` |  | `figure.md.family` | fontFamily | le même | conservé | 0 |
@@ -189,7 +189,7 @@ Les valeurs sont résolues. La colonne Usages compte les `var()` de `src/`.
 
 | Nom | Valeur claire | Valeur produit | Chemin DTCG | Type | Nom dans le cœur | Décision | Usages |
 |---|---|---|---|---|---|---|---|
-| `--color-gauge-fill` | `#00819F` | `#45D3F5` | `color.gauge.fill` | color | le même | conservé | 2 |
+| `--color-gauge-fill` | `#00819F` | `#45D3F5` | `color.gauge.fill` | color | le même | conservé | 4 |
 
 ## Tokens ajoutés
 

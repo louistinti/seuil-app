@@ -29,3 +29,15 @@ test('le bouton principal garde un contour', async ({ page }) => {
   await page.goto('/clients/valdorre');
   expect(parseFloat(await style(page.getByRole('button', { name: 'Confirmer', exact: true }), 'borderTopWidth'))).toBeGreaterThanOrEqual(1);
 });
+
+// Le curseur est un fond : sans exception, le système l'efface et rien ne dit si l'interrupteur est ouvert.
+test('le curseur du bouton d’interface reste visible, et change de côté', async ({ page }) => {
+  await page.goto('/exceptions');
+  const piste = page.locator('.piste');
+  const curseur = () => piste.evaluate((e) => ({ fond: getComputedStyle(e, '::before').backgroundColor, dessous: getComputedStyle(e).backgroundColor, cote: getComputedStyle(e).justifyContent }));
+  const avant = await curseur();
+  await page.getByRole('switch', { name: 'Nouvelle interface' }).click();
+  const apres = await curseur();
+  for (const c of [avant, apres]) expect(c.fond).not.toBe(c.dessous);
+  expect(apres.cote).not.toBe(avant.cote);
+});

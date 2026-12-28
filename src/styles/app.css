@@ -51,6 +51,11 @@ html {
   line-height: var(--text-sm-line);
 }
 
+/* Le montant d'une commande tient sur une ligne. En grand dans la nouvelle interface (voir interface-nouvelle.css). */
+.montant-phare {
+  white-space: nowrap;
+}
+
 /* Deux colonnes : le travail à gauche, le détail à droite. Une seule en dessous de 1024 px. */
 .colonnes-app {
   display: grid;

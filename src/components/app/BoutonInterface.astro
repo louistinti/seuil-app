@@ -1,0 +1,114 @@
+---
+// Interrupteur de la barre du haut : passe de l'interface actuelle à la nouvelle, sans changer d'écran ni perdre la saisie.
+// La position du curseur vient de <html data-interface>, posé avant l'affichage : il ne saute pas au chargement.
+---
+
+<button type="button" class="bouton-interface" role="switch" aria-checked="false" aria-label="Nouvelle interface (V2)" data-bouton-interface>
+  <span class="piste" aria-hidden="true"></span>
+  <span class="long">Nouvelle interface</span>
+  <span class="court">V2</span>
+</button>
+
+<script>
+  import { afficherInterface, garderInterface, interfaceAffichee, relireInterface } from '../../lib/app/interface';
+
+  const bouton = document.querySelector<HTMLButtonElement>('[data-bouton-interface]')!;
+  const dire = () => bouton.setAttribute('aria-checked', String(interfaceAffichee() === 'nouvelle'));
+  dire();
+
+  bouton.addEventListener('click', (e) => {
+    // Répondu : le script de l'en-tête ne rejoue pas ce clic.
+    e.preventDefault();
+    const choix = interfaceAffichee() === 'nouvelle' ? 'actuelle' : 'nouvelle';
+    afficherInterface(choix);
+    garderInterface(choix);
+    dire();
+  });
+
+  // Page retrouvée avec le bouton Précédent : elle revient telle qu'elle était, avant un changement fait sur un autre écran.
+  window.addEventListener('pageshow', (e) => {
+    const choix = e.persisted ? relireInterface() : null;
+    if (!choix) return;
+    afficherInterface(choix);
+    dire();
+  });
+</script>
+
+<style>
+  .bouton-interface {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-100);
+    height: var(--space-600);
+    padding: 0 var(--space-200) 0 var(--space-150);
+    border-radius: var(--radius-full);
+    border: var(--border-thin) solid var(--color-border-glass);
+    background: var(--color-bg-glass);
+    font-size: var(--text-sm-size);
+    line-height: var(--text-sm-line);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .bouton-interface:hover {
+    background: var(--color-bg-subtle);
+  }
+
+  .piste {
+    display: inline-flex;
+    width: var(--space-400);
+    height: var(--space-250);
+    padding: calc(var(--space-050) / 2);
+    border-radius: var(--radius-full);
+    border: var(--border-thin) solid var(--color-text-secondary);
+  }
+
+  .piste::before {
+    content: '';
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--radius-full);
+    background: var(--color-text-secondary);
+  }
+
+  :global(:root[data-interface='nouvelle']) .piste {
+    justify-content: flex-end;
+    border-color: var(--color-accent-default);
+    background: var(--color-accent-default);
+  }
+
+  :global(:root[data-interface='nouvelle']) .piste::before {
+    background: var(--color-text-on-accent);
+  }
+
+  .court {
+    display: none;
+  }
+
+  /* Mobile : le nom court à l'écran. Le nom entier est lu partout (aria-label). */
+  @media (max-width: 767px) {
+    .bouton-interface {
+      /* 4 px de moins à droite : la barre tient sur une ligne dès 360 px. */
+      margin-right: calc(-1 * var(--space-050));
+      padding: 0 var(--space-150) 0 var(--space-100);
+    }
+
+    .long {
+      display: none;
+    }
+
+    .court {
+      display: inline;
+    }
+  }
+
+  /* Contraste forcé de Windows : le curseur est un fond, que le système efface. */
+  @media (forced-colors: active) {
+    .piste::before {
+      forced-color-adjust: none;
+      background: ButtonText;
+    }
+  }
+</style>

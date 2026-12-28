@@ -8,6 +8,7 @@ import '@fontsource/geist/latin-600.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/app.css';
+import '../styles/interface-nouvelle.css';
 import '../components/Bouton.astro';
 import Icone from '../components/Icone.astro';
 import BarreApp from '../components/app/BarreApp.astro';
@@ -16,6 +17,7 @@ import EtatErreur from '../components/app/EtatErreur.astro';
 import NavigationApp from '../components/app/NavigationApp.astro';
 import Squelette from '../components/app/Squelette.astro';
 import { droits, mention } from '../lib/app/donnees';
+import { CLE_INTERFACE } from '../lib/app/interface';
 import { ENTREES, type EcranApp } from '../lib/app/navigation';
 
 interface Props {
@@ -42,6 +44,14 @@ const { titre, description, ecran, recherche, chemin = ENTREES.find((e) => e.cle
     {Astro.site && chemin && <link rel="canonical" href={new URL(chemin, Astro.site)} />}
     <meta name="theme-color" content="#121516" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- Interface choisie, posée avant l'affichage : l'autre n'apparaît pas un instant. -->
+    <script is:inline define:vars={{ cle: CLE_INTERFACE }}>
+      try {
+        if (localStorage.getItem(cle) === 'nouvelle') document.documentElement.dataset.interface = 'nouvelle';
+      } catch (e) {
+        // Stockage refusé par le navigateur : interface actuelle.
+      }
+    </script>
     <!-- États de démonstration, posés avant l'affichage pour éviter un clignotement. -->
     <script is:inline>
       (function () {
